@@ -47,22 +47,35 @@ gicp_relocalization_node:
       enable: false
       path: /tmp/gicp_sim_results.csv
 
+    # 定向回退对照：恢复为只做初始定位，后续由 Point-LIO 持续递推。
+    # 真机配置(gicp_relocalization.yaml)保持 false。
     enable_continuous_relocalization: false
     max_tracking_lost_count: 3
     continuous_relocalization:
       max_translation_jump: 0.1
       max_yaw_jump: 0.1
 
-    timeout_seconds: 15.0
+    # 2026-11-16: 15s→180s。全场 multi_guess(2160 候选)单窗评估远超 15s;
+    # 且超时分支会发布默认位姿(出生点)并关闭 GICP, 等于救不回就直接毒死定位。
+    timeout_seconds: 180.0
+    # 对照期间不进入超时重试与 Point-LIO hot_restart 恢复链。
+    retry_on_timeout: false
+    # 对照期间关闭 odom 断供触发的全局重定位。
+    odom_timeout_seconds: 0.0
     default_pose_on_timeout: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
     initial_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
     multi_guess:
-      search_rectangles: [0.0, 3.0, 0.0, 3.0, -2.0, 0.0, -1.0, 1.0]
-      z_candidates: [0.0, 0.4]
+      # 2026-11-16: rmuc_2027 全场覆盖(旧值是 5x4m 小场遗产, 场心以外永远搜不到,
+      # 导致自动回退后无法全局救回)。pcd_map 系与 map 系恒等。
+      search_rectangles: [0.0, 29.15, 0.0, 16.2]
+      z_candidates: [0.0]
       step_x: 2.0
       step_y: 2.0
       step_yaw: 0.785398
+      # 对照期间关闭恢复提示窗口；初始定位仍使用以上全场搜索矩形。
+      hint_radius_xy: 0.0
+      hint_expand_factor: 2.0
 
     height_filter:
       enable: true

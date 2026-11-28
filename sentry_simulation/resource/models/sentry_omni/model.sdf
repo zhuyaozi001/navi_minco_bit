@@ -9,6 +9,11 @@
         <mass>35.0</mass>
         <inertia><ixx>0.583333</ixx><iyy>0.583333</iyy><izz>0.933333</izz></inertia>
       </inertial>
+      <!-- Low-profile config (2026-11-16, per user): chassis body removed entirely;
+           physics = 4 wheels + 2 MID360 only, total height ~0.20m to pass 0.30m
+           under-table corridors. Visual removed too because Ignition gpu_lidar
+           renders VISUALS: keeping the chassis mesh would blind the lowered lidars. -->
+      <!--
       <collision name="base_collision">
         <pose>0 0 -0.04 0 0 0</pose>
         <geometry><box><size>0.40 0.40 0.16</size></box></geometry>
@@ -18,10 +23,10 @@
         </surface>
       </collision>
       <visual name="base_visual">
-        <!-- Scale only Z: the PB chassis spans exactly 0.00..0.24 m in world Z. -->
         <pose>0 0 -0.175736785 0 0 0</pose>
         <geometry><mesh><uri>model://pb2025_visuals/meshes/chassis_base.dae</uri><scale>1 1 0.852565282</scale></mesh></geometry>
       </visual>
+      -->
     </link>
 
     <link name="front_left_wheel">
@@ -68,14 +73,16 @@
 
     <!-- Level common LiDAR/IMU frame used by Point-LIO after both sensors are fused. -->
     <link name="sim_lidar">
-      <pose>0 -0.2 0.3 0 0 0</pose>
+      <!-- z 0.3 -> 0.17: matches lowered MID360 mounts (low-profile config). -->
+      <pose>0 -0.2 0.17 0 0 0</pose>
       <inertial><mass>0.01</mass><inertia><ixx>0.000001</ixx><iyy>0.000001</iyy><izz>0.000001</izz></inertia></inertial>
       <sensor name="sim_imu" type="imu"><topic>/sim/imu</topic><update_rate>200</update_rate><always_on>true</always_on><ignition_frame_id>sim_lidar</ignition_frame_id></sensor>
     </link>
     <joint name="sim_lidar_joint" type="fixed"><parent>base_link</parent><child>sim_lidar</child></joint>
 
     <link name="sim_lidar_left">
-      <pose>-0.0496 0.136 0.274965449328 -0.5835987756 0 0</pose>
+      <!-- z 0.27497 -> 0.17 (low-profile): collision top 0.2025m, clears 0.30m corridors. -->
+      <pose>-0.0496 0.136 0.17 -0.5835987756 0 0</pose>
       <inertial><mass>0.265</mass><inertia><ixx>0.000173</ixx><iyy>0.000173</iyy><izz>0.000187</izz></inertia></inertial>
       <collision name="collision"><geometry><box><size>0.065 0.060 0.065</size></box></geometry></collision>
       <visual name="visual"><pose>0 0 0 0 0 3.14159265359</pose><geometry><mesh><uri>model://mid360/meshes/mid360.dae</uri></mesh></geometry></visual>
@@ -103,7 +110,7 @@
     <joint name="sim_lidar_left_joint" type="fixed"><parent>base_link</parent><child>sim_lidar_left</child></joint>
 
     <link name="sim_lidar_right">
-      <pose>-0.0496 -0.136 0.274965449328 0.5835987756 0 0</pose>
+      <pose>-0.0496 -0.136 0.17 0.5835987756 0 0</pose>
       <inertial><mass>0.265</mass><inertia><ixx>0.000173</ixx><iyy>0.000173</iyy><izz>0.000187</izz></inertia></inertial>
       <collision name="collision"><geometry><box><size>0.065 0.060 0.065</size></box></geometry></collision>
       <visual name="visual"><pose>0 0 0 0 0 3.14159265359</pose><geometry><mesh><uri>model://mid360/meshes/mid360.dae</uri></mesh></geometry></visual>

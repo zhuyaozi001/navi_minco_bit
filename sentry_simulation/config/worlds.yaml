@@ -24,8 +24,10 @@ rmuc_2025:
   icp:
     enable: true
     target_pcd: resource/maps/pcd/rmuc_model.pcd
-    # Calibrated from ratio-GICP against the simulator ground-truth spawn pose.
-    pcd_to_map: [-0.18495, 0.38684, -0.022672]
+    # 重标定(2026-11-02): 原值 [-0.18495, 0.38684, -0.022672] 使锚定带 +0.23m(y)/-0.026rad 恒定偏差
+    # (锚定实测(4.24,7.334,0.014) vs 出生点真值推算(4.242,7.100,0.040); 活云-mesh 拟合 100%@(-0.05,-0.30) 旁证).
+    # 偏差导致"地图显示有余量、物理撞墙"(台阶带西立面楔死实锤)。新值使锚定落在出生点真值上。
+    pcd_to_map: [-0.00085, 0.04035, 0.00333]
     min_inlier_ratio: 0.4
     min_overlap_ratio: 0.5
 
@@ -56,3 +58,22 @@ rmul_2025:
     # are about 0.36 / 0.44 while normalized fitness remains below 0.006.
     min_inlier_ratio: 0.35
     min_overlap_ratio: 0.42
+
+rmuc_2027:
+  world: resource/worlds/rmuc_2027_world.sdf
+  map: maps/rmuc_2027.yaml
+  spawn_clearance: 0.0
+  # 2026-11-15: 用户提供的 rmuc_2027.stl 全量换场。
+  # 模型 link pose (9.876,3.720,-1.417): mesh 系地板 z=1.417/xy 下界 -> 世界系 z=0/x,y=0。
+  # pgm 由碰撞网格按 rmuc_2025 同款规则生成(可驾驶面/陡坡面/垂直墙三分类);
+  # spawn 取连通大区(96.8m²)内特征最密点, GICP PCD 由 STL 面采样(map 系)故 pcd_to_map 恒等。
+  spawn: {x: 22.0, y: 6.0, z: 0.15, yaw: 0.0}
+  icp:
+    enable: true
+    target_pcd: resource/maps/pcd/rmuc_2027.pcd
+    pcd_to_map: [0.0, 0.0, 0.0]
+    min_inlier_ratio: 0.4
+    min_overlap_ratio: 0.5
+  tunnel_mask:
+    yaml: maps/rmuc_2027_tunnel.yaml
+    pgm: maps/rmuc_2027_tunnel.pgm

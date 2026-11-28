@@ -104,6 +104,7 @@ controller_server:
       use_small_gyro_mode: false
       deadzone_speed_threshold: 0.1
       control_delay_compensation: 0.05 
+      opt_path_timeout_sec: 3.0
 
       # Cost weights: Q for state error [x, y, yaw], R for control error [vx, vy, omega]
       Q: [3.0, 3.0, 2.0]
@@ -169,8 +170,8 @@ local_costmap:
         map_subscribe_transient_local: True
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        cost_scaling_factor: 6.0
-        inflation_radius: 0.50
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.55
       stvl_layer:
         plugin: "spatio_temporal_voxel_layer/SpatioTemporalVoxelLayer"
         enabled: true
@@ -226,15 +227,16 @@ global_costmap:
       footprint: "[[0.30, 0.00], [0.296, 0.22], [0.274, 0.274], [0.22, 0.296], [0.00, 0.32], [-0.22, 0.296], [-0.274, 0.274], [-0.296, 0.22], [-0.30, 0.00], [-0.296, -0.22], [-0.274, -0.274], [-0.22, -0.296], [0.00, -0.32], [0.22, -0.296], [0.274, -0.274], [0.296, -0.22]]"
       resolution: 0.05
       track_unknown_space: true
-      plugins: ["static_layer", "stvl_layer", "inflation_layer"]
-      # plugins: ["static_layer", "inflation_layer"]
+      # 全局搜索只用静态先验(含机身带投影)+膨胀: STVL 在线标记在锚定误差(11~23cm)下会
+      # 在走廊里累积出永久"平行墙", 且清除模式会抹掉先验的高台禁行区(两类故障均已实测复现)。
+      plugins: ["static_layer", "inflation_layer"]
       static_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
         map_subscribe_transient_local: True
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        cost_scaling_factor: 6.0
-        inflation_radius: 0.80
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.55
       stvl_layer:
         plugin: "spatio_temporal_voxel_layer/SpatioTemporalVoxelLayer"
         enabled: true
@@ -257,7 +259,9 @@ global_costmap:
           topic: /cloud_registered
           sensor_frame: body
           marking: true
-          clearing: true
+          # 全局图禁清除: 雷达会把 20/40cm 高台边缘/台面判成"可通行地面"并擦掉先验障碍,
+          # 导致路线穿高台楔死(详见改造记录)。先验图(含机身带投影)为准, 在线只加不减。
+          clearing: false
           obstacle_range: 8.0
           min_obstacle_height: 0.1
           max_obstacle_height: 0.8
@@ -312,6 +316,21 @@ planner_server:
         clip_seed_by_rog_boundary: true
         rog_boundary_margin: 0.2
         rog_boundary_sample_step: 0.1
+        arena_boundary:
+          enable: true
+          min_xy: [0.0, 0.0]
+          max_xy: [28.0, 16.0]
+        tunnel_mask:
+          # 仅launch在rmuc_2027显式启用；其他世界保持原始costmap。
+          enable: false
+          yaml_path: ""
+          pgm_path: ""
+          # 仅对连续白名单中心线的正 ESDF 距离生效；ROG 实体占据和 PGM 非自由格仍拒绝。
+          # 0.46 同时高于 MINCO safe_dist=0.45 与硬 collision_dist=0.30，避免优化后校验再次否决。
+          esdf_distance: 0.46
+          # 管状通道半宽：中心0.46m，边缘0.46-0.15=0.31m，仍高于硬碰撞门限0.30m。
+          # 向外提供指向中心线的梯度；影响范围自动限制为4倍半宽。
+          corridor_radius: 0.15
       exploration:
         boundary_margin: 0.2
         boundary_sample_step: 0.1
@@ -424,11 +443,11 @@ planner_server:
 
           # 标准 Nav2 YAML/PGM 静态先验；启用后只增加二维硬障碍，不清除在线障碍。
           prior_map:
-            # The selected arena YAML is provided to Nav2 map_server by the
-            # simulation launch. Keep ROGMap's hard-coded 2026 prior disabled.
+            # 保持 false: 注入先验后远目标(需上抬高公路)的 buildSeed 在 ROG 内静默失败
+            # (FSM 卡 GENERATE_TRAJ 不优化), 矮台面/边沿分类与先验叠加导致种子被拒。
+            # 凸角盲区问题改由 pgm 侧加大障碍余量处理。
             enable: false
-            # yaml_path: "src/navigation/navi2_bringup/maps/2026/rmuc2026_prior.yaml"
-            yaml_path: "src/navigation/navi2_bringup/maps/2026/rmuc2026_prior11.yaml"
+            yaml_path: "/home/gwood/bit_ws_mnt/src/simulation/sentry_simulation/maps/rmuc_2025.yaml"
             # 留空时使用 YAML 的 image 字段，并相对 YAML 所在目录解析。
             pgm_path: ""
             frame_id: map
@@ -453,12 +472,17 @@ planner_server:
           # 同一 XY 柱中最高与最低占据体素的垂直高度差 H。
           # 不超过该值时，分类为地面或坡面薄表面。
           # 这是差值，不是 ROGMap frame 中的绝对 Z 坐标。
-          surface_height_delta_max: 0.25
+          # 仿真车(PB omni, 轮 r0.076/盒底 0.08)爬不了台阶: 0.25→0.15, 让 12cm 路缘不再视为可通行地面。
+          # 0.08/0.10 会把轮子+地面接触柱误判为墙导致规划瘫痪; 0.15/0.20 为二分实证折中。
+          surface_height_delta_max: 0.15
 
           # [vertical height difference, m]
           # 判定竖直墙所需的最小单柱垂直高度差 H。
           # 这是差值，不是绝对 Z 坐标。
-          wall_height_delta_min: 0.50
+          # 仿真车爬不了台阶: 0.50→0.20, 让 12cm 路缘进入 ESDF 障碍。
+          # 0.20→0.17: 场地路沿/台阶带实测 H=0.203, 压在 0.20 临界线上导致 ROG 时隐时现
+          # (凸角楔死根因); 轮顶高 0.152 < 0.17, 不会重蹈 0.08/0.10 的轮子误判瘫痪。
+          wall_height_delta_min: 0.17
 
           # [dimensionless ratio, 0~1]
           # H 区间内的垂直占据率达到该值时，视为连续竖直墙。
@@ -466,9 +490,9 @@ planner_server:
 
           # [vertical height difference, m]
           # 可通行隧道所需的最小上下表面高度差。
-          # 应包含机器人实际高度和安全余量。
+          # 低构型车最高0.2137m；A洞柱级实测0.25m，0.26会误判为实体障碍，0.24保留约26mm车高余量。
           # 这是差值，不是绝对 Z 坐标。
-          tunnel_height_delta_min: 0.26
+          tunnel_height_delta_min: 0.24
 
           # [vertical height difference, m]
           # 当前 RM 场景中允许识别为目标隧道的最大上下表面高度差。
@@ -478,6 +502,12 @@ planner_server:
           # [dimensionless ratio, 0~1]
           # 隧道上下表面之间的最大垂直占据率。
           tunnel_occupancy_ratio_max: 0.6
+
+          # 实验开关：按真实地面到顶面的车辆垂直净空分类，默认保持北理原分类。
+          vehicle_clearance_enable: false
+          # 低构型车实际最高点及垂直安全余量，两者相加为本轮所需净空 0.24 m。
+          vehicle_height: 0.2137
+          vehicle_vertical_margin: 0.0263
 
           # PASSABLE 在 value layer 中的代价值。
           passable_cost: 50
@@ -543,19 +573,40 @@ planner_server:
 
       smac_2d:
         use_esdf_cost: true
-        esdf_weight: 1.0
+        use_static_esdf: false
+        dynamic_block_confirmations: 1
+        # 2.0→3.0: 凸角处路线过于贴障(楔形角部楔死), 加大 ESDF 软成本把种子路径推离
+        esdf_weight: 3.0
         esdf_decay: 0.8
-        esdf_max_cost: 0.5
+        esdf_max_cost: 2.0
 
       minco_optimizer:
         opt_freq: 20.0
         traj_goal_tolerance: 0.3
+        # [已移除] prior_map_veto 键已删除: 该实现不存在(原版代码无读取者), 且事后 veto 思路
+        # 已被审查否决(见 docs/ai_refactor_records/20261118_navigation_code_audit.md 4.2)。
+        # 以下保留该实验的历史数据, 供后续"主优化内建静态先验"方案参考, 不再作为可配置项。
+        # 2026-11-15: 最终轨迹发布前增加先验图(costmap)一票否决, 防 MINCO 段间鼓包
+        # 穿过 pgm 黑格(ROG 把台阶判 PASSABLE 时 ESDF 无约束)。代码默认 false=北理原行为。
+        # 2026-11-15 晚些: 实验关闭。veto 是事后门, 不给优化器替代方向, 在 ROG 盲区
+        # (台阶带西角等)把"以前靠盲区能走的角"封死且同点连拒成死循环(57/71 次)。
         enable_yaw_opt: true
+        # 软目标净空: 物理角部(轮球心±0.22+r0.076)对角伸出 0.387m, 加锚定残差 ~5cm,
+        # 0.34 时角部可物理压墙 ~9cm(地图显示安全而仿真撞墙的根因之一)。恢复 BIT 原值 0.45。
+        # 已知权衡: 0.64m 咽喉(净半径 0.32)内软惩罚全程非零, 曾致轨迹锁死墙边 -> 若复现再降。
         safe_dist: 0.45
-        collision_dist: 0.2
+        # 硬校验/搜索净空(从底盘中心量): 包络半径 0.30 + 0cm。
+        # 场地咽喉净净空半径约 0.32m; 0.32 时校验零余量 -> 优化软解抖动即被永久硬拒(20Hz 死循环)。
+        collision_dist: 0.30
         lookahead_dist: 6.0  # 前视距离,用于minco部分优化
-        max_velocity: 3.0
+        # 动力学硬校验门=1.2×amax=2.4; vmax 2.5 时 L-BFGS 残差 |a|≈2.41-2.68 反复踩门死锁
+        # (safe_dist 0.45 下 pos 惩罚压制动力学惩罚所致)。按 20261029 预案降 2.0, 实测死锁立即解除。
+        max_velocity: 2.0
         max_acceleration: 2.0
+        # 2026-11-15: 先验图(pgm)静态障碍 EDT 代价, 让 MINCO 优化器自身离墙
+        # (覆盖 ROG 盲区的台阶立面等), 替代事后 veto。0.0=北理原行为(关)。
+        prior_esdf_weight: 2.0
+        prior_safe_dist: 0.35
         max_yaw_dot: 5.0
         turn_angle_deadzone: 0.1
         turn_angle_saturation: 0.8
@@ -571,12 +622,26 @@ planner_server:
         penalty_weight_vel: 1500.0
         penalty_weight_acc: 1500.0
         penalty_weight_att: 100.0
-        penalty_weight_time_barrier: 50.0
       recovery_server:
         fail_threshold: 5
         cooldown_sec: 1.0
         recovery_window_sec: 3.0
         escape_speed: 0.5
+        # 2026-11-15: 物理楔死检测(期望速度>0.5且实测<0.1持续2s)触发escape脱困。
+        # 代码默认false=北理原行为; 真机不部署本yaml即无影响。
+        # 2026-11-15 晚些: 用户决定暂时关闭。理由: 反向逃逸能退出即证明轮仍有附着,
+        # 卡点形态是轮子/车头卡立面缝(前进被挡倒车可拔), 非脊线托底高中心;
+        # 修复主方向应转向"规划为何把车头开进立面/缝"。代码与七版修复全部保留。
+        wedge_detect_enable: false
+        wedge_timeout_sec: 2.0
+        wedge_min_cmd_speed: 0.5
+        wedge_max_actual_speed: 0.1
+
+      trajectory_validation:
+        # 2026-11-15: 朝向感知包络校验。硬校验由"质心圆(collision_dist 0.30)"升级为
+        # "16边形轮包络沿障碍方向的到达半径"(角部0.387/侧0.32/前0.30, 下限safe_dist),
+        # 修复0.6~0.77m缝"图上合法物理卡死"的包络错位。代码默认false=北理原行为。
+        envelope_aware: true
 
 smoother_server:
   ros__parameters:
@@ -593,17 +658,12 @@ behavior_server:
     costmap_topic: local_costmap/costmap_raw
     footprint_topic: local_costmap/published_footprint
     cycle_frequency: 10.0
-    behavior_plugins: ["wait"]
+    behavior_plugins: ["wait", "backup"]
     wait:
       plugin: "nav2_behaviors/Wait"
-    # backup:
-    #   # plugin: "nav2_behaviors/BackUp"
-    #   plugin: "nav2_behaviors/BackUpTwzFree"
-    #   local_costmap_global_frame: camera_init
-    #   local_costmap_robot_base_frame: base_link
-    #   robot_radius: 0.3
-    #   cost_threshold: 0.0
-    #   visualization: true
+    # 2026-11-02 启用标准 BackUp(配合 BT 内 BackUp 节点), 供物理楔死/规划失败时自动倒车脱困。
+    backup:
+      plugin: "nav2_behaviors/BackUp"
     global_frame: map
     robot_base_frame: base_link
     transform_tolerance: 0.1

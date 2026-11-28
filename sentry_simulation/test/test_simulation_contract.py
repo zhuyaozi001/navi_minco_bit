@@ -422,17 +422,18 @@ class SimulationContractTest(unittest.TestCase):
         model_dir = PACKAGE_ROOT / "resource" / "models" / "mid360"
         self.assertTrue((model_dir / "model.config").is_file())
         self.assertGreater((model_dir / "meshes" / "mid360.dae").stat().st_size, 3_000_000)
-        pattern_path = model_dir / "scan_mode" / "mid360-real-centr.csv"
-        self.assertTrue(pattern_path.is_file())
-        with pattern_path.open(encoding="utf-8") as stream:
-            self.assertGreaterEqual(sum(1 for _ in stream), 100_000)
+        for pattern_name in ("mid360-real-centr.csv", "mid360-real-centr-lowprofile.csv"):
+            pattern_path = model_dir / "scan_mode" / pattern_name
+            self.assertTrue(pattern_path.is_file())
+            with pattern_path.open(encoding="utf-8") as stream:
+                self.assertGreaterEqual(sum(1 for _ in stream), 100_000)
 
         launch_source = (
             PACKAGE_ROOT / "launch" / "simulation.launch.py"
         ).read_text(encoding="utf-8")
         for token in (
             "pattern_file",
-            "mid360-real-centr.csv",
+            "mid360-real-centr-lowprofile.csv",
             '"pattern_points_per_frame": 20000',
             '"sync_tolerance_ms": 5.0',
             '"scan_period": 0.1',
@@ -469,11 +470,14 @@ class SimulationContractTest(unittest.TestCase):
             self.assertNotIn("model://pb2025_visuals/meshes/gimbal_yaw.dae", visual_uris)
             self.assertNotIn("model://pb2025_visuals/meshes/gimbal_pitch.dae", visual_uris)
 
+            is_low_profile = chassis_type == "omni"
+            common_z = 0.17 if is_low_profile else 0.3
+            lidar_z = 0.17 if is_low_profile else 0.274965449328
             common_pose = [
                 float(value)
                 for value in model.find("link[@name='sim_lidar']").findtext("pose").split()
             ]
-            self.assertEqual(common_pose, [0.0, -0.2, 0.3, 0.0, 0.0, 0.0])
+            self.assertEqual(common_pose, [0.0, -0.2, common_z, 0.0, 0.0, 0.0])
             self.assertIsNotNone(model.find("link[@name='sim_lidar']/sensor[@type='imu']"))
 
             left_pose = [
@@ -484,16 +488,15 @@ class SimulationContractTest(unittest.TestCase):
                 float(value)
                 for value in model.find("link[@name='sim_lidar_right']").findtext("pose").split()
             ]
-            self.assertEqual(left_pose[:3], [-0.0496, 0.136, 0.274965449328])
-            self.assertEqual(right_pose[:3], [-0.0496, -0.136, 0.274965449328])
+            self.assertEqual(left_pose[:3], [-0.0496, 0.136, lidar_z])
+            self.assertEqual(right_pose[:3], [-0.0496, -0.136, lidar_z])
             self.assertAlmostEqual(left_pose[3], -right_pose[3], places=9)
             self.assertAlmostEqual(abs(left_pose[3]), math.pi / 6.0 + 0.06, places=9)
             self.assertEqual(left_pose[4:], [0.0, 0.0])
             self.assertEqual(right_pose[4:], [0.0, 0.0])
 
-            # PB's MID360 optical origin is 30 mm above the mesh origin.  Keep
-            # the optical origins at 300 mm while the 65 mm housing clears the
-            # 240 mm chassis; otherwise shallow downward rays hit the robot.
+            # The optical origin is 30 mm above the mesh origin. The low-profile
+            # omni mounts clear 0.30 m corridors; diff retains the original mounts.
             for side, link_pose in (("left", left_pose), ("right", right_pose)):
                 link = model.find(f"link[@name='sim_lidar_{side}']")
                 front_pose = [
@@ -516,8 +519,12 @@ class SimulationContractTest(unittest.TestCase):
                 self.assertEqual(rear_pose[:3], [0.0, 0.0, 0.03])
                 self.assertAlmostEqual(abs(rear_pose[5]), math.pi, places=9)
                 optical_z = link_pose[2] + 0.03 * math.cos(link_pose[3])
-                self.assertAlmostEqual(optical_z, 0.3, places=9)
-                self.assertGreater(link_pose[2] - 0.03243692, 0.24)
+                expected_optical_z = lidar_z + 0.03 * math.cos(link_pose[3])
+                self.assertAlmostEqual(optical_z, expected_optical_z, places=9)
+                if is_low_profile:
+                    self.assertLess(link_pose[2] + 0.0325, 0.21)
+                else:
+                    self.assertGreater(link_pose[2] - 0.03243692, 0.24)
                 collision = link.find("collision")
                 collision_pose = [
                     float(value)
@@ -530,29 +537,9 @@ class SimulationContractTest(unittest.TestCase):
                 self.assertEqual(collision_pose, [0.0] * 6)
                 self.assertEqual(collision_size, [0.065, 0.06, 0.065])
 
-        omni_visual_uris = {
-            node.text
-            for node in models["omni"].findall(".//visual/geometry/mesh/uri")
-        }
-        self.assertIn(
-            "model://pb2025_visuals/meshes/chassis_base.dae", omni_visual_uris
-        )
-        omni_base_visual = models["omni"].find(
-            "link[@name='base_link']/visual[@name='base_visual']"
-        )
-        scale = [
-            float(value)
-            for value in omni_base_visual.findtext("geometry/mesh/scale").split()
-        ]
-        self.assertEqual(scale[:2], [1.0, 1.0])
-        self.assertAlmostEqual(scale[2], 0.852565282, places=9)
-        base_z = float(models["omni"].find("link[@name='base_link']").findtext("pose").split()[2])
-        visual_z = float(omni_base_visual.findtext("pose").split()[2])
-        self.assertAlmostEqual(
-            base_z + visual_z + 0.253044 * scale[2],
-            0.24,
-            places=6,
-        )
+        omni_base = models["omni"].find("link[@name='base_link']")
+        self.assertIsNone(omni_base.find("collision[@name='base_collision']"))
+        self.assertIsNone(omni_base.find("visual[@name='base_visual']"))
 
         catalog = yaml.safe_load(
             (PACKAGE_ROOT / "config" / "worlds.yaml").read_text(encoding="utf-8")
@@ -675,9 +662,13 @@ class SimulationContractTest(unittest.TestCase):
             '"acceleration_limit": 29.43',
             '"angular_velocity_limit": 35.0',
             '"dynamic_acceleration_limit": 4.0',
-            '"vertical_dynamic_acceleration_limit": 0.0',
+            'DeclareLaunchArgument("vertical_dynamic_acceleration_limit", default_value="0.0")',
         ):
             self.assertIn(token, launch_source)
+        self.assertIn(
+            '"vertical_dynamic_acceleration_limit": LaunchConfiguration(',
+            launch_source,
+        )
         self.assertNotIn('"acceleration_max_step"', launch_source)
 
         cmake = (PACKAGE_ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
@@ -697,6 +688,74 @@ class SimulationContractTest(unittest.TestCase):
         self.assertEqual(params["preprocess"]["blind_center"], [0.0, 0.2, 0.0])
         self.assertAlmostEqual(params["mapping"]["lidar_meas_cov"], 0.01)
         self.assertAlmostEqual(params["mapping"]["lidar_time_inte"], 0.1)
+
+    def test_point_lio_base_link_tf_can_publish_real_yaw(self):
+        params = yaml.safe_load(
+            (PACKAGE_ROOT / "config" / "point_lio_sim.yaml").read_text(encoding="utf-8")
+        )["/**"]["ros__parameters"]
+        self.assertTrue(params["base_link_tf_real_yaw"])
+        parameters = (REPO_ROOT / "src/perception/Point-LIO/src/parameters.cpp").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('declare_parameter<bool>("base_link_tf_real_yaw", false)', parameters)
+        self.assertIn('get_parameter("base_link_tf_real_yaw", base_link_tf_real_yaw)', parameters)
+        mapping = (REPO_ROOT / "src/perception/Point-LIO/src/laserMapping.cpp").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("base_link_tf_real_yaw ? q", mapping)
+        self.assertIn("transform_inverse.transform.rotation.w = base_rotation.w()", mapping)
+
+    def test_cave_experiment_has_dedicated_tf_executor(self):
+        source = (REPO_ROOT / "tools/nav_acceptance/cave_experiment.py").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("self.tf_node = Node", source)
+        self.assertIn("TransformListener(self.tf, self.tf_node", source)
+        self.assertNotIn("TransformListener(self.tf, self.nav", source)
+        self.assertIn("self.tf_executor.add_node(self.tf_node)", source)
+        self.assertIn("target=self.tf_executor.spin", source)
+        self.assertIn("self.tf_executor.shutdown()", source)
+        self.assertIn("experiment.close()", source)
+        for name in ("cave_experiment.yaml", "localization_experiment.yaml"):
+            thresholds = yaml.safe_load(
+                (REPO_ROOT / "tools/nav_acceptance" / name).read_text(encoding="utf-8")
+            )["thresholds"]
+            self.assertEqual(thresholds["max_tf_lio_skew_ms"], 500.0)
+
+    def test_localization_analyzer_suppresses_metrics_for_stale_tf(self):
+        module_path = REPO_ROOT / "tools/nav_acceptance/analyze_localization_experiment.py"
+        spec = importlib.util.spec_from_file_location("localization_analyzer_test", module_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        rows = []
+        for index, valid in enumerate((1, 0)):
+            rows.append({
+                "stamp": str(index * 0.5),
+                "phase": "observe" if index == 0 else "final",
+                "gt_x": str(index), "gt_y": "0",
+                "est_x": str(index), "est_y": "0",
+                "anchor_error": "0.1" if valid else "nan",
+                "yaw_error": "0.01" if valid else "nan",
+                "lio_yaw_error": "0.01",
+                "lidar_points": "10000", "lidar_age_ms": "10",
+                "imu_raw_dyn_z": "0", "imu_filtered_dyn_z": "0",
+                "localization_valid": str(valid),
+                "localization_invalid_reason": "OK" if valid else "TF_LIO_SKEW",
+                "tf_lio_skew_ms": "0" if valid else "16000",
+            })
+        result = module.summarize_samples(rows, None)
+        self.assertFalse(result["localization_valid"])
+        self.assertEqual(result["localization_invalid_samples"], 1)
+        self.assertEqual(result["localization_invalid_reasons"], {"TF_LIO_SKEW": 1})
+        self.assertEqual(result["max_abs_tf_lio_skew_ms"], 16000.0)
+        for key in (
+            "stationary_est_path", "stationary_err_end", "motion_est_path",
+            "motion_est_gt_ratio", "err_end", "err_max", "yaw_err_end",
+            "yaw_err_max_abs", "lio_yaw_err_end", "lio_yaw_err_max_abs",
+            "false_motion_count",
+        ):
+            self.assertIsNone(result[key], key)
+        self.assertEqual(result["samples"], 2)
 
     def test_world_catalog_references_packaged_worlds_and_maps(self):
         catalog = yaml.safe_load(
@@ -802,7 +861,9 @@ class SimulationContractTest(unittest.TestCase):
         ]["ros__parameters"]
         self.assertEqual(params["map_frame"], "pcd_map")
         self.assertEqual(params["source_cloud_topic"], "/cloud_registered_full")
-        self.assertFalse(params["enable_continuous_relocalization"])
+        # Sim enables continuous low-frequency relocalization to suppress long-session
+        # Point-LIO drift (real-robot config keeps it off).
+        self.assertTrue(params["enable_continuous_relocalization"])
         self.assertFalse(params["results"]["enable"])
         # Raw score scales with the dual-lidar point count. Keep it disabled and
         # accept alignment using normalized score, inlier ratio and overlap ratio.
@@ -846,6 +907,48 @@ class SimulationContractTest(unittest.TestCase):
         self.assertIn('"map", "pcd_map"', launch_source)
         self.assertIn('"gicp.min_inlier_ratio"', launch_source)
         self.assertIn('"gicp.min_overlap_ratio"', launch_source)
+
+    def test_gicp_hint_recovery_expands_after_failed_window(self):
+        source = (
+            REPO_ROOT
+            / "src"
+            / "perception"
+            / "icp_relocalization"
+            / "src"
+            / "gicp_ros_interface.cpp"
+        ).read_text(encoding="utf-8")
+        # A rejected search returns to UNINITIALIZED. The sim recovery timeout must
+        # remain armed there, and a complete failed hint window must expand the next
+        # one instead of looping forever with retry=0.
+        self.assertRegex(
+            source,
+            r"retry_on_timeout_\s*\n\s*\? \(state_ == State::UNINITIALIZED",
+        )
+        self.assertRegex(
+            source,
+            r"if \(retry_on_timeout_ && last_hint_active_\) \{\s*"
+            r"\+\+hint_retry_count_;",
+        )
+        self.assertIn("Full hint window rejected, expanding the next search window", source)
+        self.assertIn("hint_retry_count_ = 0;  // 本episode 搜索结束", source)
+
+    def test_arena_envelope_is_in_planning_frame(self):
+        planner = yaml.safe_load(
+            (PACKAGE_ROOT / "config" / "nav2_sim.yaml").read_text(encoding="utf-8")
+        )["planner_server"]["ros__parameters"]["MincoPlanner"]
+        boundary = planner["priormap"]["arena_boundary"]
+        self.assertTrue(boundary["enable"])
+        self.assertEqual(boundary["min_xy"], [0.0, 0.0])
+        self.assertEqual(boundary["max_xy"], [28.0, 16.0])
+        self.assertEqual(planner["frames"]["map_frame"], "map")
+        self.assertEqual(planner["frames"]["rog_frame"], "camera_init")
+
+        rog_map = planner["rog_map"]
+        self.assertEqual(rog_map["map_size"], [10.0, 10.0, 3.0])
+        self.assertEqual(rog_map["fix_map_origin"], [0.0, 0.0, 0.0])
+        self.assertTrue(rog_map["map_sliding"]["enable"])
+        self.assertFalse(rog_map["cloud_filter"]["enable"])
+        self.assertFalse(rog_map["projection"]["unknown_as_occupied"])
 
     def test_rmuc_and_rmul_model_cloud_alignment_is_explicit(self):
         catalog = yaml.safe_load(
@@ -911,11 +1014,12 @@ class SimulationContractTest(unittest.TestCase):
         self.assertGreaterEqual(local["inflation_layer"]["inflation_radius"], 0.50)
         self.assertAlmostEqual(planner["corridor"]["robot_radius"], 0.42)
         self.assertAlmostEqual(planner["minco_optimizer"]["safe_dist"], 0.45)
+        self.assertAlmostEqual(planner["minco_optimizer"]["collision_dist"], 0.30)
 
         projection = planner["rog_map"]["projection"]
-        self.assertAlmostEqual(projection["surface_height_delta_max"], 0.25)
-        self.assertAlmostEqual(projection["wall_height_delta_min"], 0.50)
-        self.assertAlmostEqual(projection["tunnel_height_delta_min"], 0.26)
+        self.assertAlmostEqual(projection["surface_height_delta_max"], 0.15)
+        self.assertAlmostEqual(projection["wall_height_delta_min"], 0.17)
+        self.assertAlmostEqual(projection["tunnel_height_delta_min"], 0.24)
         self.assertAlmostEqual(projection["obstacle_hold_time"], 0.0)
 
     def test_behavior_trees_are_packaged_and_do_not_depend_on_source_cwd(self):
@@ -983,6 +1087,13 @@ class SimulationContractTest(unittest.TestCase):
                             "headless": "true",
                             "rviz": "false",
                             "use_icp": "true",
+                            "gicp_continuous": "false",
+                            "gicp_results_path": "",
+                            "vertical_dynamic_acceleration_limit": "0.0",
+                            "spawn_x": "",
+                            "spawn_y": "",
+                            "spawn_z": "",
+                            "spawn_yaw": "",
                             "log_level": "info",
                         }
                     )
@@ -1037,6 +1148,147 @@ class SimulationContractTest(unittest.TestCase):
             source,
             "an instantaneous Gazebo depth snapshot must not be assigned a fake scan sweep",
         )
+
+
+    def test_tunnel_mask_is_scoped_and_never_opens_current_black_cells(self):
+        nav2 = yaml.safe_load((PACKAGE_ROOT / "config" / "nav2_sim.yaml").read_text())
+        tunnel = nav2["planner_server"]["ros__parameters"]["MincoPlanner"]["priormap"]["tunnel_mask"]
+        self.assertFalse(tunnel["enable"])
+        self.assertEqual(tunnel["esdf_distance"], 0.46)
+        self.assertEqual(tunnel["corridor_radius"], 0.15)
+
+        worlds = yaml.safe_load((PACKAGE_ROOT / "config" / "worlds.yaml").read_text())
+        masked_worlds = [name for name, config in worlds.items() if "tunnel_mask" in config]
+        self.assertEqual(masked_worlds, ["rmuc_2027"])
+
+        width, height, current = read_pgm(PACKAGE_ROOT / "maps" / "rmuc_2027.pgm")
+        mask_width, mask_height, mask = read_pgm(PACKAGE_ROOT / "maps" / "rmuc_2027_tunnel.pgm")
+        self.assertEqual((mask_width, mask_height), (width, height))
+        reopened_black = sum(
+            mask_value >= 205 and current_value == 0
+            for mask_value, current_value in zip(mask, current)
+        )
+        self.assertEqual(reopened_black, 0)
+        selected = {i for i, value in enumerate(mask) if value >= 205}
+        self.assertEqual(len(selected), 347)
+
+        def cell_index(point):
+            x, y = point
+            return (height - 1 - int(y / 0.05)) * width + int(x / 0.05)
+
+        for start, goal in (
+            ((11.0, 14.0), (14.2218, 14.8793)),
+            ((17.0, 2.0), (13.7782, 1.1207)),
+            ((11.0, 2.7), (9.4293, 2.6575)),
+            ((17.0, 13.3), (18.5707, 13.3425)),
+        ):
+            start_index = cell_index(start)
+            goal_index = cell_index(goal)
+            queue = [start_index]
+            reached = {start_index}
+            while queue:
+                index = queue.pop()
+                row, col = divmod(index, width)
+                for dr in (-1, 0, 1):
+                    for dc in (-1, 0, 1):
+                        if dr == 0 and dc == 0:
+                            continue
+                        nr, nc = row + dr, col + dc
+                        if 0 <= nr < height and 0 <= nc < width:
+                            neighbor = nr * width + nc
+                            if neighbor in selected and neighbor not in reached:
+                                reached.add(neighbor)
+                                queue.append(neighbor)
+            self.assertIn(goal_index, reached)
+
+        generator = (PACKAGE_ROOT / "utils" / "gen_pgm_from_stl.py").read_text()
+        self.assertIn("allowed = static_distance >= TUNNEL_STATIC_CLEARANCE - 1e-9", generator)
+        self.assertIn("for start, goal in TUNNEL_ROUTE_ENDPOINTS", generator)
+        launch_source = (PACKAGE_ROOT / "launch" / "simulation.launch.py").read_text()
+        self.assertIn(
+            '"planner_server.ros__parameters.MincoPlanner.priormap.tunnel_mask.enable": "true"',
+            launch_source,
+        )
+
+    def test_static_clearance_limits_frame_aware_queries(self):
+        source = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                  "minco_core" / "components" / "map_query_adapters.cpp").read_text()
+        self.assertIn("buildStaticDistance();", source)
+        self.assertIn("std::call_once(static_distance_once_", source)
+        self.assertIn("costs[i] == nav2_costmap_2d::LETHAL_OBSTACLE", source)
+        self.assertIn("rog_map::ESDFUtils::computeEDT2D(width, height, mask, dist_sq)", source)
+        self.assertIn("std::sqrt(dist_sq[i]) * resolution", source)
+        query = source.split("rog_map::QueryResult FrameAwareRogQuery::query", 1)[1]
+        query = query.split("bool FrameAwareRogQuery::transformPlanningToRog", 1)[0]
+        self.assertIn("staticDistance(pos, static_distance, static_gradient)", query)
+        self.assertEqual(query.count("static_distance < result.distance"), 1)
+        self.assertIn("!static_map_->isFree(mx, my)", query)
+        self.assertIn("result.distance = -1.0", query)
+        self.assertIn("result.gradient = static_gradient", query)
+        self.assertIn("result.status == rog_map::QueryStatus::OUT_OF_MAP", query)
+        self.assertNotIn("static_collision_distance_", query)
+        self.assertNotIn("TunnelAwareRogQuery", source)
+        self.assertIn("float best_distance = at(x, y)", source)
+        self.assertIn("outward_gradient = Eigen::Vector3d(best_x - x, best_y - y, 0.0)", source)
+        context = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                   "minco_core" / "components" / "planner_mode_context.cpp").read_text()
+        self.assertIn("clock, logger, global_query_)", context)
+        smac = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                "smac_search" / "smac_planner_2d_simple.cpp").read_text()
+        self.assertIn("distance < collision_distance_", smac)
+        planner = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                   "minco_core" / "minco_planner.cpp").read_text()
+        self.assertNotIn("setStaticCollisionDistance", planner)
+
+    def test_minco_reoptimizes_kinematic_failures_before_hard_validation(self):
+        source = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                  "minco_core" / "minco_planner.cpp").read_text()
+        retry = source.split("constexpr int kMaxFeasibilityRetries = 3", 1)[1]
+        retry = retry.split("// 8.5 Quality gating", 1)[0]
+        self.assertIn("opt_traj.getMaxVelRate()", retry)
+        self.assertIn("opt_traj.getMaxAccRate()", retry)
+        self.assertIn("required_scale <= 1.0", retry)
+        self.assertIn("const bool candidate_collision_free = checkCollision(opt_traj)", retry)
+        self.assertIn("candidate_collision_free || !has_safe_geometry", retry)
+        self.assertIn("has_safe_geometry = candidate_collision_free", retry)
+        self.assertIn("retry_durations *= std::max(1.10, 1.15 * required_scale)", retry)
+        self.assertIn("minco_optimizer_->setInitPsAndTs(retry_points, retry_durations)", retry)
+        self.assertIn("retry_config.penaltyWeights(2) *= std::pow(10.0, feasibility_retries)", retry)
+        self.assertNotIn("retry_config.penaltyWeights(0)", retry)
+        self.assertIn("minco_optimizer_->setConfig(minco_config)", retry)
+        self.assertNotIn("timeScaledTrajectory", source)
+        self.assertNotIn("last_traj_time_scaled", source)
+        self.assertLess(source.index("constexpr int kMaxFeasibilityRetries = 3"),
+                        source.index("// 8.5 Quality gating"))
+        self.assertIn("const bool validation_ok = validateTrajectory",
+                      source.split("// 8.5 Quality gating", 1)[1])
+
+    def test_sparse_waypoints_enforce_clearance_and_verify_every_committed_segment(self):
+        local = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                 "minco_core" / "components" / "local_path_processor.cpp").read_text()
+        self.assertIn("clearance_map->query(p)", local)
+        self.assertIn("clearance.distance <= collision_dist", local)
+        self.assertIn("mode_context.dynamicQuery()", local)
+        utils = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                 "minco_core" / "minco_utils.cpp").read_text()
+        sparse = utils.split("getSparseWaypoints(", 1)[1]
+        sparse = sparse.split("double LimitLocalVel", 1)[0]
+        self.assertIn("auto appendVerified", sparse)
+        self.assertIn("while (current_safe_idx < last_idx)", sparse)
+        self.assertNotIn("sparse.push_back(corner)", sparse)
+        self.assertNotIn("sparse.push_back(goal)", sparse)
+        self.assertNotIn("sparse.push_back(path.back())", sparse)
+        safety = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                  "minco_core" / "components" / "trajectory_safety_checker.cpp").read_text()
+        self.assertIn("0.5 * resolution / max_velocity", safety)
+
+    def test_large_tracking_error_really_uses_cold_start(self):
+        source = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
+                  "minco_core" / "minco_planner.cpp").read_text()
+        state_function = source.split("MincoPlanner::PlanningState MincoPlanner::determinePlanningState", 1)[1]
+        state_function = state_function.split("void MincoPlanner::prepareColdStart", 1)[0]
+        self.assertNotIn("Downgrading to COLD_START.\" << RESET << std::endl;\n    return PlanningState::HOT_START;", state_function)
+        self.assertIn("clearCandidateTrajectory(last_validation_failure_reason_)", source)
 
 
 if __name__ == "__main__":
