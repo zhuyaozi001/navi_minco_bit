@@ -29,8 +29,15 @@
 
 ## Verification
 
-待完成合并提交后的构建、合同测试和远端 SHA 核对后补充。
+- 合并提交：`3fc6796956b44599747e443f697c57fa5ddf24b8`。
+- 两个父提交分别为 `8aa67119c4f45acb2574bf79296eea925658b0f2` 与 `f376c7d97a15e4f0065db19bb258ffd4e5e7a8cb`，双方历史均保留。
+- `.gitmodules` 与 `src/simulation/.git` 均不再存在；`git ls-files` 显示仿真文件为普通 `100644/100755` 文件，而非 `160000` gitlink。
+- `colcon list --packages-select sentry_simulation` 正确发现 `src/simulation/sentry_simulation`。
+- `sentry_simulation` 与 `minco_planner` Release 构建通过。
+- `colcon test`：9 tests，0 errors，0 failures。
+- 仿真合同仍为 41 passed、2 failed，失败项与合并前完全相同，均为已知 GICP 合同问题；仓库合并没有引入新增红项。
+- 未跟踪的中间地图仍保持未跟踪，未混入提交。
 
 ## Final Result
 
-待验证。
+单仓库结构 **PASS**。主项目现在独立包含算法、仿真、地图、车模和工具，不再需要另一个仿真仓库即可克隆和构建。GICP、B 洞可重复性和定位停止闭环等既有导航问题仍按此前记录保持 **NEEDS_FIX**，不因仓库合并而改变。
