@@ -37,6 +37,7 @@
 - `colcon test`：9 tests，0 errors，0 failures。
 - 仿真合同仍为 41 passed、2 failed，失败项与合并前完全相同，均为已知 GICP 合同问题；仓库合并没有引入新增红项。
 - 未跟踪的中间地图仍保持未跟踪，未混入提交。
+- 合并及验证提交 `75bb2f16435852267a3b896d2710ab25dddbb530` 已上传到 `https://github.com/zhuyaozi001/navi_minco_bit` 并核对远端 SHA；临时对象上传分支已删除，独立 `nav-simulation` 仅作历史镜像保留。
 
 ## Final Result
 
