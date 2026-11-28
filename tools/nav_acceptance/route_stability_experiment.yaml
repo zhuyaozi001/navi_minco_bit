@@ -1,0 +1,55 @@
+question: "安全路线保持与单次 MINCO 快照是否减少全局振荡和优化失败，同时保留真实动态障碍响应？"
+design:
+  control: "真值只用于评估；B 洞、移动箱体和 2025/2027 开阔地使用同一规划构建。"
+  sampling: "记录 guide/candidate/accepted、ROG 快照、ESDF、优化返回码、GT/LIO 和规划状态。"
+  decision:
+    - "B 洞与开阔地必须 action 成功且 GT 最终距离不超过 0.35m，最近距离改善不算通过。"
+    - "移动箱体必须产生环境响应，且不能用静态路线保持吞掉真实动态换路。"
+    - "优化期间同一轮 snapshot_sequence 必须固定；Safety Gate 继续读取最新动态地图。"
+thresholds:
+  collision_dist: 0.30
+  max_anchor_error: 0.30
+  max_abs_gt_z: 2.0
+  min_field_age_ms: 0.0
+  max_field_age_ms: 500.0
+  max_tf_lio_skew_ms: 500.0
+scenarios:
+  - name: right_b_goal
+    world: rmuc_2027
+    spawn: [11.0, 14.0, 0.15, 0.0]
+    observe_sec: 8.0
+    goal_timeout_sec: 45.0
+    goal: {label: B, xy: [14.2218, 14.8793], yaw: 0.0}
+    probes:
+      A: [12.9679, 14.1371]
+      B: [14.2218, 14.8793]
+  - name: 2027_obstacle
+    world: rmuc_2027
+    spawn: [22.0, 6.0, 0.15, 0.0]
+    observe_sec: 8.0
+    goal_timeout_sec: 40.0
+    goal: {label: OPEN, xy: [18.5, 4.0], yaw: 0.0}
+    probes:
+      OPEN: [18.5, 4.0]
+      BOX: [20.25, 5.0]
+    gazebo_obstacle:
+      name: eval_dynamic_box
+      world: default
+      xyz: [20.25, 6.5, 0.5]
+      size: [0.6, 0.6, 1.0]
+      move_to: [20.25, 5.0, 0.5]
+      move_delay_sec: 1.0
+  - name: 2027_open
+    world: rmuc_2027
+    spawn: [22.0, 6.0, 0.15, 0.0]
+    observe_sec: 8.0
+    goal_timeout_sec: 40.0
+    goal: {label: OPEN, xy: [18.5, 4.0], yaw: 0.0}
+    probes: {OPEN: [18.5, 4.0]}
+  - name: 2025_open
+    world: rmuc_2025
+    spawn: [4.234, 7.3, 0.0, 0.04]
+    observe_sec: 8.0
+    goal_timeout_sec: 40.0
+    goal: {label: OPEN, xy: [4.234, 11.0], yaw: 0.0}
+    probes: {OPEN: [4.234, 11.0]}

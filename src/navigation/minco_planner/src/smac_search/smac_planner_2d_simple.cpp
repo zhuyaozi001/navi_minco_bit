@@ -52,9 +52,12 @@ void SmacPlanner2DSimple::setMap(const std::shared_ptr<rog_map::MapQueryInterfac
   size_x_ = map_->sizeX();
   size_y_ = map_->sizeY();
   planning_id_ = 0u;
+  has_previous_path_ = false;
   ensureSearchBuffers();
   std::fill(esdf_cost_cache_id_.begin(), esdf_cost_cache_id_.end(), 0u);
   std::fill(esdf_distance_cache_id_.begin(), esdf_distance_cache_id_.end(), 0u);
+  std::fill(esdf_block_streak_.begin(), esdf_block_streak_.end(), 0u);
+  std::fill(esdf_block_sequence_.begin(), esdf_block_sequence_.end(), 0u);
 }
 
 void SmacPlanner2DSimple::setESDFQuery(
@@ -62,16 +65,22 @@ void SmacPlanner2DSimple::setESDFQuery(
 {
   esdf_query_ = static_esdf_query_ ? static_esdf_query_ : query;
   planning_id_ = 0u;
+  has_previous_path_ = false;
   std::fill(esdf_cost_cache_id_.begin(), esdf_cost_cache_id_.end(), 0u);
   std::fill(esdf_distance_cache_id_.begin(), esdf_distance_cache_id_.end(), 0u);
+  std::fill(esdf_block_streak_.begin(), esdf_block_streak_.end(), 0u);
+  std::fill(esdf_block_sequence_.begin(), esdf_block_sequence_.end(), 0u);
 }
 
 void SmacPlanner2DSimple::setCollisionDistance(double collision_distance)
 {
   collision_distance_ = std::max(0.0, collision_distance);
   planning_id_ = 0u;
+  has_previous_path_ = false;
   std::fill(esdf_cost_cache_id_.begin(), esdf_cost_cache_id_.end(), 0u);
   std::fill(esdf_distance_cache_id_.begin(), esdf_distance_cache_id_.end(), 0u);
+  std::fill(esdf_block_streak_.begin(), esdf_block_streak_.end(), 0u);
+  std::fill(esdf_block_sequence_.begin(), esdf_block_sequence_.end(), 0u);
 }
 
 void SmacPlanner2DSimple::configure(rclcpp_lifecycle::LifecycleNode::SharedPtr node,
@@ -152,6 +161,8 @@ void SmacPlanner2DSimple::ensureSearchBuffers()
     esdf_distance_cache_.assign(size, 0.0);
     esdf_distance_cache_id_.assign(size, 0u);
     esdf_block_streak_.assign(size, 0u);
+    esdf_block_sequence_.assign(size, 0u);
+    esdf_snapshot_sequence_cache_.assign(size, 0u);
   }
 }
 
@@ -182,9 +193,13 @@ void SmacPlanner2DSimple::logFailure(const std::string & reason,
     iterations);
 }
 
-bool SmacPlanner2DSimple::getESDFDistance(unsigned int mx, unsigned int my, double & distance)
+bool SmacPlanner2DSimple::getESDFDistance(
+  unsigned int mx, unsigned int my, double & distance, uint64_t * snapshot_sequence)
 {
   distance = 0.0;
+  if (snapshot_sequence) {
+    *snapshot_sequence = 0u;
+  }
   if (!map_ || !esdf_query_ || mx >= size_x_ || my >= size_y_) {
     return false;
   }
@@ -192,11 +207,15 @@ bool SmacPlanner2DSimple::getESDFDistance(unsigned int mx, unsigned int my, doub
   const uint64_t index =
     static_cast<uint64_t>(my) * static_cast<uint64_t>(size_x_) + static_cast<uint64_t>(mx);
   const size_t idx = static_cast<size_t>(index);
-  if (idx >= esdf_distance_cache_.size() || idx >= esdf_distance_cache_id_.size()) {
+  if (idx >= esdf_distance_cache_.size() || idx >= esdf_distance_cache_id_.size() ||
+      idx >= esdf_snapshot_sequence_cache_.size()) {
     return false;
   }
   if (esdf_distance_cache_id_[idx] == planning_id_) {
     distance = esdf_distance_cache_[idx];
+    if (snapshot_sequence) {
+      *snapshot_sequence = esdf_snapshot_sequence_cache_[idx];
+    }
     return std::isfinite(distance);
   }
 
@@ -206,6 +225,7 @@ bool SmacPlanner2DSimple::getESDFDistance(unsigned int mx, unsigned int my, doub
   map_->mapToWorld(mx, my, wx, wy);
 
   const auto result = esdf_query_->query(Eigen::Vector3d(wx, wy, 0.0));
+  esdf_snapshot_sequence_cache_[idx] = result.snapshot_sequence;
   if (!result.ok || !std::isfinite(result.distance)) {
     esdf_distance_cache_[idx] = std::numeric_limits<double>::quiet_NaN();
     esdf_distance_cache_id_[idx] = planning_id_;
@@ -215,6 +235,9 @@ bool SmacPlanner2DSimple::getESDFDistance(unsigned int mx, unsigned int my, doub
   distance = result.distance;
   esdf_distance_cache_[idx] = distance;
   esdf_distance_cache_id_[idx] = planning_id_;
+  if (snapshot_sequence) {
+    *snapshot_sequence = result.snapshot_sequence;
+  }
   return true;
 }
 
@@ -224,23 +247,54 @@ bool SmacPlanner2DSimple::isESDFCollision(unsigned int mx, unsigned int my)
     return false;
   }
   double distance = 0.0;
-  if (!getESDFDistance(mx, my, distance)) {
+  uint64_t snapshot_sequence = 0u;
+  if (!getESDFDistance(mx, my, distance, &snapshot_sequence)) {
     return false;
   }
   const size_t index = static_cast<size_t>(my) * size_x_ + mx;
   const bool blocked = distance < collision_distance_;
   if (!blocked) {
     esdf_block_streak_[index] = 0u;
+    esdf_block_sequence_[index] = 0u;
     return false;
   }
-  if (use_static_esdf_ || dynamic_block_confirmations_ <= 1) {
+  if (use_static_esdf_ || dynamic_block_confirmations_ <= 1 || snapshot_sequence == 0u) {
     return true;
   }
+  const auto required = static_cast<uint32_t>(dynamic_block_confirmations_);
   uint32_t & streak = esdf_block_streak_[index];
-  if (streak < static_cast<uint32_t>(dynamic_block_confirmations_)) {
-    ++streak;
+  uint64_t & last_sequence = esdf_block_sequence_[index];
+  if (last_sequence != snapshot_sequence) {
+    streak = last_sequence == 0u ? 1u : std::min(required, streak + 1u);
+    last_sequence = snapshot_sequence;
   }
-  return streak >= static_cast<uint32_t>(dynamic_block_confirmations_);
+  return streak >= required;
+}
+
+bool SmacPlanner2DSimple::isPreviousPathReusable(
+  const CoordinateVector & candidate, const std::vector<unsigned char> & charmap)
+{
+  if (candidate.size() < 2u || charmap.size() != static_cast<size_t>(grid_size_)) {
+    return false;
+  }
+  for (const auto & point : candidate) {
+    if (!std::isfinite(point.x) || !std::isfinite(point.y) ||
+        point.x < 0.0f || point.y < 0.0f ||
+        point.x >= static_cast<float>(size_x_) || point.y >= static_cast<float>(size_y_)) {
+      return false;
+    }
+    const auto mx = static_cast<unsigned int>(point.x);
+    const auto my = static_cast<unsigned int>(point.y);
+    const size_t index = static_cast<size_t>(my) * size_x_ + mx;
+    const unsigned char cost = charmap[index];
+    if ((cost == nav2_costmap_2d::NO_INFORMATION && !allow_unknown_) ||
+        (cost != nav2_costmap_2d::NO_INFORMATION &&
+         cost >= nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE) ||
+        isESDFCollision(mx, my)) {
+      return false;
+    }
+  }
+  return true;
 }
 
 float SmacPlanner2DSimple::getESDFPotentialCost(unsigned int mx, unsigned int my)
@@ -356,6 +410,26 @@ bool SmacPlanner2DSimple::createPath(const unsigned int & start_x,
   if (!charmap) {
     logFailure("copied map data is null", start_x, start_y, goal_x, goal_y);
     return false;
+  }
+
+  if (has_previous_path_ && previous_goal_x_ == goal_x && previous_goal_y_ == goal_y) {
+    size_t nearest = 0u;
+    float nearest_dist_sq = std::numeric_limits<float>::max();
+    for (size_t i = 0u; i < previous_path_.size(); ++i) {
+      const float dx = previous_path_[i].x - static_cast<float>(start_x);
+      const float dy = previous_path_[i].y - static_cast<float>(start_y);
+      const float dist_sq = dx * dx + dy * dy;
+      if (dist_sq < nearest_dist_sq) {
+        nearest_dist_sq = dist_sq;
+        nearest = i;
+      }
+    }
+    CoordinateVector candidate(previous_path_.begin(), previous_path_.begin() + nearest + 1u);
+    if (isPreviousPathReusable(candidate, map_charmap)) {
+      previous_path_ = candidate;
+      path = candidate;
+      return true;
+    }
   }
 
   const auto is_traversable = [this, charmap](const uint64_t index) -> bool {
@@ -526,6 +600,10 @@ bool SmacPlanner2DSimple::createPath(const unsigned int & start_x,
     return false;
   }
 
+  previous_path_ = path;
+  previous_goal_x_ = goal_x;
+  previous_goal_y_ = goal_y;
+  has_previous_path_ = true;
   return true;
 }
 

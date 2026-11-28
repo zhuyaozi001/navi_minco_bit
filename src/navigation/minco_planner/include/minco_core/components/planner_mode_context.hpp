@@ -65,6 +65,7 @@ public:
   std::shared_ptr<rog_map::MapQueryInterface> dynamicQuery() const { return dynamic_query_; }
   std::shared_ptr<rog_map::MapQueryInterface> optimizerQuery() const { return optimizer_query_; }
   std::shared_ptr<rog_map::MapQueryInterface> sparsifyQuery() const { return sparsify_query_; }
+  bool pinOptimizerSnapshot();
 
 private:
   PlannerModeParams params_{};

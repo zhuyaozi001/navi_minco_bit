@@ -74,4 +74,13 @@ void PlannerModeContext::rebuildQueries(const std::shared_ptr<rog_map::MapQueryI
   }
 }
 
+bool PlannerModeContext::pinOptimizerSnapshot()
+{
+  if (mode_ == PlannerMode::EXPLORATION) {
+    return true;
+  }
+  const auto query = std::dynamic_pointer_cast<FrameAwareRogQuery>(optimizer_query_);
+  return query && query->pinSnapshot();
+}
+
 }  // namespace minco_planner

@@ -133,7 +133,9 @@ A* / SMAC 搜索
 | `minco_optimizer.enable_yaw_opt` | 是否优化朝向轨迹 | 隧道、侧移和高速转向需结合控制器验证 |
 | `recovery_server.*` | 连续失败阈值、冷却与脱困参数 | 影响阻塞后的恢复激进程度 |
 
-`PRIORMAP` 下 `optimizerQuery()` 向 MINCO 提供连续符号静态 EDT 与 ROG 的保守距离及一致梯度；`dynamicQuery()` 供 SMAC、稀疏连线、恢复和最终校验使用，额外保留静态非自由格失败关闭语义。`smac_2d.use_static_esdf` 只切换 SMAC 自身的查询实现，不是整个规划器静态 EDT 的总开关。
+`PRIORMAP` 下 `optimizerQuery()` 向 MINCO 提供连续符号静态 EDT 与 ROG 的保守距离及一致梯度；每次 `ReplanLocal()` 在优化前固定一份 ROG/TF 快照，重试也使用同一快照。`dynamicQuery()` 供 SMAC、稀疏连线、恢复和最终校验使用，额外保留静态非自由格失败关闭语义，且不随 MINCO 快照冻结。EXPLORATION 模式保持原查询关系。
+
+SMAC 在同一目标下优先复用仍满足当前占据和 ESDF 门限的上一条剩余路线，避免全局拓扑反复切换；路线失效后仍重新搜索。`smac_2d.dynamic_block_confirmations` 仅对全局搜索的动态阻断生效，按不同 ROG `snapshot_sequence` 的连续阻断观测计数，不影响 MINCO 后的最终硬校验。`smac_2d.use_static_esdf` 只切换 SMAC 自身的查询实现，不是整个规划器静态 EDT 的总开关。
 
 ### 📐 Planner 杆臂补偿
 

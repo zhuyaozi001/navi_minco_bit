@@ -201,3 +201,19 @@ gazebo_obstacle:
 ```
 
 `summary.json` 的 `events` 记录创建和移动请求。Gazebo 服务返回成功本身不足以证明障碍有效，还必须核对 `sim.log` 无 SDF/实体错误，并确认探针 ESDF、分类或轨迹发生相应变化。箱体仅改变仿真环境，不向导航回灌 GT。
+
+### 路线稳定与 MINCO 快照回归
+
+`route_stability_experiment.yaml` 集中定义 B 洞、路外到路中移动箱体以及 2025/2027 开阔地。示例：
+
+```bash
+bash tools/nav_acceptance/run_cave_experiment.sh \
+  --spec tools/nav_acceptance/route_stability_experiment.yaml \
+  --scenario right_b_goal --out-root /tmp/route_stability_b
+
+bash tools/nav_acceptance/run_cave_experiment.sh \
+  --spec tools/nav_acceptance/route_stability_experiment.yaml \
+  --scenario 2027_obstacle --out-root /tmp/route_stability_obstacle
+```
+
+移动箱体先位于路线外，再移动到原直行路线中央，用于验证全局路线保持没有吞掉真实动态障碍响应。判读时分别检查 candidate/guide 的绕行、GT 最终距离与末端速度；动态绕行存在不代表任务通过。

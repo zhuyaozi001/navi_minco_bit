@@ -41,3 +41,5 @@ test_*
 *_test.*
 !src/perception/rog_map/tests/
 !src/perception/rog_map/tests/test_projection_layer.cpp
+!src/navigation/minco_planner/test/
+!src/navigation/minco_planner/test/test_route_stability_and_snapshot.cpp

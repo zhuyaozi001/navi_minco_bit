@@ -127,8 +127,11 @@ private:
    * @brief Compute ESDF-based potential cost for a grid cell index
    */
   float getESDFPotentialCost(unsigned int mx, unsigned int my);
-  bool getESDFDistance(unsigned int mx, unsigned int my, double & distance);
+  bool getESDFDistance(
+    unsigned int mx, unsigned int my, double & distance, uint64_t * snapshot_sequence = nullptr);
   bool isESDFCollision(unsigned int mx, unsigned int my);
+  bool isPreviousPathReusable(
+    const CoordinateVector & candidate, const std::vector<unsigned char> & charmap);
 
   /**
    * @brief Evaluate inflation traversal factor from costmap cell cost
@@ -176,6 +179,13 @@ private:
   std::vector<double> esdf_distance_cache_;
   std::vector<uint32_t> esdf_distance_cache_id_;
   std::vector<uint32_t> esdf_block_streak_;
+  std::vector<uint64_t> esdf_block_sequence_;
+  std::vector<uint64_t> esdf_snapshot_sequence_cache_;
+
+  CoordinateVector previous_path_;
+  unsigned int previous_goal_x_{0u};
+  unsigned int previous_goal_y_{0u};
+  bool has_previous_path_{false};
 
   // Search info
   SearchInfo search_info_;

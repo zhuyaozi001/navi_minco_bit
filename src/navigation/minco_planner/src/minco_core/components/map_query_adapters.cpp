@@ -2,6 +2,7 @@
 
 #include "tf2/time.h"
 #include "rog_map/esdf_utils.hpp"
+#include "rog_map/query_adapter.hpp"
 
 #include <Eigen/Geometry>
 
@@ -359,6 +360,49 @@ bool FrameAwareRogQuery::staticDistance(
   return std::isfinite(distance) && outward_gradient.allFinite();
 }
 
+bool FrameAwareRogQuery::pinSnapshot()
+{
+  use_pinned_tf_ = false;
+  pinned_raw_.reset();
+  const auto live_query = std::dynamic_pointer_cast<rog_map::QueryAdapter>(raw_);
+  if (!live_query) {
+    return false;
+  }
+  const auto snapshot = live_query->snapshot();
+  if (!snapshot) {
+    return false;
+  }
+  auto pinned_query = std::make_shared<rog_map::QueryAdapter>();
+  pinned_query->update(snapshot, nullptr);
+
+  geometry_msgs::msg::TransformStamped planning_to_rog;
+  geometry_msgs::msg::TransformStamped rog_to_planning;
+  if (planning_frame_ != rog_frame_) {
+    if (!tf_) {
+      return false;
+    }
+    try {
+      planning_to_rog = tf_->lookupTransform(rog_frame_, planning_frame_, tf2::TimePointZero);
+      rog_to_planning = tf_->lookupTransform(planning_frame_, rog_frame_, tf2::TimePointZero);
+    } catch (const tf2::TransformException & ex) {
+      RCLCPP_WARN_THROTTLE(logger_,
+        *clock_,
+        2000,
+        "[MincoPlanner] Failed to pin TF %s <-> %s for MINCO: %s",
+        planning_frame_.c_str(),
+        rog_frame_.c_str(),
+        ex.what());
+      return false;
+    }
+  }
+
+  pinned_raw_ = std::move(pinned_query);
+  planning_to_rog_tf_ = planning_to_rog;
+  rog_to_planning_tf_ = rog_to_planning;
+  use_pinned_tf_ = true;
+  return true;
+}
+
 rog_map::QueryResult FrameAwareRogQuery::query(const Eigen::Vector3d & pos) const
 {
   rog_map::QueryResult result;
@@ -378,7 +422,7 @@ rog_map::QueryResult FrameAwareRogQuery::query(const Eigen::Vector3d & pos) cons
     result.status = rog_map::QueryStatus::TF_FAILED;
     return result;
   }
-  result = raw_->query(rog_pos);
+  result = (use_pinned_tf_ ? pinned_raw_ : raw_)->query(rog_pos);
   if (result.status == rog_map::QueryStatus::OUT_OF_MAP && static_map_) {
     double static_distance = 0.0;
     Eigen::Vector3d static_gradient = Eigen::Vector3d::Zero();
@@ -436,6 +480,10 @@ bool FrameAwareRogQuery::transformPlanningToRog(const Eigen::Vector3d & in, Eige
     out = in;
     return true;
   }
+  if (use_pinned_tf_) {
+    out = transformPoint(planning_to_rog_tf_, in);
+    return true;
+  }
   if (!tf_) {
     return false;
   }
@@ -461,6 +509,10 @@ bool FrameAwareRogQuery::transformRogToPlanning(const Eigen::Vector3d & in, Eige
     out = in;
     return true;
   }
+  if (use_pinned_tf_) {
+    out = transformPoint(rog_to_planning_tf_, in);
+    return true;
+  }
   if (!tf_) {
     return false;
   }
@@ -484,6 +536,10 @@ bool FrameAwareRogQuery::rotateRogToPlanning(const Eigen::Vector3d & in, Eigen::
 {
   if (planning_frame_ == rog_frame_) {
     out = in;
+    return true;
+  }
+  if (use_pinned_tf_) {
+    out = rotateVector(rog_to_planning_tf_, in);
     return true;
   }
   if (!tf_) {

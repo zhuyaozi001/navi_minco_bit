@@ -58,6 +58,7 @@ public:
   bool isFree(unsigned int mx, unsigned int my) const override;
   rog_map::QueryResult query(const Eigen::Vector3d & pos) const override;
   bool evaluate(const Eigen::Vector3d & pos, double & dist, Eigen::Vector3d & grad) const override;
+  bool pinSnapshot();
 
 private:
   bool transformPlanningToRog(const Eigen::Vector3d & in, Eigen::Vector3d & out) const;
@@ -68,6 +69,7 @@ private:
     const Eigen::Vector3d & pos, double & distance, Eigen::Vector3d & outward_gradient) const;
 
   std::shared_ptr<rog_map::MapQueryInterface> raw_;
+  std::shared_ptr<rog_map::MapQueryInterface> pinned_raw_;
   std::shared_ptr<rog_map::MapQueryInterface> static_map_;
   std::shared_ptr<tf2_ros::Buffer> tf_;
   std::string planning_frame_;
@@ -75,6 +77,9 @@ private:
   rclcpp::Clock::SharedPtr clock_;
   rclcpp::Logger logger_;
   bool static_nonfree_fail_closed_{true};
+  bool use_pinned_tf_{false};
+  geometry_msgs::msg::TransformStamped planning_to_rog_tf_;
+  geometry_msgs::msg::TransformStamped rog_to_planning_tf_;
   mutable std::once_flag static_distance_once_;
   mutable std::vector<float> static_distance_;
 };
