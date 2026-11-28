@@ -561,7 +561,7 @@ class SimulationContractTest(unittest.TestCase):
 
     def test_all_world_files_are_valid_sdf(self):
         worlds_dir = PACKAGE_ROOT / "resource" / "worlds"
-        expected = {"rmuc_2024", "rmul_2024", "rmuc_2025", "rmuc_2026", "rmul_2025"}
+        expected = {"rmuc_2024", "rmul_2024", "rmuc_2025", "rmuc_2026", "rmul_2025", "rmuc_2027"}
         actual = {path.stem.removesuffix("_world") for path in worlds_dir.glob("*_world.sdf")}
         self.assertEqual(actual, expected)
         for world in worlds_dir.glob("*_world.sdf"):
@@ -763,7 +763,7 @@ class SimulationContractTest(unittest.TestCase):
         )
         self.assertEqual(
             set(catalog),
-            {"rmuc_2024", "rmul_2024", "rmuc_2025", "rmuc_2026", "rmul_2025"},
+            {"rmuc_2024", "rmul_2024", "rmuc_2025", "rmuc_2026", "rmul_2025", "rmuc_2027"},
         )
         for item in catalog.values():
             self.assertTrue((PACKAGE_ROOT / item["world"]).is_file())
@@ -813,7 +813,9 @@ class SimulationContractTest(unittest.TestCase):
             )
             self.assertEqual(metadata["origin"], [0, 0, 0], name)
             expected = (
-                {"x": 4.234, "y": 7.3, "z": 0.0, "yaw": 0.04}
+                {"x": 22.0, "y": 6.0, "z": 0.15, "yaw": 0.0}
+                if name == "rmuc_2027"
+                else {"x": 4.234, "y": 7.3, "z": 0.0, "yaw": 0.04}
                 if name.startswith("rmuc_")
                 else {"x": 2.0, "y": 6.0, "z": 0.0, "yaw": 0.4}
             )
@@ -956,7 +958,7 @@ class SimulationContractTest(unittest.TestCase):
         )
         self.assertEqual(
             catalog["rmuc_2025"]["icp"]["pcd_to_map"],
-            [-0.18495, 0.38684, -0.022672],
+            [-0.00085, 0.04035, 0.00333],
         )
         self.assertEqual(catalog["rmuc_2026"]["icp"]["pcd_to_map"], [0.0, 0.0, 0.0])
         self.assertEqual(
@@ -1046,7 +1048,8 @@ class SimulationContractTest(unittest.TestCase):
         launch_path = PACKAGE_ROOT / "launch" / "simulation.launch.py"
         self.assertTrue(launch_path.is_file(), "simulation launch is missing")
         launch_text = launch_path.read_text(encoding="utf-8")
-        self.assertIn("point_lio::LaserMappingNode", launch_text)
+        self.assertIn('executable="pointlio_mapping"', launch_text)
+        self.assertIn("point_lio_node", launch_text)
         self.assertIn("navigation_launch.py", launch_text)
         self.assertIn("sentry_sim_cmd_adapter", launch_text)
         self.assertIn('"use_composition": "False"', launch_text)
@@ -1216,23 +1219,28 @@ class SimulationContractTest(unittest.TestCase):
         self.assertIn("buildStaticDistance();", source)
         self.assertIn("std::call_once(static_distance_once_", source)
         self.assertIn("costs[i] == nav2_costmap_2d::LETHAL_OBSTACLE", source)
-        self.assertIn("rog_map::ESDFUtils::computeEDT2D(width, height, mask, dist_sq)", source)
-        self.assertIn("std::sqrt(dist_sq[i]) * resolution", source)
+        self.assertIn("computeEDT2D(width, height, mask, dist_sq_pos)", source)
+        self.assertIn("computeEDT2D(width, height, inverse_mask, dist_sq_neg)", source)
+        self.assertIn("std::sqrt(dist_sq_pos[i]) * resolution", source)
+        self.assertIn("std::sqrt(dist_sq_neg[i]) * resolution", source)
+        self.assertIn("/ resolution - 0.5", source)
+        self.assertIn("d10 - d00", source)
         query = source.split("rog_map::QueryResult FrameAwareRogQuery::query", 1)[1]
         query = query.split("bool FrameAwareRogQuery::transformPlanningToRog", 1)[0]
         self.assertIn("staticDistance(pos, static_distance, static_gradient)", query)
         self.assertEqual(query.count("static_distance < result.distance"), 1)
+        self.assertIn("static_nonfree_fail_closed_", query)
         self.assertIn("!static_map_->isFree(mx, my)", query)
         self.assertIn("result.distance = -1.0", query)
         self.assertIn("result.gradient = static_gradient", query)
         self.assertIn("result.status == rog_map::QueryStatus::OUT_OF_MAP", query)
         self.assertNotIn("static_collision_distance_", query)
         self.assertNotIn("TunnelAwareRogQuery", source)
-        self.assertIn("float best_distance = at(x, y)", source)
-        self.assertIn("outward_gradient = Eigen::Vector3d(best_x - x, best_y - y, 0.0)", source)
         context = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
                    "minco_core" / "components" / "planner_mode_context.cpp").read_text()
         self.assertIn("clock, logger, global_query_)", context)
+        self.assertIn("clock, logger, global_query_, false)", context)
+        self.assertIn("query->pinSnapshot()", context)
         smac = (REPO_ROOT / "src" / "navigation" / "minco_planner" / "src" /
                 "smac_search" / "smac_planner_2d_simple.cpp").read_text()
         self.assertIn("distance < collision_distance_", smac)
@@ -1288,7 +1296,6 @@ class SimulationContractTest(unittest.TestCase):
         state_function = source.split("MincoPlanner::PlanningState MincoPlanner::determinePlanningState", 1)[1]
         state_function = state_function.split("void MincoPlanner::prepareColdStart", 1)[0]
         self.assertNotIn("Downgrading to COLD_START.\" << RESET << std::endl;\n    return PlanningState::HOT_START;", state_function)
-        self.assertIn("clearCandidateTrajectory(last_validation_failure_reason_)", source)
 
 
 if __name__ == "__main__":

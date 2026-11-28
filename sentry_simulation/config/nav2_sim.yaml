@@ -574,7 +574,8 @@ planner_server:
       smac_2d:
         use_esdf_cost: true
         use_static_esdf: false
-        dynamic_block_confirmations: 1
+        # 仅全局 SMAC 换路需要两个不同 ROG 快照确认；局部优化后的硬校验仍立即响应。
+        dynamic_block_confirmations: 2
         # 2.0→3.0: 凸角处路线过于贴障(楔形角部楔死), 加大 ESDF 软成本把种子路径推离
         esdf_weight: 3.0
         esdf_decay: 0.8
