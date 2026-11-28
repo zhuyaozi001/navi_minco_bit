@@ -33,6 +33,10 @@
 
 系统以 Point-LIO 高频里程计和稠密去畸变点云为感知基础，通过 ROGMap 维护滑动三维概率占据地图、地形语义投影和 Signed ESDF；规划端提供 `PRIORMAP` 与 `EXPLORATION` 双模式，将离散路径连续化为满足运动约束的 MINCO 轨迹；控制端使用速度层 SE(2) MPC 跟踪轨迹，并由 FSM、安全检查和 ESDF 梯度恢复构成异常闭环。比赛策略由 BehaviorTree.CPP 管理，通信节点连接裁判系统和底盘。
 
+### 当前工程结构
+
+本仓库包含完整导航算法、仿真、地图、车模和验收工具，是一个可独立克隆和构建的项目。`src/simulation` 已作为主仓库普通目录纳入，不再是 Git submodule，也不需要额外的 `--recursive` 或单独仿真仓库。原独立 `nav-simulation` 远端仅作为历史镜像保留。
+
 ### 当前实车基线
 
 | 项目 | 当前配置 |

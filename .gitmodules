@@ -1,3 +1,0 @@
-[submodule "src/simulation"]
-	path = src/simulation
-	url = https://github.com/zhuyaozi001/nav-simulation.git
