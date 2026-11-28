@@ -1,0 +1,114 @@
+question: "2027 定位漂移来自 Point-LIO 局部递推、场景/传感器输入，还是全局校正缺失？"
+design:
+  control: "同一车辆和导航二进制，仅切换场地与 GICP 模式；GT 只评估不回灌。先静止，再发固定目标。"
+  gicp_modes: "off=静态 map->camera_init；initial=初始定位后冻结；continuous=初始定位后继续增量校正。"
+thresholds:
+  collision_dist: 0.30
+  max_anchor_error: 0.30
+  max_abs_gt_z: 2.0
+  min_field_age_ms: 0.0
+  max_field_age_ms: 500.0
+  max_tf_lio_skew_ms: 500.0
+scenarios:
+  - name: 2027_static_off
+    world: rmuc_2027
+    spawn: [22.0, 6.0, 0.15, 0.0]
+    observe_sec: 20.0
+    use_icp: false
+    probes: {START: [22.0, 6.0]}
+  - name: 2027_static_initial
+    world: rmuc_2027
+    spawn: [22.0, 6.0, 0.15, 0.0]
+    observe_sec: 35.0
+    use_icp: true
+    gicp_continuous: false
+    probes: {START: [22.0, 6.0]}
+  - name: 2027_static_continuous
+    world: rmuc_2027
+    spawn: [22.0, 6.0, 0.15, 0.0]
+    observe_sec: 35.0
+    use_icp: true
+    gicp_continuous: true
+    probes: {START: [22.0, 6.0]}
+  - name: 2027_open_off
+    world: rmuc_2027
+    spawn: [22.0, 6.0, 0.15, 0.0]
+    observe_sec: 12.0
+    goal_timeout_sec: 30.0
+    use_icp: false
+    goal: {label: OPEN, xy: [18.5, 4.0], yaw: 0.0}
+    probes: {OPEN: [18.5, 4.0]}
+  - name: 2027_open_initial
+    world: rmuc_2027
+    spawn: [22.0, 6.0, 0.15, 0.0]
+    observe_sec: 35.0
+    goal_timeout_sec: 30.0
+    use_icp: true
+    gicp_continuous: false
+    goal: {label: OPEN, xy: [18.5, 4.0], yaw: 0.0}
+    probes: {OPEN: [18.5, 4.0]}
+  - name: 2027_open_continuous
+    world: rmuc_2027
+    spawn: [22.0, 6.0, 0.15, 0.0]
+    observe_sec: 35.0
+    goal_timeout_sec: 30.0
+    use_icp: true
+    gicp_continuous: true
+    goal: {label: OPEN, xy: [18.5, 4.0], yaw: 0.0}
+    probes: {OPEN: [18.5, 4.0]}
+  - name: 2027_c_off
+    world: rmuc_2027
+    spawn: [11.0, 2.7, 0.15, 0.0]
+    observe_sec: 12.0
+    goal_timeout_sec: 30.0
+    use_icp: false
+    goal: {label: C, xy: [9.4293, 2.6575], yaw: 0.0}
+    probes: {C: [9.4293, 2.6575]}
+  - name: 2027_c_initial
+    world: rmuc_2027
+    spawn: [11.0, 2.7, 0.15, 0.0]
+    observe_sec: 35.0
+    goal_timeout_sec: 30.0
+    use_icp: true
+    gicp_continuous: false
+    goal: {label: C, xy: [9.4293, 2.6575], yaw: 0.0}
+    probes: {C: [9.4293, 2.6575]}
+  - name: 2027_c_continuous
+    world: rmuc_2027
+    spawn: [11.0, 2.7, 0.15, 0.0]
+    observe_sec: 35.0
+    goal_timeout_sec: 30.0
+    use_icp: true
+    gicp_continuous: true
+    goal: {label: C, xy: [9.4293, 2.6575], yaw: 0.0}
+    probes: {C: [9.4293, 2.6575]}
+  - name: 2025_static_off
+    world: rmuc_2025
+    spawn: [4.234, 7.3, 0.0, 0.04]
+    observe_sec: 20.0
+    use_icp: false
+    probes: {START: [4.234, 7.3]}
+  - name: 2025_static_continuous
+    world: rmuc_2025
+    spawn: [4.234, 7.3, 0.0, 0.04]
+    observe_sec: 35.0
+    use_icp: true
+    gicp_continuous: true
+    probes: {START: [4.234, 7.3]}
+  - name: 2025_open_off
+    world: rmuc_2025
+    spawn: [4.234, 7.3, 0.0, 0.04]
+    observe_sec: 12.0
+    goal_timeout_sec: 30.0
+    use_icp: false
+    goal: {label: OPEN, xy: [4.234, 11.0], yaw: 0.0}
+    probes: {OPEN: [4.234, 11.0]}
+  - name: 2025_open_continuous
+    world: rmuc_2025
+    spawn: [4.234, 7.3, 0.0, 0.04]
+    observe_sec: 35.0
+    goal_timeout_sec: 30.0
+    use_icp: true
+    gicp_continuous: true
+    goal: {label: OPEN, xy: [4.234, 11.0], yaw: 0.0}
+    probes: {OPEN: [4.234, 11.0]}

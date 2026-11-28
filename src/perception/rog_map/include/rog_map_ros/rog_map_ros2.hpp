@@ -36,6 +36,7 @@
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp_lifecycle/lifecycle_node.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
+#include <sensor_msgs/point_cloud2_iterator.hpp>
 #include <tf2/exceptions.h>
 #include <tf2/time.h>
 #include <tf2_ros/buffer.h>
@@ -161,6 +162,7 @@ class ROGMapROS : public ROGMap
   }
 
   ROGMapVisualizer::Publishers vm_;
+  rclcpp::Time visualization_stamp_;
 
   struct ROSCallback
   {
@@ -288,6 +290,97 @@ class ROGMapROS : public ROGMap
     updateMapInternal(temp_pc, temp_pose);
   }
 
+  void refreshLayers() override
+  {
+    ROGMap::refreshLayers();
+    if (!cfg_.visualization_en || map_empty_ || !layer_ || layer_->empty()) {
+      return;
+    }
+    visualization_stamp_ = now();
+    if (vm_.layer_value_pub && vm_.layer_value_pub->get_subscription_count() >= 1) {
+      nav_msgs::msg::OccupancyGrid grid;
+      fillLayerMaskGrid(fused_projection_mask_, grid);
+      vm_.layer_value_pub->publish(grid);
+    }
+    if (vm_.layer_value_dynamic_pub &&
+        vm_.layer_value_dynamic_pub->get_subscription_count() >= 1) {
+      nav_msgs::msg::OccupancyGrid grid;
+      fillLayerMaskGrid(layer_->mask(), grid);
+      vm_.layer_value_dynamic_pub->publish(grid);
+    }
+    if (vm_.layer_value_static_pub &&
+        vm_.layer_value_static_pub->get_subscription_count() >= 1) {
+      nav_msgs::msg::OccupancyGrid grid;
+      fillLayerMaskGrid(prior_projection_mask_, grid);
+      vm_.layer_value_static_pub->publish(grid);
+    }
+    if (vm_.layer_type_pub && vm_.layer_type_pub->get_subscription_count() >= 1) {
+      std::vector<uint8_t> types(layer_->cells().size(), 0U);
+      for (size_t i = 0; i < layer_->cells().size(); ++i) {
+        switch (layer_->cells()[i].type) {
+        case CellType::UNKNOWN:
+          types[i] = 0U;
+          break;
+        case CellType::FREE:
+          types[i] = 33U;
+          break;
+        case CellType::PASSABLE:
+          types[i] = 66U;
+          break;
+        case CellType::OCCUPIED:
+          types[i] = 100U;
+          break;
+        }
+      }
+      nav_msgs::msg::OccupancyGrid grid;
+      fillLayerGrid(types, grid);
+      vm_.layer_type_pub->publish(grid);
+    }
+    if (vm_.layer_confidence_pub && vm_.layer_confidence_pub->get_subscription_count() >= 1) {
+      std::vector<uint8_t> confidence(layer_->cells().size(), 0U);
+      for (size_t i = 0; i < layer_->cells().size(); ++i) {
+        confidence[i] = static_cast<uint8_t>(
+          std::clamp(static_cast<int>(std::round(layer_->cells()[i].confidence * 100.0f)), 0, 100));
+      }
+      nav_msgs::msg::OccupancyGrid grid;
+      fillLayerGrid(confidence, grid);
+      vm_.layer_confidence_pub->publish(grid);
+    }
+    if (vm_.layer_reason_pub && vm_.layer_reason_pub->get_subscription_count() >= 1) {
+      std::vector<uint8_t> reasons(layer_->cells().size(), 0U);
+      for (size_t i = 0; i < layer_->cells().size(); ++i) {
+        const auto & cell = layer_->cells()[i];
+        reasons[i] = cell.hole_filled && cell.type == CellType::OCCUPIED
+          ? 6U
+          : static_cast<uint8_t>(cell.raw_reason);
+      }
+      nav_msgs::msg::OccupancyGrid grid;
+      fillLayerGrid(reasons, grid);
+      vm_.layer_reason_pub->publish(grid);
+    }
+    if (vm_.layer_occupancy_ratio_pub &&
+        vm_.layer_occupancy_ratio_pub->get_subscription_count() >= 1) {
+      std::vector<uint8_t> ratios(layer_->cells().size(), 0U);
+      for (size_t i = 0; i < layer_->cells().size(); ++i) {
+        ratios[i] = static_cast<uint8_t>(std::clamp(
+          static_cast<int>(std::round(layer_->cells()[i].vertical_occupancy_ratio * 100.0f)), 0, 100));
+      }
+      nav_msgs::msg::OccupancyGrid grid;
+      fillLayerGrid(ratios, grid);
+      vm_.layer_occupancy_ratio_pub->publish(grid);
+    }
+    if (vm_.layer_height_delta_pub && vm_.layer_height_delta_pub->get_subscription_count() >= 1) {
+      sensor_msgs::msg::PointCloud2 height_delta_cloud;
+      fillLayerHeightDeltaCloud(height_delta_cloud);
+      vm_.layer_height_delta_pub->publish(height_delta_cloud);
+    }
+    if (field_ && field_->isValid() && vm_.field_pub && vm_.field_pub->get_subscription_count() >= 1) {
+      sensor_msgs::msg::PointCloud2 field_cloud;
+      fillFieldCloud(field_cloud);
+      vm_.field_pub->publish(field_cloud);
+    }
+  }
+
   void vizCallback()
   {
     if (!cfg_.visualization_en) {
@@ -300,6 +393,7 @@ class ROGMapROS : public ROGMap
       return;
     }
 
+    visualization_stamp_ = now();
     const RobotState robot_state = getRobotState();
     Vec3f box_max = robot_state.p + cfg_.visualization_range / 2;
     Vec3f box_min = robot_state.p - cfg_.visualization_range / 2;
@@ -326,68 +420,6 @@ class ROGMapROS : public ROGMap
       vm_.unknown_inf_pub->publish(cloud_msg);
     }
 
-    if (layer_ && !layer_->empty()) {
-      if (vm_.layer_value_pub && vm_.layer_value_pub->get_subscription_count() >= 1) {
-        nav_msgs::msg::OccupancyGrid grid;
-        fillLayerMaskGrid(fused_projection_mask_, grid);
-        vm_.layer_value_pub->publish(grid);
-      }
-      if (vm_.layer_value_dynamic_pub &&
-          vm_.layer_value_dynamic_pub->get_subscription_count() >= 1) {
-        nav_msgs::msg::OccupancyGrid grid;
-        fillLayerMaskGrid(layer_->mask(), grid);
-        vm_.layer_value_dynamic_pub->publish(grid);
-      }
-      if (vm_.layer_value_static_pub &&
-          vm_.layer_value_static_pub->get_subscription_count() >= 1) {
-        nav_msgs::msg::OccupancyGrid grid;
-        fillLayerMaskGrid(prior_projection_mask_, grid);
-        vm_.layer_value_static_pub->publish(grid);
-      }
-      if (vm_.layer_type_pub && vm_.layer_type_pub->get_subscription_count() >= 1) {
-        std::vector<uint8_t> types(layer_->cells().size(), 0U);
-        for (size_t i = 0; i < layer_->cells().size(); ++i) {
-          switch (layer_->cells()[i].type) {
-          case CellType::UNKNOWN:
-            types[i] = 0U;
-            break;
-          case CellType::FREE:
-            types[i] = 33U;
-            break;
-          case CellType::PASSABLE:
-            types[i] = 66U;
-            break;
-          case CellType::OCCUPIED:
-            types[i] = 100U;
-            break;
-          }
-        }
-        nav_msgs::msg::OccupancyGrid grid;
-        fillLayerGrid(types, grid);
-        vm_.layer_type_pub->publish(grid);
-      }
-      if (vm_.layer_confidence_pub && vm_.layer_confidence_pub->get_subscription_count() >= 1) {
-        std::vector<uint8_t> confidence(layer_->cells().size(), 0U);
-        for (size_t i = 0; i < layer_->cells().size(); ++i) {
-          confidence[i] = static_cast<uint8_t>(
-            std::clamp(static_cast<int>(std::round(layer_->cells()[i].confidence * 100.0f)), 0, 100));
-        }
-        nav_msgs::msg::OccupancyGrid grid;
-        fillLayerGrid(confidence, grid);
-        vm_.layer_confidence_pub->publish(grid);
-      }
-      if (vm_.layer_height_delta_pub && vm_.layer_height_delta_pub->get_subscription_count() >= 1) {
-        sensor_msgs::msg::PointCloud2 height_delta_cloud;
-        fillLayerHeightDeltaCloud(height_delta_cloud);
-        vm_.layer_height_delta_pub->publish(height_delta_cloud);
-      }
-    }
-
-    if (field_ && field_->isValid() && vm_.field_pub && vm_.field_pub->get_subscription_count() >= 1) {
-      sensor_msgs::msg::PointCloud2 field_cloud;
-      fillFieldCloud(field_cloud);
-      vm_.field_pub->publish(field_cloud);
-    }
     if (vm_.decay_cells_pub && vm_.decay_cells_pub->get_subscription_count() >= 1) {
       sensor_msgs::msg::PointCloud2 decay_cloud;
       fillDecayCellsCloud(decay_cloud);
@@ -400,7 +432,7 @@ class ROGMapROS : public ROGMap
       boxSearch(box_min, box_max, FRONTIER, frontier_map);
       sensor_msgs::msg::PointCloud2 cloud_msg;
       vecEVec3fToPC2(frontier_map, cloud_msg);
-      cloud_msg.header.stamp = now();
+      cloud_msg.header.stamp = visualization_stamp_;
       vm_.frontier_pub->publish(cloud_msg);
     }
 
@@ -448,7 +480,7 @@ class ROGMapROS : public ROGMap
         esdf_map_->getPositiveESDFPointCloud(box_min, box_max, robot_state.p.z() - 0.5, pc);
         pcl::toROSMsg(pc, cloud_msg);
         cloud_msg.header.frame_id = cfg_.visualization_frame_id;
-        cloud_msg.header.stamp = now();
+        cloud_msg.header.stamp = visualization_stamp_;
         vm_.esdf_pub->publish(cloud_msg);
       }
 
@@ -457,13 +489,13 @@ class ROGMapROS : public ROGMap
       //     esdf_map_->getNegativeESDFPointCloud(box_min, box_max, robot_state.p.z() - 0.5, pc);
       //     pcl::toROSMsg(pc, cloud_msg);
       //     cloud_msg.header.frame_id = "world";
-      //     cloud_msg.header.stamp = now();
+      //     cloud_msg.header.stamp = visualization_stamp_;
       //     vm_.esdf_neg_pub->publish(cloud_msg);
       // }
 
 #ifdef ESDF_MAP_DEBUG
       esdf_map_->getESDFOccPC2(box_min, box_max, cloud_msg);
-      cloud_msg.header.stamp = now();
+      cloud_msg.header.stamp = visualization_stamp_;
       vm_.esdf_occ_pub->publish(cloud_msg);
 #endif
     }
@@ -545,6 +577,9 @@ class ROGMapROS : public ROGMap
             vm_.layer_value_static_pub->get_subscription_count() >= 1) ||
            (vm_.layer_type_pub && vm_.layer_type_pub->get_subscription_count() >= 1) ||
            (vm_.layer_confidence_pub && vm_.layer_confidence_pub->get_subscription_count() >= 1) ||
+           (vm_.layer_reason_pub && vm_.layer_reason_pub->get_subscription_count() >= 1) ||
+           (vm_.layer_occupancy_ratio_pub &&
+            vm_.layer_occupancy_ratio_pub->get_subscription_count() >= 1) ||
            (vm_.layer_height_delta_pub && vm_.layer_height_delta_pub->get_subscription_count() >= 1) ||
            (vm_.field_pub && vm_.field_pub->get_subscription_count() >= 1) ||
            (vm_.decay_cells_pub && vm_.decay_cells_pub->get_subscription_count() >= 1) ||
@@ -567,13 +602,13 @@ class ROGMapROS : public ROGMap
       pcl_cloud[i].z = static_cast<float>(points[i][2]);
     }
     pcl::toROSMsg(pcl_cloud, cloud);
-    cloud.header.stamp = now();
+    cloud.header.stamp = visualization_stamp_;
     cloud.header.frame_id = cfg_.visualization_frame_id;
   }
 
   void fillLayerGrid(const std::vector<uint8_t> & data, nav_msgs::msg::OccupancyGrid & grid)
   {
-    grid.header.stamp = now();
+    grid.header.stamp = visualization_stamp_;
     grid.header.frame_id = cfg_.visualization_frame_id;
     grid.info.resolution = static_cast<float>(layer_->resolution());
     grid.info.width = static_cast<uint32_t>(layer_->width());
@@ -598,9 +633,33 @@ class ROGMapROS : public ROGMap
 
   void fillLayerHeightDeltaCloud(sensor_msgs::msg::PointCloud2 & cloud)
   {
-    pcl::PointCloud<pcl::PointXYZI> pcl_cloud;
+    cloud = sensor_msgs::msg::PointCloud2();
+    sensor_msgs::PointCloud2Modifier modifier(cloud);
+    modifier.setPointCloud2Fields(
+      10,
+      "x", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "y", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "z", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "intensity", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "ground_z", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "ceiling_z", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "vertical_clearance", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "body_occupied", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "body_free", 1, sensor_msgs::msg::PointField::FLOAT32,
+      "body_unknown", 1, sensor_msgs::msg::PointField::FLOAT32);
     const auto & cells = layer_->cells();
-    pcl_cloud.reserve(cells.size());
+    modifier.resize(cells.size());
+    sensor_msgs::PointCloud2Iterator<float> out_x(cloud, "x");
+    sensor_msgs::PointCloud2Iterator<float> out_y(cloud, "y");
+    sensor_msgs::PointCloud2Iterator<float> out_z(cloud, "z");
+    sensor_msgs::PointCloud2Iterator<float> out_intensity(cloud, "intensity");
+    sensor_msgs::PointCloud2Iterator<float> out_ground(cloud, "ground_z");
+    sensor_msgs::PointCloud2Iterator<float> out_ceiling(cloud, "ceiling_z");
+    sensor_msgs::PointCloud2Iterator<float> out_clearance(cloud, "vertical_clearance");
+    sensor_msgs::PointCloud2Iterator<float> out_body_occupied(cloud, "body_occupied");
+    sensor_msgs::PointCloud2Iterator<float> out_body_free(cloud, "body_free");
+    sensor_msgs::PointCloud2Iterator<float> out_body_unknown(cloud, "body_unknown");
+    size_t output_count = 0U;
     for (int y = 0; y < layer_->height(); ++y) {
       for (int x = 0; x < layer_->width(); ++x) {
         const size_t idx =
@@ -612,18 +671,33 @@ class ROGMapROS : public ROGMap
         if (cell.type == CellType::UNKNOWN) {
           continue;
         }
-        pcl::PointXYZI p;
-        p.x =
+        *out_x =
           static_cast<float>(layer_->origin().x() + (static_cast<double>(x) + 0.5) * layer_->resolution());
-        p.y =
+        *out_y =
           static_cast<float>(layer_->origin().y() + (static_cast<double>(y) + 0.5) * layer_->resolution());
-        p.z = cell.occupied_z_max_abs;
-        p.intensity = cell.height_delta;
-        pcl_cloud.push_back(p);
+        *out_z = cell.occupied_z_max_abs;
+        *out_intensity = cell.height_delta;
+        *out_ground = cell.ground_z_abs;
+        *out_ceiling = cell.ceiling_z_abs;
+        *out_clearance = cell.vertical_clearance;
+        *out_body_occupied = static_cast<float>(cell.body_occupied_count);
+        *out_body_free = static_cast<float>(cell.body_free_count);
+        *out_body_unknown = static_cast<float>(cell.body_unknown_count);
+        ++out_x;
+        ++out_y;
+        ++out_z;
+        ++out_intensity;
+        ++out_ground;
+        ++out_ceiling;
+        ++out_clearance;
+        ++out_body_occupied;
+        ++out_body_free;
+        ++out_body_unknown;
+        ++output_count;
       }
     }
-    pcl::toROSMsg(pcl_cloud, cloud);
-    cloud.header.stamp = now();
+    modifier.resize(output_count);
+    cloud.header.stamp = visualization_stamp_;
     cloud.header.frame_id = cfg_.visualization_frame_id;
   }
 
@@ -655,7 +729,7 @@ class ROGMapROS : public ROGMap
       }
     }
     pcl::toROSMsg(pcl_cloud, cloud);
-    cloud.header.stamp = now();
+    cloud.header.stamp = visualization_stamp_;
     cloud.header.frame_id = cfg_.visualization_frame_id;
   }
 
@@ -679,7 +753,7 @@ class ROGMapROS : public ROGMap
       pcl_cloud.push_back(p);
     }
     pcl::toROSMsg(pcl_cloud, cloud);
-    cloud.header.stamp = now();
+    cloud.header.stamp = visualization_stamp_;
     cloud.header.frame_id = cfg_.visualization_frame_id;
   }
 
@@ -734,6 +808,8 @@ class ROGMapROS : public ROGMap
       vm_.layer_value_static_pub = pubs.layer_value_static_pub;
       vm_.layer_type_pub = pubs.layer_type_pub;
       vm_.layer_confidence_pub = pubs.layer_confidence_pub;
+      vm_.layer_reason_pub = pubs.layer_reason_pub;
+      vm_.layer_occupancy_ratio_pub = pubs.layer_occupancy_ratio_pub;
       vm_.mkr_arr_pub = pubs.mkr_arr_pub;
     }
 

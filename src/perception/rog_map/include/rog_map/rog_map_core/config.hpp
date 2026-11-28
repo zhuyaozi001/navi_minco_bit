@@ -302,6 +302,9 @@ public:
     tunnel_height_delta_min = 0.24;
     tunnel_height_delta_max = 0.40;
     tunnel_occupancy_ratio_max = 0.55;
+    vehicle_clearance_enable = false;
+    vehicle_height = 0.2137;
+    vehicle_vertical_margin = 0.0263;
     passable_cost = 50;
     passable_as_free = true;
     layer_hysteresis_en = true;
@@ -321,6 +324,9 @@ public:
     load("projection.tunnel_height_delta_min", tunnel_height_delta_min);
     load("projection.tunnel_height_delta_max", tunnel_height_delta_max);
     load("projection.tunnel_occupancy_ratio_max", tunnel_occupancy_ratio_max);
+    load("projection.vehicle_clearance_enable", vehicle_clearance_enable);
+    load("projection.vehicle_height", vehicle_height);
+    load("projection.vehicle_vertical_margin", vehicle_vertical_margin);
     load("projection.passable_cost", passable_cost);
     load("projection.passable_as_free", passable_as_free);
     load("projection.hysteresis_enable", layer_hysteresis_en);
@@ -392,6 +398,12 @@ public:
       throw std::invalid_argument(
         "projection.tunnel_height_delta_max must be a vertical height difference greater than or equal "
         "to tunnel_height_delta_min.");
+    }
+    if (!std::isfinite(vehicle_height) || vehicle_height <= 0.0 ||
+        !std::isfinite(vehicle_vertical_margin) || vehicle_vertical_margin < 0.0) {
+      throw std::invalid_argument(
+        "projection.vehicle_height must be positive and projection.vehicle_vertical_margin must be "
+        "a non-negative finite vertical distance.");
     }
 
     field_en = true;
@@ -575,6 +587,9 @@ public:
   double tunnel_height_delta_min{0.24};
   double tunnel_height_delta_max{0.40};
   double tunnel_occupancy_ratio_max{0.55};
+  bool vehicle_clearance_enable{false};
+  double vehicle_height{0.2137};
+  double vehicle_vertical_margin{0.0263};
   int passable_cost{50};
   bool layer_hysteresis_en{true};
   int layer_hysteresis_count{2};

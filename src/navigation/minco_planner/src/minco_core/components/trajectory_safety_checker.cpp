@@ -89,7 +89,7 @@ bool TrajectorySafetyChecker::checkTrajectory(const traj_opt::Trajectory & traj)
     return false;
   }
 
-  const double spatial_dt = max_velocity > 1e-6 ? resolution / max_velocity : sample_dt_;
+  const double spatial_dt = max_velocity > 1e-6 ? 0.5 * resolution / max_velocity : sample_dt_;
   const double effective_dt = std::min(sample_dt_, spatial_dt);
   if (!std::isfinite(effective_dt) || effective_dt <= 0.0) {
     return false;

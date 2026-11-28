@@ -1,5 +1,7 @@
 #include "traj_opt/minco_optimizer.hpp"
 
+#include <atomic>
+
 #define POS_IDX 0
 #define VEL_IDX 1
 #define ACC_IDX 2
@@ -274,6 +276,11 @@ void MincoOptimizer::constraintsFunctional(const VecDf & T,
           esdf_dist = query.distance;
           esdf_grad = query.gradient;
         } else {
+          static std::atomic<bool> log_first_query_failure{false};
+          if (!log_first_query_failure.exchange(true)) {
+            std::cout << "[MincoPlanner] first optimizer query failure: status="
+                      << rog_map::queryStatusName(query.status) << " pos=" << pos.transpose() << std::endl;
+          }
           ++query_failure_count;
         }
 

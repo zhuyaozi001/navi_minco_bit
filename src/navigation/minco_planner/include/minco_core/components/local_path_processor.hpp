@@ -23,6 +23,7 @@ public:
   void configure(double lookahead_dist,
     double max_vel,
     double max_acc,
+    double collision_dist,
     double traj_goal_tolerance,
     rclcpp::Clock::SharedPtr clock,
     rclcpp::Logger logger);
@@ -47,6 +48,7 @@ private:
   double lookahead_dist_{5.0};
   double max_vel_{2.0};
   double max_acc_{4.0};
+  double collision_dist_{0.3};
   double traj_goal_tolerance_{0.5};
   mutable std::mutex progress_mutex_;
   mutable bool has_progress_{false};

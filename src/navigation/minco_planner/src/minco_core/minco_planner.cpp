@@ -115,6 +115,10 @@ void MincoPlanner::configureMincoPerfLogging(
   perf_cfg.csv_flush_every_n = csv_flush_every_n;
 
   planner_perf_monitor_.configure(perf_cfg, logger_);
+  RCLCPP_WARN(logger_, "[MincoPlanner] performance config: enable=%d detailed=%d path=%s",
+    planner_perf_monitor_.enabled() ? 1 : 0,
+    planner_perf_monitor_.detailedCsvEnabled() ? 1 : 0,
+    perf_cfg.detailed_csv_path.c_str());
 }
 
 bool MincoPlanner::configureRogMap(
@@ -201,7 +205,7 @@ void MincoPlanner::rebuildModeDependentQueries()
     smac_planner_->setESDFQuery(mode_context_->dynamicQuery());
   }
   if (minco_optimizer_) {
-    minco_optimizer_->setMap(mode_context_->dynamicQuery());
+    minco_optimizer_->setMap(mode_context_->optimizerQuery());
   }
   if (corridor_gen_) {
     corridor_gen_->setMap(mode_context_->dynamicQuery());
@@ -523,7 +527,8 @@ void MincoPlanner::configure(const nav2_util::LifecycleNode::WeakPtr & parent,
 
   local_path_processor_ = std::make_unique<LocalPathProcessor>();
   local_path_processor_->configure(
-    lookahead_dist_, minco_config.max_vel, minco_config.max_acc, traj_goal_tolerance_, clock_, logger_);
+    lookahead_dist_, minco_config.max_vel, minco_config.max_acc, collision_dist,
+    traj_goal_tolerance_, clock_, logger_);
 
   safety_checker_ = std::make_unique<TrajectorySafetyChecker>();
   safety_checker_->configure(collision_dist, 0.05, clock_, logger_);
@@ -559,7 +564,7 @@ void MincoPlanner::configure(const nav2_util::LifecycleNode::WeakPtr & parent,
   visualizer_->configure(parent, output_frame_);
 
   minco_optimizer_ = std::make_unique<MincoOptimizer>(minco_config);
-  minco_optimizer_->setMap(mode_context_ ? mode_context_->dynamicQuery() : nullptr);
+  minco_optimizer_->setMap(mode_context_ ? mode_context_->optimizerQuery() : nullptr);
 
   corridor_gen_ = std::make_shared<SimpleCorridorGenerator>();
   corridor_gen_->setMap(mode_context_ ? mode_context_->dynamicQuery() : nullptr);
@@ -1007,6 +1012,11 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
       visualizer_->clearLocalEndPoint();
     }
   }
+  static std::atomic<bool> log_seed{false};
+  if (!log_seed.exchange(true)) {
+    RCLCPP_WARN(logger_, "[MincoPlanner] replan diagnostic: seed valid=%d dense=%zu sparse=%zu",
+      seed.valid ? 1 : 0, seed.dense_path.size(), seed.sparse_waypoints.size());
+  }
   if (!seed.valid) {
     return finish(false, "COLLISION");
   }
@@ -1149,6 +1159,10 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
   }
 
   // 8. Optimize.
+  static std::atomic<bool> log_optimize_begin{false};
+  if (!log_optimize_begin.exchange(true)) {
+    RCLCPP_WARN(logger_, "[MincoPlanner] replan diagnostic: optimize begin N=%d", N);
+  }
   const auto opt_start_steady =
     record_perf ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
   if (perf) {
@@ -1158,6 +1172,54 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
   auto opt_start_time = clock_->now().seconds();
   double final_cost =
     minco_optimizer_->optimize(sparse_path, start_state, end_state, local_vmaxs, opt_traj);
+  static std::atomic<bool> log_optimize_end{false};
+  if (!log_optimize_end.exchange(true)) {
+    RCLCPP_WARN(logger_,
+      "[MincoPlanner] replan diagnostic: optimize end cost=%.6g ret=%d iterations=%d query_failures=%llu",
+      final_cost, minco_optimizer_->lastReturnCode(), minco_optimizer_->lastIterationCount(),
+      static_cast<unsigned long long>(minco_optimizer_->lastQueryFailureCount()));
+  }
+  int feasibility_retries = 0;
+  constexpr int kMaxFeasibilityRetries = 3;
+  vec_Vec3f retry_points;
+  VecDf retry_durations;
+  bool has_safe_geometry = false;
+  for (int retry = 0; retry < kMaxFeasibilityRetries && std::isfinite(final_cost); ++retry) {
+    const double max_vel_rate = opt_traj.getMaxVelRate();
+    const double max_acc_rate = opt_traj.getMaxAccRate();
+    if (!std::isfinite(max_vel_rate) || !std::isfinite(max_acc_rate)) {
+      break;
+    }
+    const double vel_ratio = max_vel_rate / (1.2 * minco_config.max_vel);
+    const double acc_ratio = std::sqrt(max_acc_rate / (1.2 * minco_config.max_acc));
+    const double required_scale = std::max(vel_ratio, acc_ratio);
+    if (required_scale <= 1.0) {
+      break;
+    }
+    const auto waypoints = opt_traj.getWaypoints();
+    const auto durations = opt_traj.getDurations();
+    if (waypoints.size() < 2U || durations.size() != static_cast<int>(waypoints.size()) - 1) {
+      break;
+    }
+    const bool candidate_collision_free = checkCollision(opt_traj);
+    if (candidate_collision_free || !has_safe_geometry) {
+      retry_points.clear();
+      retry_points.reserve(waypoints.size() - 2U);
+      for (size_t i = 1; i + 1 < waypoints.size(); ++i) {
+        retry_points.emplace_back(waypoints[i]);
+      }
+      retry_durations = durations;
+      has_safe_geometry = candidate_collision_free;
+    }
+    retry_durations *= std::max(1.10, 1.15 * required_scale);
+    minco_optimizer_->setInitPsAndTs(retry_points, retry_durations);
+    ++feasibility_retries;
+    MincoOptimizer::Config retry_config = minco_config;
+    retry_config.penaltyWeights(2) *= std::pow(10.0, feasibility_retries);
+    minco_optimizer_->setConfig(retry_config);
+    final_cost = minco_optimizer_->optimize(sparse_path, start_state, end_state, local_vmaxs, opt_traj);
+  }
+  minco_optimizer_->setConfig(minco_config);
   if (perf) {
     perf->optimizer_time_ms =
       std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - opt_start_steady).count();

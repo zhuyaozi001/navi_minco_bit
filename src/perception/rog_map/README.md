@@ -93,7 +93,9 @@ flowchart LR
 | `/rog_map/layer_value_static` | 仅 PGM 静态先验在当前 ROGMap 网格上的二维障碍投影 |
 | `/rog_map/layer_type` | 四类投影结果；RViz Map 使用 `costmap` 配色显示 UNKNOWN/FREE/PASSABLE/OCCUPIED |
 | `/rog_map/layer_confidence` | 分类置信度 |
-| `/rog_map/layer_height_delta` | 柱内高度变化 |
+| `/rog_map/layer_reason` | 逐格分类原因：0=观测不足，1=空柱，2=薄表面，3=实体竖墙，4=中空隧道，5=模糊占据，6=邻域补洞 |
+| `/rog_map/layer_occupancy_ratio` | 柱内垂直占据率，范围 0~100；配合原因 3/5 判断墙体或模糊占据 |
+| `/rog_map/layer_height_delta` | `x/y/z/intensity` 保持柱位置、最高占据和高度差；附加 `ground_z`、`ceiling_z`、`vertical_clearance`、`body_occupied/free/unknown` 字段用于净空诊断 |
 | `/rog_map/field` | 势场/距离场诊断 |
 | `/rog_map/decay_cells` | 衰减单元诊断 |
 | `/rog_map/map_bound` | 当前滑动地图边界 |
@@ -190,6 +192,7 @@ projection:
 | `surface_height_delta_max` | 平整表面高度变化阈值 |
 | `wall_height_delta_min`, `wall_occupancy_ratio_min` | 墙面判据 |
 | `tunnel_height_delta_*`, `tunnel_occupancy_ratio_max` | 低矮/夹层地形分类判据 |
+| `vehicle_clearance_enable`, `vehicle_height`, `vehicle_vertical_margin` | 实验性车辆绝对净空分类；默认关闭，开启后以地面到顶面的实际净空取代柱跨度作为洞穴判据 |
 | `passable_cost` | 可通行但有代价区域的规划代价 |
 | `hysteresis_count`, `obstacle_hold_time` | 分类迟滞与保持 |
 | `mask_filter_en` / `fill_occ_min` / `denoise_occ_max` | 二维 8 邻域补洞与孤立障碍去噪 |
@@ -232,9 +235,13 @@ projection:
 
 ProjectionLayer 的分类证据来自指定绝对 Z 范围内的单柱体素，因此雷达高度、俯仰/横滚、车体遮挡和地面回波密度会直接改变观测体素数与高度跨度。地面点云不足时，柱更容易落入 `UNKNOWN` 或证据不足分支；单纯放宽 Z 范围又可能把车体、自身结构或高处噪声引入投影。
 
+### 实验性车辆净空分类
+
+`vehicle_clearance_enable` 默认关闭。开启后，扫描器跳过虚拟地面，将第一段薄占据面作为地面候选、其后第一段占据作为顶面候选；只有实际净空达到 `vehicle_height + vehicle_vertical_margin`、车身高度带无占据且 `3×3` 邻域地面连续时才放行。`unknown_as_occupied=true` 时还要求自由观测达到最少样本并占多数；为 false 时未知车身带不单独构成障碍，与原有 UNKNOWN 语义一致。车身带明确占据或净空不足均为 `OCCUPIED`。该分支只处理单层地面和门楣，不是多楼层地图，也不能替代水平车体外廓检查。
+
 ### 尚未支持坡面分割
 
-当前没有跨 XY 邻域的坡面拟合、法向连续性分析或坡面实例分割；`surface_height_delta_max` 只判断单柱内的占据高度跨度，不能稳定区分普通可通行坡面、堡垒斜面和垂直结构。因此堡垒与普通坡面的区分仍依赖先验地图、场地区域知识和人工参数，不能把当前 ProjectionLayer 描述为通用地形分析器。
+当前没有用于地形分类的跨 XY 坡面拟合、法向连续性分析或坡面实例分割；净空实验中的 `3×3` 邻域只验证地面高度连续性。`surface_height_delta_max` 仍用于判断单柱薄表面，不能稳定区分普通可通行坡面、堡垒斜面和垂直结构。因此堡垒与普通坡面的区分仍依赖先验地图、场地区域知识和人工参数，不能把当前 ProjectionLayer 描述为通用地形分析器。
 
 后续改进应优先建立带雷达安装变化的坡面/堡垒数据集，再评估地面提取、邻域法向/坡度估计与先验融合，而不是只继续叠加单柱阈值。
 

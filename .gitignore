@@ -39,3 +39,5 @@ test/
 tests/
 test_*
 *_test.*
+!src/perception/rog_map/tests/
+!src/perception/rog_map/tests/test_projection_layer.cpp

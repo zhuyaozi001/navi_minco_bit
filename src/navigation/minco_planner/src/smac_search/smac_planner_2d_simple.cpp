@@ -22,6 +22,7 @@
 #include <string>
 
 #include "nav2_costmap_2d/cost_values.hpp"
+#include "minco_core/components/map_query_adapters.hpp"
 
 #include <Eigen/Core>
 
@@ -59,7 +60,7 @@ void SmacPlanner2DSimple::setMap(const std::shared_ptr<rog_map::MapQueryInterfac
 void SmacPlanner2DSimple::setESDFQuery(
   const std::shared_ptr<rog_map::MapQueryInterface> & query)
 {
-  esdf_query_ = query;
+  esdf_query_ = static_esdf_query_ ? static_esdf_query_ : query;
   planning_id_ = 0u;
   std::fill(esdf_cost_cache_id_.begin(), esdf_cost_cache_id_.end(), 0u);
   std::fill(esdf_distance_cache_id_.begin(), esdf_distance_cache_id_.end(), 0u);
@@ -106,6 +107,14 @@ void SmacPlanner2DSimple::configure(rclcpp_lifecycle::LifecycleNode::SharedPtr n
   };
 
   use_esdf_cost_ = declare_or_get("smac_2d.use_esdf_cost", false);
+  use_static_esdf_ = declare_or_get("smac_2d.use_static_esdf", false);
+  dynamic_block_confirmations_ = static_cast<int>(std::max<int64_t>(
+    1, declare_or_get("smac_2d.dynamic_block_confirmations", int64_t{1})));
+  if (use_static_esdf_ && costmap_ros_ && costmap_ros_->getCostmap()) {
+    static_esdf_query_ = std::make_shared<Nav2CostmapQuery>(costmap_ros_->getCostmap(), true);
+  }
+  RCLCPP_WARN(node_->get_logger(), "[SMAC 2D] global ESDF source=%s dynamic_block_confirmations=%d",
+    static_esdf_query_ ? "STATIC_PRIOR" : "DYNAMIC_ROG", dynamic_block_confirmations_);
   esdf_weight_ = static_cast<float>(declare_or_get("smac_2d.esdf_weight", 1.0));
   esdf_decay_ = static_cast<float>(declare_or_get("smac_2d.esdf_decay", 0.5));
   esdf_max_cost_ = static_cast<float>(declare_or_get("smac_2d.esdf_max_cost", 5.0));
@@ -142,6 +151,7 @@ void SmacPlanner2DSimple::ensureSearchBuffers()
     esdf_cost_cache_id_.assign(size, 0u);
     esdf_distance_cache_.assign(size, 0.0);
     esdf_distance_cache_id_.assign(size, 0u);
+    esdf_block_streak_.assign(size, 0u);
   }
 }
 
@@ -214,7 +224,23 @@ bool SmacPlanner2DSimple::isESDFCollision(unsigned int mx, unsigned int my)
     return false;
   }
   double distance = 0.0;
-  return getESDFDistance(mx, my, distance) && distance < collision_distance_;
+  if (!getESDFDistance(mx, my, distance)) {
+    return false;
+  }
+  const size_t index = static_cast<size_t>(my) * size_x_ + mx;
+  const bool blocked = distance < collision_distance_;
+  if (!blocked) {
+    esdf_block_streak_[index] = 0u;
+    return false;
+  }
+  if (use_static_esdf_ || dynamic_block_confirmations_ <= 1) {
+    return true;
+  }
+  uint32_t & streak = esdf_block_streak_[index];
+  if (streak < static_cast<uint32_t>(dynamic_block_confirmations_)) {
+    ++streak;
+  }
+  return streak >= static_cast<uint32_t>(dynamic_block_confirmations_);
 }
 
 float SmacPlanner2DSimple::getESDFPotentialCost(unsigned int mx, unsigned int my)

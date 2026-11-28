@@ -1,9 +1,11 @@
 #include "minco_core/components/map_query_adapters.hpp"
 
 #include "tf2/time.h"
+#include "rog_map/esdf_utils.hpp"
 
 #include <Eigen/Geometry>
 
+#include <algorithm>
 #include <cmath>
 
 namespace minco_planner {
@@ -33,7 +35,8 @@ bool isLethalCost(const unsigned char cost)
 
 }  // namespace
 
-Nav2CostmapQuery::Nav2CostmapQuery(nav2_costmap_2d::Costmap2D * costmap) : costmap_(costmap)
+Nav2CostmapQuery::Nav2CostmapQuery(nav2_costmap_2d::Costmap2D * costmap, bool build_distance_field)
+: costmap_(costmap), build_distance_field_(build_distance_field)
 {
 }
 
@@ -127,6 +130,27 @@ rog_map::QueryResult Nav2CostmapQuery::query(const Eigen::Vector3d & pos) const
     result.status = rog_map::QueryStatus::NONFINITE_INPUT;
     return result;
   }
+  if (build_distance_field_) {
+    std::call_once(distance_field_once_, [this]() {
+      std::vector<unsigned char> costs;
+      if (!copyValues(costs)) {
+        return;
+      }
+      std::vector<uint8_t> mask(costs.size(), 1U);
+      for (size_t i = 0; i < costs.size(); ++i) {
+        if (costs[i] == nav2_costmap_2d::LETHAL_OBSTACLE) {
+          mask[i] = 0U;
+        }
+      }
+      std::vector<double> dist_sq;
+      rog_map::ESDFUtils::computeEDT2D(
+        static_cast<int>(sizeX()), static_cast<int>(sizeY()), mask, dist_sq);
+      distance_field_.resize(costs.size());
+      for (size_t i = 0; i < costs.size(); ++i) {
+        distance_field_[i] = static_cast<float>(std::sqrt(dist_sq[i]) * resolution());
+      }
+    });
+  }
   unsigned int mx = 0;
   unsigned int my = 0;
   if (!worldToMap(pos.x(), pos.y(), mx, my)) {
@@ -137,6 +161,15 @@ rog_map::QueryResult Nav2CostmapQuery::query(const Eigen::Vector3d & pos) const
   result.ok = true;
   result.status = rog_map::QueryStatus::OK;
   result.distance = isLethalCost(cost) ? -1.0 : resolution();
+  if (build_distance_field_) {
+    const size_t index = static_cast<size_t>(my) * sizeX() + mx;
+    if (index >= distance_field_.size()) {
+      result.ok = false;
+      result.status = rog_map::QueryStatus::SNAPSHOT_INVALID;
+      return result;
+    }
+    result.distance = distance_field_[index];
+  }
   result.gradient = Eigen::Vector3d::Zero();
   return result;
 }
@@ -146,9 +179,12 @@ FrameAwareRogQuery::FrameAwareRogQuery(std::shared_ptr<rog_map::MapQueryInterfac
   std::string planning_frame,
   std::string rog_frame,
   rclcpp::Clock::SharedPtr clock,
-  rclcpp::Logger logger)
-: raw_(std::move(raw)), tf_(std::move(tf)), planning_frame_(std::move(planning_frame)),
-  rog_frame_(std::move(rog_frame)), clock_(std::move(clock)), logger_(logger)
+  rclcpp::Logger logger,
+  std::shared_ptr<rog_map::MapQueryInterface> static_map,
+  bool static_nonfree_fail_closed)
+: raw_(std::move(raw)), static_map_(std::move(static_map)), tf_(std::move(tf)),
+  planning_frame_(std::move(planning_frame)), rog_frame_(std::move(rog_frame)),
+  clock_(std::move(clock)), logger_(logger), static_nonfree_fail_closed_(static_nonfree_fail_closed)
 {
 }
 
@@ -236,6 +272,93 @@ bool FrameAwareRogQuery::evaluate(const Eigen::Vector3d & pos, double & dist, Ei
   return result.ok;
 }
 
+void FrameAwareRogQuery::buildStaticDistance() const
+{
+  static_distance_.clear();
+  if (!static_map_ || static_map_->sizeX() == 0U || static_map_->sizeY() == 0U ||
+      !std::isfinite(static_map_->resolution()) || static_map_->resolution() <= 0.0) {
+    return;
+  }
+  std::vector<unsigned char> costs;
+  if (!static_map_->copyValues(costs)) {
+    return;
+  }
+  const int width = static_cast<int>(static_map_->sizeX());
+  const int height = static_cast<int>(static_map_->sizeY());
+  const double resolution = static_map_->resolution();
+  std::vector<uint8_t> mask(costs.size(), 1U);
+  std::vector<uint8_t> inverse_mask(costs.size(), 0U);
+  size_t obstacle_count = 0U;
+  for (size_t i = 0; i < costs.size(); ++i) {
+    if (costs[i] == nav2_costmap_2d::LETHAL_OBSTACLE) {
+      mask[i] = 0U;
+      inverse_mask[i] = 1U;
+      ++obstacle_count;
+    }
+  }
+  if (obstacle_count == 0U) {
+    return;
+  }
+
+  std::vector<double> dist_sq_pos;
+  std::vector<double> dist_sq_neg;
+  rog_map::ESDFUtils::computeEDT2D(width, height, mask, dist_sq_pos);
+  rog_map::ESDFUtils::computeEDT2D(width, height, inverse_mask, dist_sq_neg);
+  static_distance_.resize(costs.size());
+  const double far_distance = static_cast<double>(width + height) * resolution;
+  for (size_t i = 0; i < costs.size(); ++i) {
+    const double raw = mask[i] == 1U
+      ? (dist_sq_pos[i] >= 1.0e19 ? far_distance : std::sqrt(dist_sq_pos[i]) * resolution)
+      : (dist_sq_neg[i] >= 1.0e19 ? -far_distance : -std::sqrt(dist_sq_neg[i]) * resolution);
+    static_distance_[i] = static_cast<float>(raw);
+  }
+  RCLCPP_WARN(logger_, "[MincoPlanner] static signed EDT built: cells=%zu nonfree=%zu",
+    costs.size(), obstacle_count);
+}
+
+bool FrameAwareRogQuery::staticDistance(
+  const Eigen::Vector3d & pos, double & distance, Eigen::Vector3d & outward_gradient) const
+{
+  if (!static_map_ || static_distance_.empty()) {
+    return false;
+  }
+  unsigned int mx = 0U;
+  unsigned int my = 0U;
+  if (!static_map_->worldToMap(pos.x(), pos.y(), mx, my)) {
+    return false;
+  }
+  const int width = static_cast<int>(static_map_->sizeX());
+  const int height = static_cast<int>(static_map_->sizeY());
+  const double resolution = static_map_->resolution();
+  auto at = [&](int col, int row) {
+    return static_distance_[static_cast<size_t>(row) * static_cast<size_t>(width) +
+      static_cast<size_t>(col)];
+  };
+  const double px = (pos.x() - static_map_->originX()) / resolution - 0.5;
+  const double py = (pos.y() - static_map_->originY()) / resolution - 0.5;
+  const int ix = static_cast<int>(std::floor(px));
+  const int iy = static_cast<int>(std::floor(py));
+  if (ix < 0 || iy < 0 || ix + 1 >= width || iy + 1 >= height) {
+    distance = at(static_cast<int>(mx), static_cast<int>(my));
+    outward_gradient.setZero();
+    return std::isfinite(distance);
+  }
+  const double fx = px - ix;
+  const double fy = py - iy;
+  const double d00 = at(ix, iy);
+  const double d10 = at(ix + 1, iy);
+  const double d01 = at(ix, iy + 1);
+  const double d11 = at(ix + 1, iy + 1);
+  const double lerp_y0 = (1.0 - fx) * d00 + fx * d10;
+  const double lerp_y1 = (1.0 - fx) * d01 + fx * d11;
+  distance = (1.0 - fy) * lerp_y0 + fy * lerp_y1;
+  outward_gradient = Eigen::Vector3d(
+    ((1.0 - fy) * (d10 - d00) + fy * (d11 - d01)) / resolution,
+    ((1.0 - fx) * (d01 - d00) + fx * (d11 - d10)) / resolution,
+    0.0);
+  return std::isfinite(distance) && outward_gradient.allFinite();
+}
+
 rog_map::QueryResult FrameAwareRogQuery::query(const Eigen::Vector3d & pos) const
 {
   rog_map::QueryResult result;
@@ -247,12 +370,28 @@ rog_map::QueryResult FrameAwareRogQuery::query(const Eigen::Vector3d & pos) cons
     result.status = rog_map::QueryStatus::SNAPSHOT_INVALID;
     return result;
   }
+  if (static_map_) {
+    std::call_once(static_distance_once_, [this]() { buildStaticDistance(); });
+  }
   Eigen::Vector3d rog_pos = pos;
   if (!transformPlanningToRog(pos, rog_pos)) {
     result.status = rog_map::QueryStatus::TF_FAILED;
     return result;
   }
   result = raw_->query(rog_pos);
+  if (result.status == rog_map::QueryStatus::OUT_OF_MAP && static_map_) {
+    double static_distance = 0.0;
+    Eigen::Vector3d static_gradient = Eigen::Vector3d::Zero();
+    result.ok = true;
+    result.status = rog_map::QueryStatus::OK;
+    if (staticDistance(pos, static_distance, static_gradient)) {
+      result.distance = static_distance;
+      result.gradient = static_gradient;
+    } else {
+      result.distance = -1.0;
+      result.gradient = Eigen::Vector3d::Zero();
+    }
+  }
   if (!result.ok) {
     return result;
   }
@@ -263,6 +402,30 @@ rog_map::QueryResult FrameAwareRogQuery::query(const Eigen::Vector3d & pos) cons
   if (!std::isfinite(result.distance) || !result.gradient.allFinite()) {
     result.ok = false;
     result.status = rog_map::QueryStatus::NONFINITE_OUTPUT;
+    return result;
+  }
+  if (!static_map_) {
+    return result;
+  }
+  if (static_distance_.empty()) {
+    result.ok = false;
+    result.status = rog_map::QueryStatus::SNAPSHOT_INVALID;
+    return result;
+  }
+  if (static_nonfree_fail_closed_) {
+    unsigned int mx = 0U;
+    unsigned int my = 0U;
+    if (static_map_->worldToMap(pos.x(), pos.y(), mx, my) && !static_map_->isFree(mx, my)) {
+      result.distance = -1.0;
+      result.gradient = Eigen::Vector3d::Zero();
+      return result;
+    }
+  }
+  double static_distance = 0.0;
+  Eigen::Vector3d static_gradient = Eigen::Vector3d::Zero();
+  if (staticDistance(pos, static_distance, static_gradient) && static_distance < result.distance) {
+    result.distance = static_distance;
+    result.gradient = static_gradient;
   }
   return result;
 }

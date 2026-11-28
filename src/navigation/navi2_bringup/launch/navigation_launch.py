@@ -40,6 +40,7 @@ def generate_launch_description():
     planner_container_name = LaunchConfiguration('planner_container_name')
     use_respawn = LaunchConfiguration('use_respawn')
     log_level = LaunchConfiguration('log_level')
+    bond_timeout = LaunchConfiguration('bond_timeout')
 
     lifecycle_nodes = ['controller_server',
                        'smoother_server',
@@ -114,6 +115,12 @@ def generate_launch_description():
         'log_level', default_value='info',
         description='log level')
 
+    # 默认值与 nav2 自带默认(4.0s)一致, 真机不传即行为不变;
+    # 仿真调大以容忍定位恢复窗口内的 planner 心跳饿死(2026-11-17)。
+    declare_bond_timeout_cmd = DeclareLaunchArgument(
+        'bond_timeout', default_value='4.0',
+        description='Lifecycle bond heartbeat timeout in seconds')
+
     load_nodes = GroupAction(
         condition=IfCondition(PythonExpression(['not ', use_composition])),
         actions=[
@@ -185,7 +192,8 @@ def generate_launch_description():
                 arguments=['--ros-args', '--log-level', log_level],
                 parameters=[{'use_sim_time': use_sim_time},
                             {'autostart': autostart},
-                            {'node_names': lifecycle_nodes}]),
+                            {'node_names': lifecycle_nodes},
+                            {'bond_timeout': bond_timeout}]),
         ]
     )
 
@@ -236,7 +244,8 @@ def generate_launch_description():
                 name='lifecycle_manager_navigation',
                 parameters=[{'use_sim_time': use_sim_time,
                              'autostart': autostart,
-                             'node_names': lifecycle_nodes}]),
+                             'node_names': lifecycle_nodes,
+                             'bond_timeout': bond_timeout}]),
         ],
     )
 
@@ -269,6 +278,7 @@ def generate_launch_description():
     ld.add_action(declare_planner_container_name_cmd)
     ld.add_action(declare_use_respawn_cmd)
     ld.add_action(declare_log_level_cmd)
+    ld.add_action(declare_bond_timeout_cmd)
     # Add the actions to launch all of the navigation nodes
     ld.add_action(load_nodes)
     ld.add_action(load_planner_into_pointlio_container)

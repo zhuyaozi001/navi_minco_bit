@@ -9,6 +9,8 @@ namespace rog_map {
 
 namespace {
 
+constexpr double kClassificationTolerance = 1.0e-9;
+
 double elapsedMs(const std::chrono::steady_clock::time_point & start)
 {
   return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
@@ -47,8 +49,40 @@ CellType classifyCell(
   cell.occupied_z_min_abs = static_cast<float>(stats.occupied_z_min_abs);
   cell.occupied_z_max_abs = static_cast<float>(stats.occupied_z_max_abs);
   cell.height_delta = static_cast<float>(height_delta);
+  cell.body_occupied_count = static_cast<uint16_t>(std::clamp(stats.body_occupied_count, 0, 65535));
+  cell.body_free_count = static_cast<uint16_t>(std::clamp(stats.body_free_count, 0, 65535));
+  cell.body_unknown_count = static_cast<uint16_t>(std::clamp(stats.body_unknown_count, 0, 65535));
+  if (stats.ground_valid) {
+    cell.ground_z_abs = static_cast<float>(stats.ground_z_abs);
+  }
+  if (stats.ceiling_valid) {
+    cell.ceiling_z_abs = static_cast<float>(stats.ceiling_z_abs);
+  }
 
-  if (height_delta <= config.surface_height_delta_max) {
+  if (config.vehicle_clearance_enable && stats.ground_valid && stats.ceiling_valid) {
+    const double required_clearance = config.vehicle_height + config.vehicle_vertical_margin;
+    const double vertical_clearance = stats.ceiling_z_abs - stats.ground_z_abs;
+    cell.vertical_clearance = static_cast<float>(vertical_clearance);
+    cell.vehicle_clearance_candidate = true;
+    if (stats.body_occupied_count > 0 ||
+        vertical_clearance + kClassificationTolerance < required_clearance) {
+      cell.raw_reason = ProjectionClassReason::AMBIGUOUS_OCCUPIED;
+      cell.traversable = 0U;
+      return CellType::OCCUPIED;
+    }
+    const int body_observed = stats.body_free_count + stats.body_unknown_count;
+    if (config.unknown_as_occupied &&
+        (stats.body_free_count < min_observed || stats.body_free_count * 2 < body_observed)) {
+      cell.raw_reason = ProjectionClassReason::AMBIGUOUS_OCCUPIED;
+      cell.traversable = 0U;
+      return CellType::OCCUPIED;
+    }
+    cell.raw_reason = ProjectionClassReason::HOLLOW_TUNNEL;
+    cell.traversable = 1U;
+    return CellType::PASSABLE;
+  }
+
+  if (height_delta <= config.surface_height_delta_max + kClassificationTolerance) {
     cell.vertical_occupancy_ratio = 1.0F;
     cell.raw_reason = ProjectionClassReason::THIN_SURFACE;
     cell.traversable = 1U;
@@ -59,15 +93,16 @@ CellType classifyCell(
     std::clamp((static_cast<double>(stats.occupied_count - 1) * resolution) / height_delta, 0.0, 1.0);
   cell.vertical_occupancy_ratio = static_cast<float>(vertical_occupancy_ratio);
 
-  if (height_delta >= config.wall_height_delta_min &&
-      vertical_occupancy_ratio >= config.wall_occupancy_ratio_min) {
+  if (height_delta + kClassificationTolerance >= config.wall_height_delta_min &&
+      vertical_occupancy_ratio + kClassificationTolerance >= config.wall_occupancy_ratio_min) {
     cell.raw_reason = ProjectionClassReason::SOLID_VERTICAL_WALL;
     cell.traversable = 0U;
     return CellType::OCCUPIED;
   }
 
-  if (height_delta >= config.tunnel_height_delta_min && height_delta <= config.tunnel_height_delta_max &&
-      vertical_occupancy_ratio <= config.tunnel_occupancy_ratio_max) {
+  if (height_delta + kClassificationTolerance >= config.tunnel_height_delta_min &&
+      height_delta <= config.tunnel_height_delta_max + kClassificationTolerance &&
+      vertical_occupancy_ratio <= config.tunnel_occupancy_ratio_max + kClassificationTolerance) {
     cell.raw_reason = ProjectionClassReason::HOLLOW_TUNNEL;
     cell.traversable = 1U;
     return CellType::PASSABLE;
@@ -515,6 +550,10 @@ void ProjectionLayer::filterMask(
     }
   }
 
+  if (config.vehicle_clearance_enable) {
+    validateVehicleClearance(config, affected);
+  }
+
   if (config.mask_filter_en) {
     fillMask(config, affected);
     denoiseMask(config, affected);
@@ -539,6 +578,53 @@ void ProjectionLayer::filterMask(
   }
   if (view_time_ms) {
     *view_time_ms += elapsedMs(view_start);
+  }
+}
+
+void ProjectionLayer::validateVehicleClearance(
+  const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices)
+{
+  for (const int view_id : candidate_indices) {
+    const int x = view_id % width_;
+    const int y = view_id / width_;
+    CellData & cell = cell_buffer_[static_cast<size_t>(hashIndexFromLocal(x, y))];
+    if (!cell.vehicle_clearance_candidate || cell.raw_type != CellType::PASSABLE ||
+        cell.base_type != CellType::PASSABLE) {
+      continue;
+    }
+
+    std::vector<double> ground_samples;
+    ground_samples.reserve(9U);
+    for (int dy = -1; dy <= 1; ++dy) {
+      for (int dx = -1; dx <= 1; ++dx) {
+        const int nx = x + dx;
+        const int ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= width_ || ny >= height_) {
+          continue;
+        }
+        const CellData & neighbor =
+          cell_buffer_[static_cast<size_t>(hashIndexFromLocal(nx, ny))];
+        if (std::isfinite(neighbor.ground_z_abs)) {
+          ground_samples.push_back(neighbor.ground_z_abs);
+        }
+      }
+    }
+    bool ground_continuous = ground_samples.size() >= 3U;
+    if (ground_continuous) {
+      std::sort(ground_samples.begin(), ground_samples.end());
+      const double median = ground_samples[ground_samples.size() / 2U];
+      ground_continuous =
+        std::abs(static_cast<double>(cell.ground_z_abs) - median) <=
+        config.surface_height_delta_max + kClassificationTolerance;
+    }
+    if (!ground_continuous) {
+      cell.base_type = CellType::OCCUPIED;
+      cell.raw_reason = ProjectionClassReason::AMBIGUOUS_OCCUPIED;
+      cell.traversable = 0U;
+      cell.pending_type = CellType::OCCUPIED;
+      cell.pending_count = 0U;
+      cell.occupied_clear_deadline = 0.0;
+    }
   }
 }
 

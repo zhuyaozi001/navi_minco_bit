@@ -60,12 +60,16 @@ void PlannerModeContext::rebuildQueries(const std::shared_ptr<rog_map::MapQueryI
       global_query_ = std::make_shared<Nav2CostmapQuery>(costmap_ros->getCostmap());
     }
     dynamic_query_ = raw_rog_query ? std::make_shared<FrameAwareRogQuery>(
-                                       raw_rog_query, tf, map_frame_, rog_frame_, clock, logger)
+                                       raw_rog_query, tf, map_frame_, rog_frame_, clock, logger, global_query_)
                                    : nullptr;
+    optimizer_query_ = raw_rog_query ? std::make_shared<FrameAwareRogQuery>(
+                                         raw_rog_query, tf, map_frame_, rog_frame_, clock, logger, global_query_, false)
+                                     : nullptr;
     sparsify_query_ = global_query_;
   } else {
     global_query_ = raw_rog_query;
     dynamic_query_ = raw_rog_query;
+    optimizer_query_ = raw_rog_query;
     sparsify_query_ = raw_rog_query;
   }
 }

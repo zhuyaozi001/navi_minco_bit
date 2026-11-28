@@ -120,4 +120,10 @@ ament_export_dependencies(
         yaml_cpp_vendor
 )
 
+if(BUILD_TESTING)
+        find_package(ament_cmake_gtest REQUIRED)
+        ament_add_gtest(test_projection_layer tests/test_projection_layer.cpp)
+        target_link_libraries(test_projection_layer ${library_name})
+endif()
+
 ament_package()

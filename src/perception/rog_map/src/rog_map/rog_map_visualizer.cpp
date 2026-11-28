@@ -43,6 +43,10 @@ void ROGMapVisualizer::configure(const rclcpp::node_interfaces::NodeBaseInterfac
     createPublisher<nav_msgs::msg::OccupancyGrid>(parameters, topics, "/rog_map/layer_type", qos);
   pubs_.layer_confidence_pub =
     createPublisher<nav_msgs::msg::OccupancyGrid>(parameters, topics, "/rog_map/layer_confidence", qos);
+  pubs_.layer_reason_pub =
+    createPublisher<nav_msgs::msg::OccupancyGrid>(parameters, topics, "/rog_map/layer_reason", qos);
+  pubs_.layer_occupancy_ratio_pub = createPublisher<nav_msgs::msg::OccupancyGrid>(
+    parameters, topics, "/rog_map/layer_occupancy_ratio", qos);
   pubs_.layer_height_delta_pub =
     createPublisher<sensor_msgs::msg::PointCloud2>(parameters, topics, "/rog_map/layer_height_delta", qos);
   pubs_.field_pub =

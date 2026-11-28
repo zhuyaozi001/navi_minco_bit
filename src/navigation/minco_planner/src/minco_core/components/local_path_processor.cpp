@@ -4,15 +4,18 @@ namespace minco_planner {
 
 namespace {
 
-bool isLineFree(const std::shared_ptr<rog_map::MapQueryInterface> & map,
+bool isLineFree(const std::shared_ptr<rog_map::MapQueryInterface> & occupancy_map,
+  const std::shared_ptr<rog_map::MapQueryInterface> & clearance_map,
   const Eigen::Vector3d & p1,
-  const Eigen::Vector3d & p2)
+  const Eigen::Vector3d & p2,
+  double collision_dist)
 {
-  if (!map || map->resolution() <= 0.0) {
+  if (!occupancy_map || occupancy_map->resolution() <= 0.0 || !clearance_map) {
     return false;
   }
   const double dist = (p2 - p1).norm();
-  const int steps = static_cast<int>(std::ceil(dist / map->resolution()));
+  const double sample_step = 0.5 * occupancy_map->resolution();
+  const int steps = static_cast<int>(std::ceil(dist / sample_step));
   if (steps <= 0) {
     return true;
   }
@@ -21,7 +24,12 @@ bool isLineFree(const std::shared_ptr<rog_map::MapQueryInterface> & map,
     const Eigen::Vector3d p = p1 + (p2 - p1) * t;
     unsigned int mx = 0;
     unsigned int my = 0;
-    if (!map->worldToMap(p.x(), p.y(), mx, my) || !map->isFree(mx, my)) {
+    if (!occupancy_map->worldToMap(p.x(), p.y(), mx, my) || !occupancy_map->isFree(mx, my)) {
+      return false;
+    }
+    const auto clearance = clearance_map->query(p);
+    if (!clearance.ok || !std::isfinite(clearance.distance) ||
+        clearance.distance <= collision_dist) {
       return false;
     }
   }
@@ -34,6 +42,7 @@ void LocalPathProcessor::configure(
   double lookahead_dist,
   double max_vel,
   double max_acc,
+  double collision_dist,
   double traj_goal_tolerance,
   rclcpp::Clock::SharedPtr clock,
   rclcpp::Logger logger)
@@ -41,6 +50,7 @@ void LocalPathProcessor::configure(
   lookahead_dist_ = lookahead_dist;
   max_vel_ = max_vel;
   max_acc_ = max_acc;
+  collision_dist_ = collision_dist;
   traj_goal_tolerance_ = traj_goal_tolerance;
   clock_ = std::move(clock);
   logger_ = logger;
@@ -95,8 +105,9 @@ LocalPathSeed LocalPathProcessor::buildSeed(
     max_vel_,
     max_acc_,
     seed.local_end_is_goal,
-    [&mode_context](const Eigen::Vector3d & a, const Eigen::Vector3d & b) {
-      return isLineFree(mode_context.sparsifyQuery(), a, b);
+    [this, &mode_context](const Eigen::Vector3d & a, const Eigen::Vector3d & b) {
+      return isLineFree(mode_context.sparsifyQuery(), mode_context.dynamicQuery(),
+        a, b, collision_dist_);
     });
   seed.valid = seed.sparse_waypoints.size() >= 2U;
   return seed;

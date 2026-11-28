@@ -42,11 +42,18 @@ struct CellData
   float confidence{0.0f};
   float occupied_z_min_abs{std::numeric_limits<float>::quiet_NaN()};
   float occupied_z_max_abs{std::numeric_limits<float>::quiet_NaN()};
+  float ground_z_abs{std::numeric_limits<float>::quiet_NaN()};
+  float ceiling_z_abs{std::numeric_limits<float>::quiet_NaN()};
+  float vertical_clearance{std::numeric_limits<float>::quiet_NaN()};
   float height_delta{0.0f};
   float vertical_occupancy_ratio{0.0f};
   ProjectionClassReason raw_reason{ProjectionClassReason::INSUFFICIENT_OBSERVATION};
   uint8_t traversable{0};
   bool hole_filled{false};
+  bool vehicle_clearance_candidate{false};
+  uint16_t body_occupied_count{0};
+  uint16_t body_free_count{0};
+  uint16_t body_unknown_count{0};
   float last_hit_time{0.0f};
   float last_update_time{0.0f};
   double occupied_clear_deadline{0.0};
@@ -62,6 +69,9 @@ struct ProjectionLayerConfig
   double tunnel_height_delta_min{0.24};
   double tunnel_height_delta_max{0.40};
   double tunnel_occupancy_ratio_max{0.55};
+  bool vehicle_clearance_enable{false};
+  double vehicle_height{0.2137};
+  double vehicle_vertical_margin{0.0263};
   uint8_t passable_cost{50};
   bool passable_as_free{true};
   bool hysteresis_en{true};
@@ -80,6 +90,13 @@ struct ColumnStats
   int occupied_z_index_max{std::numeric_limits<int>::min()};
   double occupied_z_min_abs{std::numeric_limits<double>::infinity()};
   double occupied_z_max_abs{-std::numeric_limits<double>::infinity()};
+  double ground_z_abs{std::numeric_limits<double>::quiet_NaN()};
+  double ceiling_z_abs{std::numeric_limits<double>::quiet_NaN()};
+  int body_occupied_count{0};
+  int body_free_count{0};
+  int body_unknown_count{0};
+  bool ground_valid{false};
+  bool ceiling_valid{false};
   double last_hit_time{0.0};
   double last_update_time{0.0};
 };
@@ -172,6 +189,8 @@ private:
     const ProjectionLayerConfig & config,
     const std::vector<int> * base_dirty_indices,
     double * view_time_ms = nullptr);
+  void validateVehicleClearance(
+    const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices);
   void fillMask(
     const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices);
   void denoiseMask(

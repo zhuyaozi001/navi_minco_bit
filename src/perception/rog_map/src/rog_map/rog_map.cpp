@@ -390,6 +390,9 @@ void ROGMap::refreshLayers()
   layer_cfg.tunnel_height_delta_min = cfg_.tunnel_height_delta_min;
   layer_cfg.tunnel_height_delta_max = cfg_.tunnel_height_delta_max;
   layer_cfg.tunnel_occupancy_ratio_max = cfg_.tunnel_occupancy_ratio_max;
+  layer_cfg.vehicle_clearance_enable = cfg_.vehicle_clearance_enable;
+  layer_cfg.vehicle_height = cfg_.vehicle_height;
+  layer_cfg.vehicle_vertical_margin = cfg_.vehicle_vertical_margin;
   layer_cfg.passable_cost = static_cast<uint8_t>(std::clamp(cfg_.passable_cost, 0, 252));
   layer_cfg.passable_as_free = cfg_.passable_as_free;
   layer_cfg.hysteresis_en = cfg_.layer_hysteresis_en;
@@ -467,13 +470,28 @@ void ROGMap::refreshLayers()
     return GridType::UNKNOWN;
   };
 
-  auto scanner = [this, min_id, z_min, z_max, rawGridType](int mx, int my) {
+  const double required_clearance = cfg_.vehicle_height + cfg_.vehicle_vertical_margin;
+  auto scanner = [this, min_id, z_min, z_max, res, rawGridType, required_clearance](int mx, int my) {
     ColumnStats stats;
     const int gx = min_id.x() + mx;
     const int gy = min_id.y() + my;
+    const int clearance_z_min = std::max(z_min, sc_.virtual_ground_height_id_g + 1);
+    bool first_run_started = false;
+    bool first_run_ended = false;
+    int first_run_start = 0;
+    int first_run_end = 0;
+    double first_run_max_abs = std::numeric_limits<double>::quiet_NaN();
+
     for (int gz = z_min; gz <= z_max; ++gz) {
-      Vec3i id_g(gx, gy, gz);
-      GridType gt = rawGridType(id_g);
+      const Vec3i id_g(gx, gy, gz);
+      const GridType gt = rawGridType(id_g);
+      const bool clearance_active = cfg_.vehicle_clearance_enable && gz >= clearance_z_min;
+      double z_abs = std::numeric_limits<double>::quiet_NaN();
+      if (gt == GridType::OCCUPIED || clearance_active) {
+        Vec3f pos;
+        globalIndexToPos(id_g, pos);
+        z_abs = static_cast<double>(pos.z());
+      }
       if (gt == GridType::OCCUPIED || gt == GridType::KNOWN_FREE) {
         ++stats.observed_count;
         stats.last_update_time = std::max(stats.last_update_time, cellLastUpdateTime(id_g));
@@ -482,11 +500,62 @@ void ROGMap::refreshLayers()
         ++stats.occupied_count;
         stats.occupied_z_index_min = std::min(stats.occupied_z_index_min, gz);
         stats.occupied_z_index_max = std::max(stats.occupied_z_index_max, gz);
-        Vec3f pos;
-        globalIndexToPos(id_g, pos);
-        stats.occupied_z_min_abs = std::min(stats.occupied_z_min_abs, static_cast<double>(pos.z()));
-        stats.occupied_z_max_abs = std::max(stats.occupied_z_max_abs, static_cast<double>(pos.z()));
+        stats.occupied_z_min_abs = std::min(stats.occupied_z_min_abs, z_abs);
+        stats.occupied_z_max_abs = std::max(stats.occupied_z_max_abs, z_abs);
         stats.last_hit_time = std::max(stats.last_hit_time, cellLastHitTime(id_g));
+      }
+      if (!clearance_active) {
+        continue;
+      }
+
+      if (!first_run_ended) {
+        if (gt == GridType::OCCUPIED) {
+          if (!first_run_started) {
+            first_run_started = true;
+            first_run_start = gz;
+            first_run_max_abs = z_abs;
+          }
+          first_run_end = gz;
+          first_run_max_abs = std::max(first_run_max_abs, z_abs);
+          continue;
+        }
+        if (!first_run_started) {
+          continue;
+        }
+        first_run_ended = true;
+        stats.ground_valid =
+          static_cast<double>(first_run_end - first_run_start) * res <=
+          cfg_.surface_height_delta_max + 1.0e-9;
+        if (stats.ground_valid) {
+          stats.ground_z_abs = first_run_max_abs;
+        }
+      }
+
+      if (stats.ground_valid) {
+        if (z_abs - stats.ground_z_abs <= required_clearance + 1.0e-9) {
+          if (gt == GridType::OCCUPIED) {
+            ++stats.body_occupied_count;
+          } else if (gt == GridType::KNOWN_FREE) {
+            ++stats.body_free_count;
+          } else {
+            ++stats.body_unknown_count;
+          }
+        }
+        if (gt == GridType::OCCUPIED && !stats.ceiling_valid) {
+          stats.ceiling_valid = true;
+          stats.ceiling_z_abs = z_abs;
+        }
+      }
+    }
+    if (!cfg_.vehicle_clearance_enable) {
+      return stats;
+    }
+    if (!first_run_ended && first_run_started) {
+      stats.ground_valid =
+        static_cast<double>(first_run_end - first_run_start) * res <=
+        cfg_.surface_height_delta_max + 1.0e-9;
+      if (stats.ground_valid) {
+        stats.ground_z_abs = first_run_max_abs;
       }
     }
     return stats;

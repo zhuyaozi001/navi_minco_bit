@@ -274,11 +274,27 @@ std::vector<Eigen::Vector3d> getSparseWaypoints(const std::vector<Eigen::Vector3
   }
 
   sparse.push_back(path.front());
+  auto appendVerified = [&](size_t from, size_t to) {
+      if (to <= from || to >= path.size()) {
+        return false;
+      }
+      if (is_line_free && !is_line_free(path[from], path[to])) {
+        return false;
+      }
+      Eigen::Vector3d point = path[to];
+      point.z() = 0.0;
+      if ((point - sparse.back()).head<2>().norm() > 1e-6) {
+        sparse.push_back(point);
+      }
+      return true;
+    };
   if (path.size() < 2) {
     return sparse;
   }
   if (path.size() == 2) {
-    sparse.push_back(path.back());
+    if (!appendVerified(0U, 1U)) {
+      sparse.clear();
+    }
     return sparse;
   }
 
@@ -292,7 +308,9 @@ std::vector<Eigen::Vector3d> getSparseWaypoints(const std::vector<Eigen::Vector3
   }
   const double total_length = accumulated_dist.back();
   if (!(std::isfinite(total_length) && total_length > 1e-3)) {
-    sparse.push_back(path.back());
+    if (!appendVerified(0U, path.size() - 1U)) {
+      sparse.clear();
+    }
     return sparse;
   }
 
@@ -301,7 +319,9 @@ std::vector<Eigen::Vector3d> getSparseWaypoints(const std::vector<Eigen::Vector3
   const double a_ref = max_acc;
 
   if (v_ref <= 1e-6) {
-    sparse.push_back(path.back());
+    if (!appendVerified(0U, path.size() - 1U)) {
+      sparse.clear();
+    }
     return sparse;
   }
 
@@ -339,7 +359,9 @@ std::vector<Eigen::Vector3d> getSparseWaypoints(const std::vector<Eigen::Vector3
 
   const double t_total = t_acc + t_flat + std::max(0.0, t_dec);
   if (!(std::isfinite(t_total) && t_total > 1e-6)) {
-    sparse.push_back(path.back());
+    if (!appendVerified(0U, path.size() - 1U)) {
+      sparse.clear();
+    }
     return sparse;
   }
 
@@ -437,13 +459,7 @@ std::vector<Eigen::Vector3d> getSparseWaypoints(const std::vector<Eigen::Vector3
     // Try to connect current_safe_idx -> target_idx; if collision, insert corner(s).
     size_t guard = 0u;
     while (guard++ < 32u && target_idx > current_safe_idx) {
-      const bool line_free = is_line_free ? is_line_free(path[current_safe_idx], path[target_idx]) : true;
-      if (line_free) {
-        Eigen::Vector3d p = path[target_idx];
-        p.z() = 0.0;
-        if ((p - sparse.back()).head<2>().norm() > 1e-6) {
-          sparse.push_back(p);
-        }
+      if (appendVerified(current_safe_idx, target_idx)) {
         current_safe_idx = target_idx;
         break;
       }
@@ -451,28 +467,32 @@ std::vector<Eigen::Vector3d> getSparseWaypoints(const std::vector<Eigen::Vector3
       // Collision: recover a corner point inside (current_safe_idx, target_idx)
       size_t corner_idx = findCornerIndex(current_safe_idx, target_idx);
       if (corner_idx <= current_safe_idx || corner_idx >= target_idx) {
-        // Fallback: force progress by inserting the next raw point.
         corner_idx = current_safe_idx + 1u;
-        if (corner_idx >= target_idx) {
-          // Worst-case: cannot progress further, just stop trying this target.
-          break;
-        }
       }
-
-      Eigen::Vector3d corner = path[corner_idx];
-      corner.z() = 0.0;
-      if ((corner - sparse.back()).head<2>().norm() > 1e-6) {
-        sparse.push_back(corner);
+      if (corner_idx >= target_idx) {
+        break;
+      }
+      if (!appendVerified(current_safe_idx, corner_idx)) {
+        corner_idx = current_safe_idx + 1u;
+        if (corner_idx >= target_idx || !appendVerified(current_safe_idx, corner_idx)) {
+          sparse.clear();
+          return sparse;
+        }
       }
       current_safe_idx = corner_idx;
     }
   }
 
-  // Ensure goal is included
-  if ((path.back() - sparse.back()).head<2>().norm() > 1e-6) {
-    Eigen::Vector3d goal = path.back();
-    goal.z() = 0.0;
-    sparse.push_back(goal);
+  while (current_safe_idx < last_idx) {
+    size_t next_idx = last_idx;
+    if (!appendVerified(current_safe_idx, next_idx)) {
+      next_idx = current_safe_idx + 1u;
+      if (!appendVerified(current_safe_idx, next_idx)) {
+        sparse.clear();
+        return sparse;
+      }
+    }
+    current_safe_idx = next_idx;
   }
 
   return sparse;

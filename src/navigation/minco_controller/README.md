@@ -12,7 +12,7 @@
 
 - 状态 `x = [px, py, yaw]`，控制 `u = [vx, vy, wz]`。
 - qpOASES 求解凝聚后的有约束二次规划。
-- 单调推进参考索引，减少高速运动时参考点回跳。
+- 限制缓存参考轨迹的最大使用时长，轨迹断流或时间异常时显式停车。
 - 速度、角速度及相邻控制量差分约束。
 - 控制时延、雷达到底盘参考点杆臂及车体 roll 补偿。
 - 支持固定角速度小陀螺模式与 yaw 优化轨迹。
@@ -40,7 +40,7 @@ flowchart LR
 
 - 状态为 `[x, y, yaw]`，控制为 `[vx, vy, wz]`，通过固定 `dt` 的离散模型预测有限时域状态。
 - 代价由状态跟踪误差 `Q` 和控制参考误差 `R` 构成；速度、角速度和相邻控制量差分由 QP 上下界约束。
-- 参考索引单调前进，并结合 `control_delay_compensation` 前移参考，减少高速运动时跟踪旧参考。
+- 参考索引由最近点投影获得，并结合 `control_delay_compensation` 前移参考；缓存轨迹超过 `opt_path_timeout_sec` 未更新或时间戳异常时，不再跟踪旧参考，并向 `/cmd_vel_mpc` 显式发布零速。
 - Planner 输出的速度/加速度等前馈会进入 MPC 参考构造；上游热启动和轨迹边界状态会直接影响控制器收到的参考速度。
 
 ## ⚡ 性能方向
@@ -83,6 +83,7 @@ Nav2 标准接口 `setPlan()`、`computeVelocityCommands()` 和 `setSpeedLimit()
 | `dt` | `0.05` | MPC 预测离散步长，不等同于控制周期 |
 | `lookahead_time` | `0.5` | 参考轨迹前视时间 |
 | `control_delay_compensation` | `0.05` | 控制链路时延预测 |
+| `opt_path_timeout_sec` | `3.0` | `/opt_path` 最大消息年龄；超过后显式输出零速 |
 | `Q` | `[3, 3, 2]` | x、y、yaw 跟踪权重 |
 | `R` | `[1.5, 1.5, 1]` | vx、vy、wz 输入权重 |
 | `vx/vy_min/max` | `±3.0` | 全局平移速度约束 |

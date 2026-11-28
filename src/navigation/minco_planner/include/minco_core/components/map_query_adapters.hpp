@@ -8,7 +8,7 @@ namespace minco_planner {
 class Nav2CostmapQuery : public rog_map::MapQueryInterface
 {
 public:
-  explicit Nav2CostmapQuery(nav2_costmap_2d::Costmap2D * costmap);
+  explicit Nav2CostmapQuery(nav2_costmap_2d::Costmap2D * costmap, bool build_distance_field = false);
 
   bool worldToMap(double wx, double wy, unsigned int & mx, unsigned int & my) const override;
   void mapToWorld(unsigned int mx, unsigned int my, double & wx, double & wy) const override;
@@ -27,6 +27,9 @@ public:
 
 private:
   nav2_costmap_2d::Costmap2D * costmap_{nullptr};
+  bool build_distance_field_{false};
+  mutable std::once_flag distance_field_once_;
+  mutable std::vector<float> distance_field_;
 };
 
 class FrameAwareRogQuery : public rog_map::MapQueryInterface
@@ -37,7 +40,9 @@ public:
     std::string planning_frame,
     std::string rog_frame,
     rclcpp::Clock::SharedPtr clock,
-    rclcpp::Logger logger);
+    rclcpp::Logger logger,
+    std::shared_ptr<rog_map::MapQueryInterface> static_map = nullptr,
+    bool static_nonfree_fail_closed = true);
 
   bool worldToMap(double wx, double wy, unsigned int & mx, unsigned int & my) const override;
   void mapToWorld(unsigned int mx, unsigned int my, double & wx, double & wy) const override;
@@ -58,13 +63,20 @@ private:
   bool transformPlanningToRog(const Eigen::Vector3d & in, Eigen::Vector3d & out) const;
   bool transformRogToPlanning(const Eigen::Vector3d & in, Eigen::Vector3d & out) const;
   bool rotateRogToPlanning(const Eigen::Vector3d & in, Eigen::Vector3d & out) const;
+  void buildStaticDistance() const;
+  bool staticDistance(
+    const Eigen::Vector3d & pos, double & distance, Eigen::Vector3d & outward_gradient) const;
 
   std::shared_ptr<rog_map::MapQueryInterface> raw_;
+  std::shared_ptr<rog_map::MapQueryInterface> static_map_;
   std::shared_ptr<tf2_ros::Buffer> tf_;
   std::string planning_frame_;
   std::string rog_frame_;
   rclcpp::Clock::SharedPtr clock_;
   rclcpp::Logger logger_;
+  bool static_nonfree_fail_closed_{true};
+  mutable std::once_flag static_distance_once_;
+  mutable std::vector<float> static_distance_;
 };
 
 }  // namespace minco_planner

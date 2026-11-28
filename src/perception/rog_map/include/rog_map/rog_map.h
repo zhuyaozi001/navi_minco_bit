@@ -146,7 +146,7 @@ namespace rog_map {
 
         void updateMapInternal(const PointCloud& cloud, const Pose& pose);
 
-        void refreshLayers();
+        virtual void refreshLayers();
 
         void refreshQuery();
 

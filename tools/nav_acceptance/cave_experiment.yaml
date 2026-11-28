@@ -1,0 +1,43 @@
+question: "洞穴在运行时究竟被分类为墙，还是分类放行后被 ESDF/定位/规划其他环节拒绝？"
+design:
+  control: "每个场景先在洞口附近平地静止观察，再发送一个目标；真值只用于评估，不回灌导航。"
+  sampling: "按统一采样周期对齐 ROG 分类、柱高差、ESDF、costmap、GT/LIO/TF 和规划/控制状态。"
+  decision:
+    - "type=OCCUPIED：运行时柱级分类为障碍。"
+    - "type=PASSABLE/FREE 且 esdf<collision_dist：分类不是墙，侧壁净距才是拒绝原因。"
+    - "type=PASSABLE/FREE 且 esdf>=collision_dist 但规划失败：继续查路径合同、优化器或其他状态。"
+    - "定位误差或真位姿不健康：该样本只用于诊断输入污染，不作洞穴分类结论。"
+thresholds:
+  collision_dist: 0.30
+  max_anchor_error: 0.30
+  max_abs_gt_z: 2.0
+  min_field_age_ms: 0.0
+  max_field_age_ms: 500.0
+  max_tf_lio_skew_ms: 500.0
+scenarios:
+  - name: right_ab
+    world: rmuc_2027
+    spawn: [11.0, 14.0, 0.15, 0.0]
+    observe_sec: 12.0
+    goal_timeout_sec: 25.0
+    goal: {label: A, xy: [12.9679, 14.1371], yaw: 0.0}
+    probes:
+      A: [12.9679, 14.1371]
+      B: [14.2218, 14.8793]
+  - name: right_b_goal
+    world: rmuc_2027
+    spawn: [11.0, 14.0, 0.15, 0.0]
+    observe_sec: 8.0
+    goal_timeout_sec: 25.0
+    goal: {label: B, xy: [14.2218, 14.8793], yaw: 0.0}
+    probes:
+      A: [12.9679, 14.1371]
+      B: [14.2218, 14.8793]
+  - name: c_side
+    world: rmuc_2027
+    spawn: [11.0, 2.7, 0.15, 0.0]
+    observe_sec: 12.0
+    goal_timeout_sec: 25.0
+    goal: {label: C, xy: [9.4293, 2.6575], yaw: 0.0}
+    probes:
+      C: [9.4293, 2.6575]

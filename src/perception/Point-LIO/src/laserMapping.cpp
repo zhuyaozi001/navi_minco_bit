@@ -680,10 +680,11 @@ void publish_odometry(const rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPt
     transform_inverse.transform.translation.x = base_pose.x();
     transform_inverse.transform.translation.y = base_pose.y();
     transform_inverse.transform.translation.z = base_pose.z();
-    transform_inverse.transform.rotation.w = 1;
-    transform_inverse.transform.rotation.x = 0;
-    transform_inverse.transform.rotation.y = 0;
-    transform_inverse.transform.rotation.z = 0;
+    const auto & base_rotation = base_link_tf_real_yaw ? q : tf2::Quaternion(0, 0, 0, 1);
+    transform_inverse.transform.rotation.w = base_rotation.w();
+    transform_inverse.transform.rotation.x = base_rotation.x();
+    transform_inverse.transform.rotation.y = base_rotation.y();
+    transform_inverse.transform.rotation.z = base_rotation.z();
     transform_inverse.header.stamp = odomAftMapped.header.stamp;
     tf_br->sendTransform(transform_inverse);
 

@@ -8,6 +8,7 @@
 #include <cmath>
 #include <limits>
 #include <optional>
+#include <stdexcept>
 
 #include <Eigen/Geometry>
 
@@ -143,6 +144,8 @@ void MincoMpcController::configure(const rclcpp_lifecycle::LifecycleNode::WeakPt
   nav2_util::declare_parameter_if_not_declared(
     node, name + ".control_delay_compensation", rclcpp::ParameterValue(0.25));
   nav2_util::declare_parameter_if_not_declared(
+    node, name + ".opt_path_timeout_sec", rclcpp::ParameterValue(3.0));
+  nav2_util::declare_parameter_if_not_declared(
     node, name + ".use_small_gyro_mode", rclcpp::ParameterValue(true));
 
   nav2_util::declare_parameter_if_not_declared(
@@ -191,6 +194,10 @@ void MincoMpcController::configure(const rclcpp_lifecycle::LifecycleNode::WeakPt
   node->get_parameter(name + ".fixed_wz", fixed_wz_);
   node->get_parameter(name + ".deadzone_speed_threshold", deadzone_speed_threshold_);
   node->get_parameter(name + ".control_delay_compensation", control_delay_compensation_);
+  node->get_parameter(name + ".opt_path_timeout_sec", opt_path_timeout_sec_);
+  if (!std::isfinite(opt_path_timeout_sec_) || opt_path_timeout_sec_ <= 0.0) {
+    throw std::invalid_argument(name + ".opt_path_timeout_sec must be finite and positive");
+  }
   node->get_parameter(name + ".use_small_gyro_mode", use_small_gyro_mode_);
 
   node->get_parameter(name + ".use_acc_constraints", mpc_config_.use_acc_constraints);
@@ -228,12 +235,14 @@ void MincoMpcController::configure(const rclcpp_lifecycle::LifecycleNode::WeakPt
 
   RCLCPP_INFO(logger_,
     "%s: MincoMpcController configured (dt=%.3f, lookahead_time=%.3f, deadzone=%.3f, delay_comp=%.3f, "
-    "small_gyro=%s, fixed_wz=%.3f, lidar_offset_x=%.3f, lidar_offset_y=%.3f, lidar_roll_offset=%.3f)",
+    "opt_path_timeout=%.3f, small_gyro=%s, fixed_wz=%.3f, lidar_offset_x=%.3f, lidar_offset_y=%.3f, "
+    "lidar_roll_offset=%.3f)",
     name_.c_str(),
     dt,
     lookahead_time,
     deadzone_speed_threshold_,
     control_delay_compensation_,
+    opt_path_timeout_sec_,
     use_small_gyro_mode_ ? "true" : "false",
     fixed_wz_,
     lidar_offset_x_,
@@ -516,13 +525,13 @@ bool MincoMpcController::buildReferenceFromOptPath(
   // }
   // double current_idx_float = std::max(nearest_idx_float, progress_idx_float);
 
-  // // 同一条轨迹若超过阈值仍未更新，判定规划器卡死
-  // const double traj_stamp_sec =
-  //   static_cast<double>(opt->header.stamp.sec) + static_cast<double>(opt->header.stamp.nanosec) * 1.0e-9;
-  // const double absolute_age = now.seconds() - traj_stamp_sec;
-  // if (same_opt_traj && absolute_age > 0.5) {
-  //   return false;
-  // }
+  const double absolute_age = (now - rclcpp::Time(opt->header.stamp)).seconds();
+  if (!std::isfinite(absolute_age) || absolute_age < 0.0 || absolute_age > opt_path_timeout_sec_) {
+    RCLCPP_WARN_THROTTLE(logger_, *node->get_clock(), 2000,
+      "[MincoMpc] /opt_path is stale or has invalid time: trajectory_id=%u age=%.3f timeout=%.3f",
+      current_traj_id, absolute_age, opt_path_timeout_sec_);
+    return false;
+  }
 
   double current_idx_float = nearest_idx_float;
   current_idx_float = std::min(current_idx_float, static_cast<double>(n_cmds - 1));
@@ -727,6 +736,11 @@ geometry_msgs::msg::TwistStamped MincoMpcController::computeVelocityCommands(
   geometry_msgs::msg::TwistStamped cmd;
   cmd.header.stamp = now;
   cmd.header.frame_id = global_frame_;
+  auto publish_zero_command = [this]() {
+    if (cmd_vel_mpc_pub_) {
+      cmd_vel_mpc_pub_->publish(geometry_msgs::msg::Twist());
+    }
+  };
 
   // Sync Nav2 success semantics: if GoalChecker says reached, output zero command immediately.
   if (goal_checker != nullptr) {
@@ -741,6 +755,7 @@ geometry_msgs::msg::TwistStamped MincoMpcController::computeVelocityCommands(
     }
 
     if (has_goal_pose && goal_checker->isGoalReached(pose.pose, goal_pose.pose, velocity)) {
+      publish_zero_command();
       std::lock_guard<std::mutex> lk(data_mtx_);
       has_tracked_ref_ = false;
       latest_opt_path_.reset();
@@ -764,6 +779,7 @@ geometry_msgs::msg::TwistStamped MincoMpcController::computeVelocityCommands(
 
   if (!ok_ref || !solver_) {
     // 无参考则输出 0
+    publish_zero_command();
     cmd.twist.linear.x = 0.0;
     cmd.twist.linear.y = 0.0;
     cmd.twist.angular.z = 0.0;
@@ -836,6 +852,7 @@ geometry_msgs::msg::TwistStamped MincoMpcController::computeVelocityCommands(
                 << std::endl;
     }
 
+    publish_zero_command();
     cmd.twist.linear.x = 0.0;
     cmd.twist.linear.y = 0.0;
     cmd.twist.angular.z = 0.0;

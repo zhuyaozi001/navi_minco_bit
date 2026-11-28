@@ -143,6 +143,7 @@ private:
   // Costmap
   std::shared_ptr<rog_map::MapQueryInterface> map_;
   std::shared_ptr<rog_map::MapQueryInterface> esdf_query_;
+  std::shared_ptr<rog_map::MapQueryInterface> static_esdf_query_;
   std::shared_ptr<nav2_costmap_2d::Costmap2DROS> costmap_ros_;
   unsigned int size_x_;
   unsigned int size_y_;
@@ -162,6 +163,8 @@ private:
 
   // Optional distance-field biasing queried through MapQueryInterface.
   bool use_esdf_cost_{false};
+  bool use_static_esdf_{false};
+  int dynamic_block_confirmations_{1};
   float esdf_weight_{1.0f};
   float esdf_decay_{0.5f};
   float esdf_max_cost_{5.0f};
@@ -172,6 +175,7 @@ private:
   std::vector<uint32_t> esdf_cost_cache_id_;
   std::vector<double> esdf_distance_cache_;
   std::vector<uint32_t> esdf_distance_cache_id_;
+  std::vector<uint32_t> esdf_block_streak_;
 
   // Search info
   SearchInfo search_info_;

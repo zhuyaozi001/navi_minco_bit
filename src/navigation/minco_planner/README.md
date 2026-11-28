@@ -126,12 +126,14 @@ A* / SMAC 搜索
 | 参数组 | 作用 | 调参影响 |
 |---|---|---|
 | `minco_optimizer.max_velocity`, `max_acceleration` | 线速度、线加速度上限 | 过高会增加跟踪压力，过低会降低机动性 |
-| `minco_optimizer.safe_dist` | ESDF 优化及轨迹安全余量 | 应与车体外形和地图膨胀共同确定 |
-| `minco_optimizer.collision_dist` | 预留碰撞距离参数 | 当前发布前碰撞检查以 `safe_dist` 配置的安全检查器为准 |
+| `minco_optimizer.safe_dist` | MINCO 软 ESDF 惩罚目标 | 高于硬门限时提供优化余量，不保证最终轨迹满足硬约束 |
+| `minco_optimizer.collision_dist` | SMAC/稀疏连线/最终轨迹的硬净距门限 | 最终安全检查器实际使用该参数，不是预留项 |
 | `minco_optimizer.lookahead_dist` | 局部优化前视长度 | 越大越平滑，但控制点、计算量与局部地图依赖增加 |
 | `minco_optimizer.integral_res` | 代价积分采样密度 | 越高越精细，也越耗时 |
 | `minco_optimizer.enable_yaw_opt` | 是否优化朝向轨迹 | 隧道、侧移和高速转向需结合控制器验证 |
 | `recovery_server.*` | 连续失败阈值、冷却与脱困参数 | 影响阻塞后的恢复激进程度 |
+
+`PRIORMAP` 下 `optimizerQuery()` 向 MINCO 提供连续符号静态 EDT 与 ROG 的保守距离及一致梯度；`dynamicQuery()` 供 SMAC、稀疏连线、恢复和最终校验使用，额外保留静态非自由格失败关闭语义。`smac_2d.use_static_esdf` 只切换 SMAC 自身的查询实现，不是整个规划器静态 EDT 的总开关。
 
 ### 📐 Planner 杆臂补偿
 

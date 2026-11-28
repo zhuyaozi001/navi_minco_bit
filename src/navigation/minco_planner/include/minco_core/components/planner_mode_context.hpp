@@ -63,6 +63,7 @@ public:
 
   std::shared_ptr<rog_map::MapQueryInterface> globalQuery() const { return global_query_; }
   std::shared_ptr<rog_map::MapQueryInterface> dynamicQuery() const { return dynamic_query_; }
+  std::shared_ptr<rog_map::MapQueryInterface> optimizerQuery() const { return optimizer_query_; }
   std::shared_ptr<rog_map::MapQueryInterface> sparsifyQuery() const { return sparsify_query_; }
 
 private:
@@ -77,6 +78,7 @@ private:
 
   std::shared_ptr<rog_map::MapQueryInterface> global_query_;
   std::shared_ptr<rog_map::MapQueryInterface> dynamic_query_;
+  std::shared_ptr<rog_map::MapQueryInterface> optimizer_query_;
   std::shared_ptr<rog_map::MapQueryInterface> sparsify_query_;
 };
 
