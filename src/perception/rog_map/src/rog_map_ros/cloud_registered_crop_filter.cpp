@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <sstream>
+#include <stdexcept>
 #include <utility>
 
 #include <pcl/common/point_tests.h>
@@ -77,6 +78,14 @@ CloudRegisteredCropFilter::CloudRegisteredCropFilter(const Config & config,
       boxes_[i].size = Eigen::Vector3f(std::abs(static_cast<float>(sizes_x[i])),
         std::abs(static_cast<float>(sizes_y[i])),
         std::abs(static_cast<float>(sizes_z[i])));
+    }
+  }
+  if (!config.cloud_filter_yaws.empty()) {
+    if (config.cloud_filter_yaws.size() != boxes_.size() || filter_mode_ != "transform_cloud") {
+      throw std::invalid_argument("rotated crop boxes require one yaw per box and transform_cloud mode");
+    }
+    for (size_t i = 0; i < boxes_.size(); ++i) {
+      boxes_[i].yaw = static_cast<float>(config.cloud_filter_yaws[i]);
     }
   }
   for (auto & box : boxes_) {
@@ -198,8 +207,12 @@ bool CloudRegisteredCropFilter::filter(
     bool inside_any = false;
     for (size_t i = 0; i < working_boxes_.size(); ++i) {
       const Eigen::Vector3f half_size = 0.5F * working_boxes_[i].size;
-      const bool inside = (test_point.array() >= (working_boxes_[i].center - half_size).array()).all() &&
-                          (test_point.array() <= (working_boxes_[i].center + half_size).array()).all();
+      const Eigen::Vector3f delta = test_point - working_boxes_[i].center;
+      const float c = std::cos(working_boxes_[i].yaw);
+      const float s = std::sin(working_boxes_[i].yaw);
+      const Eigen::Vector3f local(c * delta.x() + s * delta.y(),
+        -s * delta.x() + c * delta.y(), delta.z());
+      const bool inside = (local.cwiseAbs().array() <= half_size.array()).all();
       if (inside) {
         inside_any = true;
         ++box_hit_counts_[i];
@@ -289,7 +302,8 @@ void CloudRegisteredCropFilter::publishVisualization(const std_msgs::msg::Header
     box.pose.position.x = boxes[i].center.x();
     box.pose.position.y = boxes[i].center.y();
     box.pose.position.z = boxes[i].center.z();
-    box.pose.orientation.w = 1.0;
+    box.pose.orientation.z = std::sin(boxes[i].yaw * 0.5F);
+    box.pose.orientation.w = std::cos(boxes[i].yaw * 0.5F);
     box.scale.x = boxes[i].size.x();
     box.scale.y = boxes[i].size.y();
     box.scale.z = boxes[i].size.z();

@@ -258,6 +258,7 @@ void MincoFsm::callMainFsmOnce()
 
     // 条件1: 成功挤出泥坑 (ESDF 距离恢复安全)
     if (dist > 0.40) {
+      planner_->publishRecoveryStop(current_pose);
       recovery_server_->finishRecovery(true, now_s);
       changeState("ESCAPE_SUCCESS", State::GENERATE_TRAJ);
       return;
@@ -265,6 +266,7 @@ void MincoFsm::callMainFsmOnce()
 
     // 条件2: 挣扎超时保护
     if (!recovery_server_->inRecovery(now_s)) {
+      planner_->publishRecoveryStop(current_pose);
       recovery_server_->finishRecovery(false, now_s);
       // Disabled to prevent zero-velocity deadlock
       // changeState("ESCAPE_TIMEOUT", State::EMER_STOP);
@@ -272,8 +274,26 @@ void MincoFsm::callMainFsmOnce()
       return;
     }
 
-    // 条件3: 持续高频下发伪指令覆盖 MPC
-    planner_->publishEscapeCommand(current_pose, current_escape_vel_);
+    // Recheck the whole 0.5 s motion before every publication as the map changes.
+    const Eigen::Vector2d previous_escape_vel = current_escape_vel_;
+    if (!planner_->selectSafeEscape(current_pose, current_escape_vel_)) {
+      RCLCPP_WARN(rclcpp::get_logger("MincoFsm"),
+        "Recovery safety: no safe 0.5 s motion; publishing stop.");
+      planner_->publishRecoveryStop(current_pose);
+      recovery_server_->finishRecovery(false, now_s);
+      changeState("ESCAPE_BLOCKED", State::GENERATE_TRAJ);
+      return;
+    }
+    if ((current_escape_vel_ - previous_escape_vel).norm() > 1e-6) {
+      RCLCPP_INFO(rclcpp::get_logger("MincoFsm"),
+        "Recovery safety: direction changed from (%.3f, %.3f) to (%.3f, %.3f).",
+        previous_escape_vel.x(), previous_escape_vel.y(), current_escape_vel_.x(), current_escape_vel_.y());
+    }
+    if (!planner_->publishEscapeCommand(current_pose, current_escape_vel_)) {
+      planner_->publishRecoveryStop(current_pose);
+      recovery_server_->finishRecovery(false, now_s);
+      changeState("ESCAPE_TRANSITION_BLOCKED", State::GENERATE_TRAJ);
+    }
     return;
   }
 

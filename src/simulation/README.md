@@ -137,6 +137,25 @@ ros2 launch sentry_simulation simulation.launch.py \
 
 直接 `ros2 launch` 使用 install tree；新增或替换资源后应重新执行 symlink-install 构建。根目录 `simlation.bash` 会额外指定源码侧 simulation share 和模型搜索路径，适合当前仓库日常启动。
 
+仿真传感器对照可选用以下参数，两个开关默认均关闭，原有启动行为不变：
+
+```bash
+ros2 launch sentry_simulation simulation.launch.py \
+  chassis_type:=omni world:=rmuc_2027 headless:=true rviz:=false use_icp:=false \
+  reliable_lidar_input:=true integrated_imu:=true integrated_imu_planar_limit:=29.43 \
+  max_translation_speed:=0.8 x_drive_gain:=250 x_drive_force_limit:=200
+```
+
+`reliable_lidar_input` 让四路仿真点云使用可靠订阅，需要发布端也支持可靠 QoS。
+`integrated_imu` 在仿真内部将 IMU 采样提高到 1000 Hz，按 5 ms 积分后输出 200 Hz；
+它只适用于包含 `sim_lidar/sim_imu`、话题为 `/sim/imu` 的模型。积分模式的水平动态加速度
+限幅默认仍为 4 m/s²，上例的 29.43 m/s² 是已用于仿真对照的候选值。该选项不会修改模型源文件，
+也不改变实车传感器频率。
+`max_translation_speed` 可限制仿真底盘的平移速度，单位为 m/s，不限制转向；默认 `0.0` 表示不限制。
+示例值 0.8 m/s 曾在仿真开阔地与 C 洞通过，但另一轮开阔地发生翻滚，不应视为稳定速度或实车速度上限。
+`x_drive_gain` 和 `x_drive_force_limit` 可覆盖仿真麦克纳姆底盘前向速度控制增益和力上限；
+不指定时保持原有值 100 和 100。上例为仿真候选参数，需配合限速验证，不代表实车动力参数。
+
 ## 导航使用方法
 
 完整闭环的推荐检查顺序：

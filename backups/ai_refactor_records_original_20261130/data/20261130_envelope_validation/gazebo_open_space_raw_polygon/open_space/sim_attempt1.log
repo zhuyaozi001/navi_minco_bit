@@ -1,0 +1,301 @@
+[INFO] [launch]: All log files can be found below /home/gwood/.ros/log/2026-11-30-22-27-23-520230-Sane-93269
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [93285]
+[INFO] [create-2]: process started with pid [93287]
+[INFO] [parameter_bridge-3]: process started with pid [93289]
+[INFO] [sentry_sim_imu_filter-4]: process started with pid [93292]
+[INFO] [component_container_mt-5]: process started with pid [93294]
+[INFO] [pointlio_mapping-6]: process started with pid [93296]
+[INFO] [static_transform_publisher-7]: process started with pid [93298]
+[INFO] [map_server-8]: process started with pid [93300]
+[INFO] [lifecycle_manager-9]: process started with pid [93302]
+[INFO] [controller_server-10]: process started with pid [93304]
+[INFO] [smoother_server-11]: process started with pid [93306]
+[INFO] [behavior_server-12]: process started with pid [93308]
+[INFO] [bt_navigator-13]: process started with pid [93310]
+[INFO] [waypoint_follower-14]: process started with pid [93312]
+[INFO] [velocity_smoother-15]: process started with pid [93314]
+[INFO] [lifecycle_manager-16]: process started with pid [93316]
+[INFO] [sentry_sim_cmd_adapter-17]: process started with pid [93318]
+[static_transform_publisher-7] [WARN] [1796048844.070400399] []: Old-style arguments are deprecated; see --help for new-style arguments
+[create-2] [INFO] [1796048844.093230624] [spawn_sentry]: Requesting list of world names.
+[lifecycle_manager-9] [INFO] [1796048844.096181324] [lifecycle_manager_localization]: Creating
+[behavior_server-12] [INFO] [1796048844.096626601] [behavior_server]: 
+[behavior_server-12] 	behavior_server lifecycle node launched. 
+[behavior_server-12] 	Waiting on external lifecycle transitions to activate
+[behavior_server-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-13] [INFO] [1796048844.098001615] [bt_navigator]: 
+[bt_navigator-13] 	bt_navigator lifecycle node launched. 
+[bt_navigator-13] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-13] [INFO] [1796048844.098094233] [bt_navigator]: Creating
+[smoother_server-11] [INFO] [1796048844.099229392] [smoother_server]: 
+[smoother_server-11] 	smoother_server lifecycle node launched. 
+[smoother_server-11] 	Waiting on external lifecycle transitions to activate
+[smoother_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-16] [INFO] [1796048844.099932335] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-9] [INFO] [1796048844.100850199] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[static_transform_publisher-7] [INFO] [1796048844.101035434] [map_to_camera_init]: Spinning until stopped - publishing transform
+[static_transform_publisher-7] translation: ('11.000000', '13.800000', '0.000000')
+[static_transform_publisher-7] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-7] from 'map' to 'camera_init'
+[smoother_server-11] [INFO] [1796048844.103572917] [smoother_server]: Creating smoother server
+[waypoint_follower-14] [INFO] [1796048844.104839878] [waypoint_follower]: 
+[waypoint_follower-14] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-14] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-16] [INFO] [1796048844.104886186] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-8] [INFO] [1796048844.105614065] [map_server]: 
+[map_server-8] 	map_server lifecycle node launched. 
+[map_server-8] 	Waiting on external lifecycle transitions to activate
+[map_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-8] [INFO] [1796048844.105709058] [map_server]: Creating
+[waypoint_follower-14] [INFO] [1796048844.105942976] [waypoint_follower]: Creating
+[controller_server-10] [INFO] [1796048844.107810763] [controller_server]: 
+[controller_server-10] 	controller_server lifecycle node launched. 
+[controller_server-10] 	Waiting on external lifecycle transitions to activate
+[controller_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-15] [INFO] [1796048844.107841636] [velocity_smoother]: 
+[velocity_smoother-15] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-15] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-9] [INFO] [1796048844.109232087] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-9] [INFO] [1796048844.109267709] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-8] [INFO] [1796048844.109629867] [map_server]: Configuring
+[map_server-8] [INFO] [1796048844.109679738] [map_io]: Loading yaml file: /home/gwood/bit_ws_mnt/src/simulation/sentry_simulation/maps/rmuc_2027.yaml
+[map_server-8] [INFO] [1796048844.109908907] [map_io]: resolution: 0.05
+[map_server-8] [INFO] [1796048844.109921969] [map_io]: origin[0]: 0
+[map_server-8] [INFO] [1796048844.109927906] [map_io]: origin[1]: 0
+[map_server-8] [INFO] [1796048844.109932655] [map_io]: origin[2]: 0
+[map_server-8] [INFO] [1796048844.109937405] [map_io]: free_thresh: 0.25
+[map_server-8] [INFO] [1796048844.109942154] [map_io]: occupied_thresh: 0.65
+[map_server-8] [INFO] [1796048844.109948091] [map_io]: mode: trinary
+[map_server-8] [INFO] [1796048844.109952841] [map_io]: negate: 0
+[map_server-8] [INFO] [1796048844.110141638] [map_io]: Loading image_file: /home/gwood/bit_ws_mnt/src/simulation/sentry_simulation/maps/rmuc_2027.pgm
+[controller_server-10] [INFO] [1796048844.118195803] [controller_server]: Creating controller server
+[pointlio_mapping-6] [INFO] [1796048844.119688370] [laserMapping]: [Point-LIO] Blind center enabled: [0.000, 0.200, 0.000]
+[map_server-8] [INFO] [1796048844.121822136] [map_io]: Read map /home/gwood/bit_ws_mnt/src/simulation/sentry_simulation/maps/rmuc_2027.pgm: 583 X 324 map @ 0.05 m/cell
+[lifecycle_manager-9] [INFO] [1796048844.126238093] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-8] [INFO] [1796048844.126352084] [map_server]: Activating
+[map_server-8] [INFO] [1796048844.126669121] [map_server]: Creating bond (map_server) to lifecycle manager.
+[controller_server-10] [INFO] [1796048844.128796950] [local_costmap.local_costmap]: 
+[controller_server-10] 	local_costmap lifecycle node launched. 
+[controller_server-10] 	Waiting on external lifecycle transitions to activate
+[controller_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-10] [INFO] [1796048844.129859677] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-9] [INFO] [1796048844.229633710] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-9] [INFO] [1796048844.229680019] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-9] [INFO] [1796048844.229694268] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[create-2] [INFO] [1796048844.447756345] [spawn_sentry]: Requested creation of entity.
+[create-2] [INFO] [1796048844.447799091] [spawn_sentry]: OK creation of entity.
+[INFO] [create-2]: process has finished cleanly [pid 93287]
+[component_container_mt-5] [INFO] [1796048844.802817584] [livox_pointlio_container]: Load Library: /opt/ros/humble/lib/libplanner_server_core.so
+[component_container_mt-5] [INFO] [1796048844.806667150] [livox_pointlio_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_mt-5] [INFO] [1796048844.806688523] [livox_pointlio_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_mt-5] [INFO] [1796048844.817663702] [planner_server]: 
+[component_container_mt-5] 	planner_server lifecycle node launched. 
+[component_container_mt-5] 	Waiting on external lifecycle transitions to activate
+[component_container_mt-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-16] [INFO] [1796048844.820367422] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-16] [INFO] [1796048844.820401857] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-10] [INFO] [1796048844.820596591] [controller_server]: Configuring controller interface
+[controller_server-10] [INFO] [1796048844.820760453] [controller_server]: getting goal checker plugins..
+[controller_server-10] [INFO] [1796048844.820899379] [controller_server]: Controller frequency set to 100.0000Hz
+[controller_server-10] [INFO] [1796048844.820939751] [local_costmap.local_costmap]: Configuring
+[component_container_mt-5] [INFO] [1796048844.820917190] [planner_server]: Creating
+[controller_server-10] [INFO] [1796048844.824713322] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-10] [INFO] [1796048844.827127316] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[controller_server-10] [INFO] [1796048844.828203104] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-10] [INFO] [1796048844.828222103] [local_costmap.local_costmap]: Using plugin "stvl_layer"
+[component_container_mt-5] [INFO] [1796048844.830085140] [global_costmap.global_costmap]: 
+[component_container_mt-5] 	global_costmap lifecycle node launched. 
+[component_container_mt-5] 	Waiting on external lifecycle transitions to activate
+[component_container_mt-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_mt-5] [INFO] [1796048844.830988755] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container 'livox_pointlio_container'
+[controller_server-10] [INFO] [1796048844.846455885] [local_costmap.local_costmap]: stvl_layer being initialized as SpatioTemporalVoxelLayer!
+[controller_server-10] [INFO] [1796048844.846498632] [local_costmap.local_costmap]: stvl_layer's global frame is map.
+[controller_server-10] [INFO] [1796048844.847640915] [local_costmap.local_costmap]: stvl_layer loaded parameters from parameter server.
+[controller_server-10] [INFO] [1796048844.849688000] [local_costmap.local_costmap]: stvl_layer created underlying voxel grid.
+[controller_server-10] [INFO] [1796048844.851251812] [local_costmap.local_costmap]: Voxel filter activated.
+[controller_server-10] [INFO] [1796048844.852649387] [local_costmap.local_costmap]: stvl_layer initialization complete!
+[controller_server-10] [INFO] [1796048844.852671948] [local_costmap.local_costmap]: Initialized plugin "stvl_layer"
+[controller_server-10] [INFO] [1796048844.852683822] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-10] [INFO] [1796048844.853199155] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-10] [INFO] [1796048844.858313306] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 583 X 324 at 0.050000 m/pix
+[controller_server-10] [INFO] [1796048844.858554349] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-10] [INFO] [1796048844.859153988] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-10] [INFO] [1796048844.859409280] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-10] [INFO] [1796048844.860689302] [controller_server]: Created controller : FollowPath of type minco_controller::MincoMpcController
+[controller_server-10] [INFO] [1796048844.865644341] [controller_server]: FollowPath: MincoMpcController configured (dt=0.050, lookahead_time=0.500, deadzone=0.100, delay_comp=0.050, opt_path_timeout=3.000, small_gyro=false, fixed_wz=4.180, lidar_offset_x=0.000, lidar_offset_y=0.000, lidar_roll_offset=0.000)
+[controller_server-10] [INFO] [1796048844.865665714] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-16] [INFO] [1796048844.869687453] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-11] [INFO] [1796048844.869858439] [smoother_server]: Configuring smoother server
+[smoother_server-11] [INFO] [1796048844.875720655] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-11] [INFO] [1796048844.876095875] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-16] [INFO] [1796048844.879683024] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_mt-5] [INFO] [1796048844.879831449] [planner_server]: Configuring
+[component_container_mt-5] [INFO] [1796048844.879875383] [global_costmap.global_costmap]: Configuring
+[component_container_mt-5] [INFO] [1796048844.883657267] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_mt-5] [INFO] [1796048844.884167850] [livox_pointlio_container]: Load Library: /home/gwood/bit_ws_mnt/install/sentry_simulation/lib/libpointcloud_adapter_component.so
+[component_container_mt-5] [INFO] [1796048844.885863464] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_mt-5] [INFO] [1796048844.886447667] [livox_pointlio_container]: Found class: rclcpp_components::NodeFactoryTemplate<sentry_simulation::PointCloudAdapter>
+[component_container_mt-5] [INFO] [1796048844.886469040] [livox_pointlio_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<sentry_simulation::PointCloudAdapter>
+[component_container_mt-5] [INFO] [1796048844.887328721] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_mt-5] [INFO] [1796048844.887725314] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_mt-5] [INFO] [1796048844.888417571] [global_costmap.global_costmap]: Subscribed to Topics: 
+[component_container_mt-5] [INFO] [1796048844.888447256] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_mt-5] [INFO] [1796048844.888457943] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_mt-5] [INFO] [1796048844.889024335] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container_mt-5] [INFO] [1796048844.900025637] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 583 X 324 at 0.050000 m/pix
+[component_container_mt-5] [INFO] [1796048844.920274445] [planner_server]: Created global planner plugin MincoPlanner of type minco_planner/MincoPlanner
+[component_container_mt-5] [WARN] [1796048844.921897627] [planner_server]: [MincoPlanner] performance config: enable=0 detailed=0 path=/tmp/minco_perf_detailed.csv
+[component_container_mt-5] [32m -- [RM-Config] inflation_resolution: 0.05[0m
+[component_container_mt-5] [INFO] [1796048845.056429357] [pointcloud_adapter]: Loaded 741027 MID360 pattern rays; publishing up to 40000 points per dual-lidar frame
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/pointcloud_adapter' in container '/livox_pointlio_container'
+[parameter_bridge-3] [INFO] [1796048845.113821358] [simulation_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796048845.115273554] [simulation_bridge]: Creating GZ->ROS Bridge: [/sim/lidar/left/front/points (ignition.msgs.PointCloudPacked) -> /sim/lidar/left/front/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796048845.117334887] [simulation_bridge]: Creating GZ->ROS Bridge: [/sim/lidar/left/rear/points (ignition.msgs.PointCloudPacked) -> /sim/lidar/left/rear/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796048845.118041393] [simulation_bridge]: Creating GZ->ROS Bridge: [/sim/lidar/right/front/points (ignition.msgs.PointCloudPacked) -> /sim/lidar/right/front/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796048845.118703965] [simulation_bridge]: Creating GZ->ROS Bridge: [/sim/lidar/right/rear/points (ignition.msgs.PointCloudPacked) -> /sim/lidar/right/rear/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796048845.119362974] [simulation_bridge]: Creating GZ->ROS Bridge: [/sim/imu (ignition.msgs.IMU) -> /sim/imu_raw (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796048845.120176346] [simulation_bridge]: Creating ROS->GZ Bridge: [/sim/cmd_vel (geometry_msgs/msg/Twist) -> /sentry/cmd_vel (ignition.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796048845.121334065] [simulation_bridge]: Creating GZ->ROS Bridge: [/sentry/ground_truth_odometry (ignition.msgs.Odometry) -> /sim/ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[component_container_mt-5] [INFO] [1796048845.169294513] [planner_server]: [ROGMap Config] loaded prefix='MincoPlanner.rog_map', frame_id='camera_init', cloud='/cloud_registered_full', odom='/aft_mapped_to_init', resolution=0.050, map_size=[10.05 10.05 3.05], projection=on, field=on/quadratic, performance=off, visualization=on
+[component_container_mt-5]  -- [ROG-Map] Init, resetMapSize: ORIGIN_AT_CORNER.
+[component_container_mt-5]  -- [ROG-Map] Init, resetMapSize: virtual_ceil_height: 1.725, virtual_ground_height: -0.725.
+[component_container_mt-5] [33m -- [Inf-Map] Clear all local map.[0m
+[component_container_mt-5] [32m -- [CounterMap] Init successfully -- .[0m
+[component_container_mt-5] [32m	resolution: 0.05[0m
+[component_container_mt-5] [32m	map_sliding_en: 1[0m
+[component_container_mt-5] [32m	local_map_size_i: 205 205  65[0m
+[component_container_mt-5] [32m	local_map_size_d: 10.25 10.25  3.25[0m
+[component_container_mt-5] [33m -- [Inf-Map] Clear all local map.[0m
+[component_container_mt-5] [32m -- [InfMap] Init successfully -- .[0m
+[component_container_mt-5] [32m	resolution: 0.05[0m
+[component_container_mt-5] [32m	map_sliding_en: 1[0m
+[component_container_mt-5] [32m	local_map_size_i: 205 205  65[0m
+[component_container_mt-5] [32m	local_map_size_d: 10.25 10.25  3.25[0m
+[component_container_mt-5] [ProbMap] virtual_ceil_height: 1.7
+[component_container_mt-5] [ProbMap] virtual_ground_height: -0.75
+[component_container_mt-5] [33m -- [Prob-Map] Clear all local map.[0m
+[component_container_mt-5] [32m -- [ProbMap] Init successfully -- .[0m
+[component_container_mt-5] [32m	resolution: 0.05[0m
+[component_container_mt-5] [32m	map_sliding_en: 1[0m
+[component_container_mt-5] [32m	local_map_size_i: 201 201  61[0m
+[component_container_mt-5] [32m	local_map_size_d: 10.05 10.05  3.05[0m
+[component_container_mt-5] [INFO] [1796048845.253108635] [planner_server]: [MincoPlanner] ROGMap is created inside MincoPlanner plugin and shared by pointer.
+[component_container_mt-5] [INFO] [1796048845.255636619] [planner_server]: [MincoPlanner] planner_mode=PRIORMAP
+[component_container_mt-5] [INFO] [1796048845.255649680] [planner_server]: [MincoPlanner] planning_frame=map output_frame=map rog_frame=camera_init
+[component_container_mt-5] [INFO] [1796048845.255659180] [planner_server]: [MincoPlanner] global_search=Nav2Costmap dynamic_query=FrameAwareRogQuery
+[component_container_mt-5] [WARN] [1796048845.259290262] [planner_server]: [SMAC 2D] global ESDF source=DYNAMIC_ROG dynamic_block_confirmations=2
+[component_container_mt-5] [INFO] [1796048845.263198010] [planner_server]: [MincoPlanner] Envelope-aware validation loaded 4 raw footprint vertices.
+[component_container_mt-5] [INFO] [1796048845.267296929] [planner_server]: Planner Server has MincoPlanner  planners available.
+[lifecycle_manager-16] [INFO] [1796048845.273256512] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-12] [INFO] [1796048845.273432247] [behavior_server]: Configuring
+[behavior_server-12] [INFO] [1796048845.279163848] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-12] [INFO] [1796048845.279933286] [behavior_server]: Configuring wait
+[behavior_server-12] [INFO] [1796048845.283463439] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-12] [INFO] [1796048845.284029831] [behavior_server]: Configuring backup
+[lifecycle_manager-16] [INFO] [1796048845.287504176] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-13] [INFO] [1796048845.287730970] [bt_navigator]: Configuring
+[lifecycle_manager-16] [INFO] [1796048845.331761110] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-14] [INFO] [1796048845.331993841] [waypoint_follower]: Configuring
+[waypoint_follower-14] [INFO] [1796048845.339514860] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-14] [INFO] [1796048845.339721469] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-16] [INFO] [1796048845.339985073] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-15] [INFO] [1796048845.340128748] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-16] [INFO] [1796048845.343325241] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-10] [INFO] [1796048845.343544911] [controller_server]: Activating
+[controller_server-10] [INFO] [1796048845.343588845] [local_costmap.local_costmap]: Activating
+[controller_server-10] [INFO] [1796048845.343603093] [local_costmap.local_costmap]: Checking transform
+[controller_server-10] [INFO] [1796048845.343628029] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-10] [INFO] [1796048845.843717609] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-10] [INFO] [1796048846.343700289] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-10] [INFO] [1796048846.843692451] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[controller_server-10] [INFO] [1796048847.343692891] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[pointlio_mapping-6] [INFO] [1796048847.615829283] [ImuProcess]: IMU Initializing: 1.0 %
+[pointlio_mapping-6] [WARN] [1796048847.615857781] [ImuProcess]: reset ImuProcess
+[pointlio_mapping-6] [INFO] [1796048847.716479590] [ImuProcess]: IMU Initializing: 21.0 %
+[pointlio_mapping-6] [INFO] [1796048847.815834440] [ImuProcess]: IMU Initializing: 61.0 %
+[pointlio_mapping-6] [INFO] [1796048847.815860563] [ImuProcess]: IMU Initializing: 100.0 %
+[controller_server-10] [INFO] [1796048847.843692127] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "base_link" passed to canTransform argument source_frame - frame does not exist
+[controller_server-10] [INFO] [1796048848.343741199] [local_costmap.local_costmap]: start
+[controller_server-10] [INFO] [1796048848.343787508] [local_costmap.local_costmap]: stvl_layer was activated.
+[controller_server-10] [INFO] [1796048848.494568813] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796048848.598275488] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796048848.598321797] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-11] [INFO] [1796048848.598586588] [smoother_server]: Activating
+[smoother_server-11] [INFO] [1796048848.598624585] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796048848.701906169] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796048848.701948916] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_mt-5] [INFO] [1796048848.702207770] [planner_server]: Activating
+[component_container_mt-5] [INFO] [1796048848.702258828] [global_costmap.global_costmap]: Activating
+[component_container_mt-5] [INFO] [1796048848.702299200] [global_costmap.global_costmap]: Checking transform
+[component_container_mt-5] [INFO] [1796048848.702393005] [global_costmap.global_costmap]: start
+[component_container_mt-5] [INFO] [1796048848.953712991] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796048849.057260548] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796048849.057315168] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-12] [INFO] [1796048849.057652391] [behavior_server]: Activating
+[behavior_server-12] [INFO] [1796048849.057684451] [behavior_server]: Activating wait
+[behavior_server-12] [INFO] [1796048849.057698700] [behavior_server]: Activating backup
+[behavior_server-12] [INFO] [1796048849.057714136] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[pointlio_mapping-6] lidar_type: 1
+[pointlio_mapping-6] first imu time: 0.100000
+[lifecycle_manager-16] [INFO] [1796048849.161247439] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796048849.161293748] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-13] [INFO] [1796048849.161576350] [bt_navigator]: Activating
+[bt_navigator-13] [INFO] [1796048849.181366810] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796048849.284868054] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-16] [INFO] [1796048849.284909613] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-14] [INFO] [1796048849.285167279] [waypoint_follower]: Activating
+[waypoint_follower-14] [INFO] [1796048849.285204089] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796048849.388797950] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-16] [INFO] [1796048849.388832385] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-15] [INFO] [1796048849.389072240] [velocity_smoother]: Activating
+[velocity_smoother-15] [INFO] [1796048849.389128048] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796048849.492970076] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-16] [INFO] [1796048849.493022322] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-16] [INFO] [1796048849.493036571] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-13] [INFO] [1796048856.281046819] [bt_navigator]: Begin navigating from current location (11.00, 13.98) to (11.50, 14.00)
+[component_container_mt-5] [INFO] [1796048856.303317750] [planner_server]: [MincoPlanner] Nav2 costmap global search input: planner=SMAC2D frame=map map=583x324 origin=(0.000,0.000) res=0.050 tolerance=0.300 allow_unknown=false start_world=(11.000,13.981) start_cell=(219,279)->(219,279) start_cost=13(free) goal_world=(11.500,14.000) goal_cell=(229,279) goal_cost=13(free)
+[component_container_mt-5] [WARN] [1796048856.306181766] [planner_server]: [MincoPlanner] static signed EDT built: cells=188892 nonfree=35244
+[component_container_mt-5] [WARN] [1796048856.306312380] [planner_server]: [MincoPlanner] replan diagnostic: seed valid=1 dense=5 sparse=4
+[component_container_mt-5] [WARN] [1796048856.306367001] [planner_server]: [MincoPlanner] replan diagnostic: optimize begin N=1
+[component_container_mt-5] [WARN] [1796048856.308792865] [planner_server]: [MincoPlanner] static signed EDT built: cells=188892 nonfree=35244
+[component_container_mt-5] [WARN] [1796048856.308932978] [planner_server]: [MincoPlanner] replan diagnostic: optimize end cost=6698.83 ret=1 iterations=21 query_failures=0
+[component_container_mt-5] [32m[MincoPlanner] Minco optimization time: 0.002 seconds, cost: 6698.83[0m
+[smoother_server-11] [INFO] [1796048856.321775929] [smoother_server]: Received a path to smooth.
+[smoother_server-11] [WARN] [1796048856.321822238] [smoother_server]: No smoother was specified in action call. Server will use only plugin loaded simple_smoother . This warning will appear once.
+[component_container_mt-5] [32m[MincoPlanner] Minco optimization time: 0.001 seconds, cost: 6413.15[0m
+[controller_server-10] [INFO] [1796048856.361578866] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-10] [WARN] [1796048856.361621612] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[parameter_bridge-3] [INFO] [1796048856.362348303] [simulation_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[component_container_mt-5] [INFO] [1796048856.503312039] [planner_server]: [MincoPlanner] Nav2 costmap global search input: planner=SMAC2D frame=map map=583x324 origin=(0.000,0.000) res=0.050 tolerance=0.300 allow_unknown=false start_world=(11.000,13.980) start_cell=(219,279)->(219,279) start_cost=13(free) goal_world=(11.500,14.000) goal_cell=(229,279) goal_cost=13(free)
+[component_container_mt-5] [32m[MincoPlanner] Minco optimization time: 0 seconds, cost: 3255.53[0m
+[smoother_server-11] [INFO] [1796048856.521561235] [smoother_server]: Received a path to smooth.
+[controller_server-10] [INFO] [1796048856.561716830] [controller_server]: Passing new path to controller.
+[component_container_mt-5] [INFO] [1796048856.703312265] [planner_server]: [MincoPlanner] Nav2 costmap global search input: planner=SMAC2D frame=map map=583x324 origin=(0.000,0.000) res=0.050 tolerance=0.300 allow_unknown=false start_world=(11.003,13.983) start_cell=(220,279)->(220,279) start_cost=13(free) goal_world=(11.500,14.000) goal_cell=(229,279) goal_cost=13(free)
+[component_container_mt-5] [32m[MincoPlanner] Minco optimization time: 0.001 seconds, cost: 3032.71[0m
+[smoother_server-11] [INFO] [1796048856.721502091] [smoother_server]: Received a path to smooth.
+[controller_server-10] [INFO] [1796048856.761715869] [controller_server]: Passing new path to controller.
+[component_container_mt-5] [INFO] [1796048856.903329114] [planner_server]: [MincoPlanner] Nav2 costmap global search input: planner=SMAC2D frame=map map=583x324 origin=(0.000,0.000) res=0.050 tolerance=0.300 allow_unknown=false start_world=(11.031,13.986) start_cell=(220,279)->(220,279) start_cost=13(free) goal_world=(11.500,14.000) goal_cell=(229,279) goal_cost=13(free)
+[component_container_mt-5] [32m[MincoPlanner] Minco optimization time: 0.001 seconds, cost: 4773.88[0m
+[smoother_server-11] [INFO] [1796048856.921524878] [smoother_server]: Received a path to smooth.
+[controller_server-10] [INFO] [1796048856.961717282] [controller_server]: Passing new path to controller.
+[component_container_mt-5] [INFO] [1796048857.103351891] [planner_server]: [MincoPlanner] Nav2 costmap global search input: planner=SMAC2D frame=map map=583x324 origin=(0.000,0.000) res=0.050 tolerance=0.300 allow_unknown=false start_world=(11.097,13.985) start_cell=(221,279)->(221,279) start_cost=13(free) goal_world=(11.500,14.000) goal_cell=(229,279) goal_cost=13(free)
+[component_container_mt-5] [32m[MincoPlanner] Minco optimization time: 0 seconds, cost: 2595.95[0m
+[smoother_server-11] [INFO] [1796048857.121578525] [smoother_server]: Received a path to smooth.
+[controller_server-10] [INFO] [1796048857.161721055] [controller_server]: Passing new path to controller.
+[component_container_mt-5] [INFO] [1796048857.303369908] [planner_server]: [MincoPlanner] Nav2 costmap global search input: planner=SMAC2D frame=map map=583x324 origin=(0.000,0.000) res=0.050 tolerance=0.300 allow_unknown=false start_world=(11.198,13.985) start_cell=(223,279)->(223,279) start_cost=13(free) goal_world=(11.500,14.000) goal_cell=(229,279) goal_cost=13(free)
+[component_container_mt-5] [WARN] [1796048857.303454213] [planner_server]: [SMAC 2D] path has fewer than 2 poses | start=(223,279) goal=(229,279) size=583x324 origin=(0.000,0.000) res=0.050 allow_unknown=false tolerance=0.300 max_iterations=1000000 iterations=1
+[component_container_mt-5] [ERROR] [1796048857.303468462] [planner_server]: SMAC 2D: Failed to find path (success=false, path_size=1). See endpoint diagnostics below.
+[component_container_mt-5] [WARN] [1796048857.303501710] [planner_server]: [MincoPlanner] Nav2 costmap start(used) diag: cell=(223,279) world=(11.175,13.975) cost=13(free) query_free=true smac_traversable=true allow_unknown=false 5x5(valid=25 invalid=0 free=25 unknown=0 blocked=0 smac_traversable=25)
+[component_container_mt-5] [WARN] [1796048857.303514771] [planner_server]: [MincoPlanner] Nav2 costmap goal diag: cell=(229,279) world=(11.475,13.975) cost=13(free) query_free=true smac_traversable=true allow_unknown=false 5x5(valid=25 invalid=0 free=25 unknown=0 blocked=0 smac_traversable=25)
+[smoother_server-11] [INFO] [1796048857.321564482] [smoother_server]: Received a path to smooth.
+[controller_server-10] [INFO] [1796048857.331804645] [controller_server]: Reached the goal!
+[controller_server-10] [INFO] [1796048857.361419660] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-10] [INFO] [1796048857.361565711] [controller_server]: Reached the goal!
+[bt_navigator-13] [INFO] [1796048857.441317626] [bt_navigator]: Goal succeeded

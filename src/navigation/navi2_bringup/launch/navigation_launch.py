@@ -41,6 +41,10 @@ def generate_launch_description():
     use_respawn = LaunchConfiguration('use_respawn')
     log_level = LaunchConfiguration('log_level')
     bond_timeout = LaunchConfiguration('bond_timeout')
+    localization_gate = LaunchConfiguration('localization_gate')
+    recovery_cmd = PythonExpression([
+        "'cmd_vel_recovery' if '", localization_gate, "'.lower() in ('true', '1') else 'cmd_vel'"
+    ])
 
     lifecycle_nodes = ['controller_server',
                        'smoother_server',
@@ -114,6 +118,9 @@ def generate_launch_description():
     declare_log_level_cmd = DeclareLaunchArgument(
         'log_level', default_value='info',
         description='log level')
+    declare_localization_gate_cmd = DeclareLaunchArgument(
+        'localization_gate', default_value='false',
+        description='Route behavior velocity through the localization gate')
 
     # 默认值与 nav2 自带默认(4.0s)一致, 真机不传即行为不变;
     # 仿真调大以容忍定位恢复窗口内的 planner 心跳饿死(2026-11-17)。
@@ -152,7 +159,7 @@ def generate_launch_description():
                 respawn_delay=2.0,
                 parameters=[configured_params],
                 arguments=['--ros-args', '--log-level', log_level],
-                remappings=remappings),
+                remappings=remappings + [('cmd_vel', recovery_cmd)]),
             Node(
                 package='nav2_bt_navigator',
                 executable='bt_navigator',
@@ -218,7 +225,7 @@ def generate_launch_description():
                 plugin='behavior_server::BehaviorServer',
                 name='behavior_server',
                 parameters=[configured_params],
-                remappings=remappings),
+                remappings=remappings + [('cmd_vel', recovery_cmd)]),
             ComposableNode(
                 package='nav2_bt_navigator',
                 plugin='nav2_bt_navigator::BtNavigator',
@@ -278,6 +285,7 @@ def generate_launch_description():
     ld.add_action(declare_planner_container_name_cmd)
     ld.add_action(declare_use_respawn_cmd)
     ld.add_action(declare_log_level_cmd)
+    ld.add_action(declare_localization_gate_cmd)
     ld.add_action(declare_bond_timeout_cmd)
     # Add the actions to launch all of the navigation nodes
     ld.add_action(load_nodes)

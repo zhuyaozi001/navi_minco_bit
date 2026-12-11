@@ -1,0 +1,988 @@
+{
+  "total_runs": 240,
+  "by_seed": {
+    "20261129": {
+      "verdicts": {
+        "VALID_FAIL": 93,
+        "INFRA_INVALID": 27
+      },
+      "primary": {
+        "SMAC_OPEN_EXHAUSTED": 59,
+        "GT_Z_UNHEALTHY": 22,
+        "INTENDED_HOLE_NOT_ENTERED": 34,
+        "RUNNER_RETURNCODE_-15": 1,
+        "RUNNER_RETURNCODE_1": 3,
+        "LOCALIZATION_DATA_INVALID": 1
+      },
+      "witness_intended_crossed": 0,
+      "witness_no_hole": 102
+    },
+    "20261130": {
+      "verdicts": {
+        "VALID_FAIL": 87,
+        "INFRA_INVALID": 33
+      },
+      "primary": {
+        "SMAC_OPEN_EXHAUSTED": 56,
+        "RUNNER_RETURNCODE_1": 7,
+        "GT_Z_UNHEALTHY": 25,
+        "INTENDED_HOLE_NOT_ENTERED": 31,
+        "LOCALIZATION_DATA_INVALID": 1
+      },
+      "witness_intended_crossed": 0,
+      "witness_no_hole": 109
+    }
+  },
+  "by_group": {
+    "left_to_center": {
+      "runs": 80,
+      "valid": 64,
+      "smac": 38,
+      "intended_not_entered": 26,
+      "infra": {
+        "GT_Z_UNHEALTHY": 16
+      },
+      "witness_intended_crossed": 0,
+      "witness_crossed_distribution": {
+        "A": 27,
+        "NONE": 51,
+        "B": 2
+      }
+    },
+    "right_lower_to_center": {
+      "runs": 80,
+      "valid": 59,
+      "smac": 34,
+      "intended_not_entered": 25,
+      "infra": {
+        "GT_Z_UNHEALTHY": 19,
+        "LOCALIZATION_DATA_INVALID": 2
+      },
+      "witness_intended_crossed": 0,
+      "witness_crossed_distribution": {
+        "NONE": 80
+      }
+    },
+    "right_upper_to_center": {
+      "runs": 80,
+      "valid": 57,
+      "smac": 43,
+      "intended_not_entered": 14,
+      "infra": {
+        "GT_Z_UNHEALTHY": 12,
+        "RUNNER_RETURNCODE_-15": 1,
+        "RUNNER_RETURNCODE_1": 10
+      },
+      "witness_intended_crossed": 0,
+      "witness_crossed_distribution": {
+        "NONE": 80
+      }
+    }
+  },
+  "failure_feature_comparison": {
+    "SMAC": {
+      "count": 115,
+      "pair_distance_median": 9.619381476997367,
+      "witness_length_median": 18.85,
+      "spawn_clearance_median": 1.3313526955694348,
+      "goal_clearance_median": 1.1672617529928753
+    },
+    "NO_ENTRY": {
+      "count": 65,
+      "pair_distance_median": 8.757282683572571,
+      "witness_length_median": 18.8,
+      "spawn_clearance_median": 1.6500000000000001,
+      "goal_clearance_median": 1.0965856099730655
+    },
+    "GT_Z": {
+      "count": 47,
+      "pair_distance_median": 10.623088063270492,
+      "witness_length_median": 20.5,
+      "spawn_clearance_median": 1.05,
+      "goal_clearance_median": 1.0295630140987002
+    }
+  },
+  "gt_spatial_bins": [
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        26,
+        10
+      ],
+      "runs": 5,
+      "gt_z": 3,
+      "scenarios": [
+        "20261129:right_upper_to_center_0010",
+        "20261129:right_upper_to_center_0011",
+        "20261129:right_upper_to_center_0025",
+        "20261130:right_upper_to_center_0023",
+        "20261130:right_upper_to_center_0025"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        22,
+        6
+      ],
+      "runs": 4,
+      "gt_z": 2,
+      "scenarios": [
+        "20261129:right_lower_to_center_0002",
+        "20261129:right_lower_to_center_0008",
+        "20261129:right_lower_to_center_0030",
+        "20261129:right_lower_to_center_0038"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        23,
+        1
+      ],
+      "runs": 3,
+      "gt_z": 2,
+      "scenarios": [
+        "20261129:right_lower_to_center_0016",
+        "20261130:right_lower_to_center_0009",
+        "20261130:right_lower_to_center_0036"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        2,
+        2
+      ],
+      "runs": 2,
+      "gt_z": 2,
+      "scenarios": [
+        "20261129:left_to_center_0013",
+        "20261130:left_to_center_0031"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        25,
+        12
+      ],
+      "runs": 2,
+      "gt_z": 2,
+      "scenarios": [
+        "20261129:right_upper_to_center_0002",
+        "20261130:right_upper_to_center_0026"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        26,
+        9
+      ],
+      "runs": 5,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:right_upper_to_center_0008",
+        "20261129:right_upper_to_center_0015",
+        "20261129:right_upper_to_center_0031",
+        "20261130:right_upper_to_center_0006",
+        "20261130:right_upper_to_center_0015"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        20,
+        4
+      ],
+      "runs": 4,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:right_lower_to_center_0003",
+        "20261129:right_lower_to_center_0005",
+        "20261129:right_lower_to_center_0040",
+        "20261130:right_lower_to_center_0013"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        23,
+        6
+      ],
+      "runs": 4,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:right_lower_to_center_0009",
+        "20261129:right_lower_to_center_0014",
+        "20261130:right_lower_to_center_0006",
+        "20261130:right_lower_to_center_0023"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        20,
+        1
+      ],
+      "runs": 4,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:right_lower_to_center_0010",
+        "20261129:right_lower_to_center_0015",
+        "20261129:right_lower_to_center_0027",
+        "20261130:right_lower_to_center_0011"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        22,
+        1
+      ],
+      "runs": 4,
+      "gt_z": 1,
+      "scenarios": [
+        "20261130:right_lower_to_center_0001",
+        "20261130:right_lower_to_center_0003",
+        "20261130:right_lower_to_center_0012",
+        "20261130:right_lower_to_center_0017"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        1,
+        6
+      ],
+      "runs": 3,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:left_to_center_0027",
+        "20261129:left_to_center_0035",
+        "20261130:left_to_center_0027"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        22,
+        7
+      ],
+      "runs": 3,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:right_lower_to_center_0025",
+        "20261130:right_lower_to_center_0021",
+        "20261130:right_lower_to_center_0035"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        22,
+        3
+      ],
+      "runs": 3,
+      "gt_z": 1,
+      "scenarios": [
+        "20261130:right_lower_to_center_0005",
+        "20261130:right_lower_to_center_0008",
+        "20261130:right_lower_to_center_0025"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        23,
+        5
+      ],
+      "runs": 3,
+      "gt_z": 1,
+      "scenarios": [
+        "20261130:right_lower_to_center_0007",
+        "20261130:right_lower_to_center_0010",
+        "20261130:right_lower_to_center_0037"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        4,
+        14
+      ],
+      "runs": 2,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:left_to_center_0003",
+        "20261129:left_to_center_0030"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        6,
+        9
+      ],
+      "runs": 2,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:left_to_center_0015",
+        "20261130:left_to_center_0038"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        7,
+        13
+      ],
+      "runs": 2,
+      "gt_z": 1,
+      "scenarios": [
+        "20261130:left_to_center_0009",
+        "20261130:left_to_center_0012"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        24,
+        3
+      ],
+      "runs": 2,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:right_lower_to_center_0032",
+        "20261130:right_lower_to_center_0018"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        26,
+        6
+      ],
+      "runs": 2,
+      "gt_z": 1,
+      "scenarios": [
+        "20261130:right_lower_to_center_0002",
+        "20261130:right_lower_to_center_0030"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        25,
+        10
+      ],
+      "runs": 2,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:right_upper_to_center_0012",
+        "20261130:right_upper_to_center_0037"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        24,
+        9
+      ],
+      "runs": 2,
+      "gt_z": 1,
+      "scenarios": [
+        "20261129:right_upper_to_center_0022",
+        "20261130:right_upper_to_center_0033"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        25,
+        11
+      ],
+      "runs": 2,
+      "gt_z": 1,
+      "scenarios": [
+        "20261130:right_upper_to_center_0003",
+        "20261130:right_upper_to_center_0039"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        20,
+        9
+      ],
+      "runs": 6,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0009",
+        "20261129:right_upper_to_center_0017",
+        "20261129:right_upper_to_center_0021",
+        "20261129:right_upper_to_center_0034",
+        "20261130:right_upper_to_center_0007",
+        "20261130:right_upper_to_center_0020"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        20,
+        2
+      ],
+      "runs": 5,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0034",
+        "20261130:right_lower_to_center_0014",
+        "20261130:right_lower_to_center_0016",
+        "20261130:right_lower_to_center_0024",
+        "20261130:right_lower_to_center_0029"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        23,
+        9
+      ],
+      "runs": 5,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0003",
+        "20261129:right_upper_to_center_0014",
+        "20261129:right_upper_to_center_0024",
+        "20261129:right_upper_to_center_0038",
+        "20261129:right_upper_to_center_0040"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        5,
+        11
+      ],
+      "runs": 4,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:left_to_center_0007",
+        "20261129:left_to_center_0021",
+        "20261130:left_to_center_0008",
+        "20261130:left_to_center_0034"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        22,
+        8
+      ],
+      "runs": 4,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0019",
+        "20261130:right_upper_to_center_0008",
+        "20261130:right_upper_to_center_0012",
+        "20261130:right_upper_to_center_0027"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        4,
+        10
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:left_to_center_0016",
+        "20261129:left_to_center_0022",
+        "20261130:left_to_center_0023"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        5,
+        8
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:left_to_center_0019",
+        "20261129:left_to_center_0020",
+        "20261129:left_to_center_0026"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        19,
+        1
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0001",
+        "20261129:right_lower_to_center_0012",
+        "20261130:right_lower_to_center_0027"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        23,
+        4
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0006",
+        "20261129:right_lower_to_center_0026",
+        "20261130:right_lower_to_center_0039"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        21,
+        7
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0039",
+        "20261130:right_lower_to_center_0022",
+        "20261130:right_lower_to_center_0026"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        22,
+        9
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0007",
+        "20261129:right_upper_to_center_0013",
+        "20261130:right_upper_to_center_0017"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        24,
+        10
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0033",
+        "20261129:right_upper_to_center_0036",
+        "20261130:right_upper_to_center_0038"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        22,
+        14
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0035",
+        "20261130:right_upper_to_center_0009",
+        "20261130:right_upper_to_center_0035"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        23,
+        8
+      ],
+      "runs": 3,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:right_upper_to_center_0004",
+        "20261130:right_upper_to_center_0028",
+        "20261130:right_upper_to_center_0031"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        8,
+        3
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:left_to_center_0006",
+        "20261129:left_to_center_0023"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        1,
+        4
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:left_to_center_0008",
+        "20261130:left_to_center_0001"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        7,
+        12
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:left_to_center_0009",
+        "20261129:left_to_center_0032"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        9,
+        1
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:left_to_center_0014",
+        "20261129:left_to_center_0040"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        2,
+        5
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:left_to_center_0034",
+        "20261130:left_to_center_0036"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        9,
+        10
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:left_to_center_0002",
+        "20261130:left_to_center_0013"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        6,
+        7
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:left_to_center_0003",
+        "20261130:left_to_center_0024"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        1,
+        2
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:left_to_center_0004",
+        "20261130:left_to_center_0005"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        7,
+        11
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:left_to_center_0006",
+        "20261130:left_to_center_0020"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        7,
+        3
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:left_to_center_0007",
+        "20261130:left_to_center_0032"
+      ]
+    },
+    {
+      "group": "left_to_center",
+      "bin_xy": [
+        1,
+        1
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:left_to_center_0022",
+        "20261130:left_to_center_0028"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        21,
+        3
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0007",
+        "20261130:right_lower_to_center_0019"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        21,
+        1
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0017",
+        "20261129:right_lower_to_center_0023"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        19,
+        7
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0018",
+        "20261129:right_lower_to_center_0021"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        19,
+        5
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0019",
+        "20261129:right_lower_to_center_0037"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        20,
+        5
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0020",
+        "20261129:right_lower_to_center_0024"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        20,
+        7
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0033",
+        "20261130:right_lower_to_center_0034"
+      ]
+    },
+    {
+      "group": "right_lower_to_center",
+      "bin_xy": [
+        21,
+        5
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_lower_to_center_0036",
+        "20261130:right_lower_to_center_0020"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        23,
+        14
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0004",
+        "20261130:right_upper_to_center_0002"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        20,
+        10
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0006",
+        "20261129:right_upper_to_center_0016"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        21,
+        14
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0018",
+        "20261130:right_upper_to_center_0011"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        19,
+        9
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0020",
+        "20261130:right_upper_to_center_0034"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        21,
+        10
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0027",
+        "20261130:right_upper_to_center_0040"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        19,
+        12
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0028",
+        "20261129:right_upper_to_center_0032"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        19,
+        10
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0029",
+        "20261130:right_upper_to_center_0018"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        21,
+        9
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261129:right_upper_to_center_0039",
+        "20261130:right_upper_to_center_0036"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        20,
+        8
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:right_upper_to_center_0001",
+        "20261130:right_upper_to_center_0013"
+      ]
+    },
+    {
+      "group": "right_upper_to_center",
+      "bin_xy": [
+        21,
+        8
+      ],
+      "runs": 2,
+      "gt_z": 0,
+      "scenarios": [
+        "20261130:right_upper_to_center_0010",
+        "20261130:right_upper_to_center_0022"
+      ]
+    }
+  ],
+  "notes": [
+    "Only surviving per-run verdict/primary labels are used; raw CSV and per-run TF/path data were lost with /tmp.",
+    "Witness is one shortest four-connected static path, not the planner route or proof that a task must use a particular hole.",
+    "VALID_FAIL describes data timing and GT health only; it does not certify localization accuracy."
+  ]
+}

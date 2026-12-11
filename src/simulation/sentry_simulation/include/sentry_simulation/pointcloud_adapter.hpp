@@ -10,6 +10,7 @@
 #include "livox_ros_driver2/msg/custom_msg.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/point_cloud2.hpp"
+#include "sentry_simulation/pointcloud_adapter_coverage.hpp"
 
 namespace sentry_simulation {
 
@@ -19,12 +20,6 @@ public:
   explicit PointCloudAdapter(const rclcpp::NodeOptions & options);
 
 private:
-  struct PatternRay
-  {
-    double azimuth_rad;
-    double elevation_rad;
-  };
-
   struct SensorTransform
   {
     double x;
@@ -58,6 +53,8 @@ private:
   void reset_clouds();
 
   std::vector<PatternRay> pattern_;
+  std::vector<std::size_t> left_pattern_fill_cells_;
+  std::vector<std::size_t> right_pattern_fill_cells_;
   std::size_t pattern_index_{0};
   int pattern_points_per_frame_;
   double vertical_min_rad_;

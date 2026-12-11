@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <cmath>
 #include <mutex>
 #include <ignition/common/Util.hh>
 #include <ignition/common/Profiler.hh>
@@ -72,8 +73,11 @@ public:
     ignition::math::PID xPid;
     ignition::math::PID yPid;
     ignition::math::PID wPid;
+    double xDriveGain = 100.0;
+    double xDriveForceLimit = 100.0;
     //for Odometry
     bool initFlag = false;
+    bool holdIntegralActive = false;
     std::string odomFrameId;
     std::string odomChildFrameId;
     ignition::math::Pose3d initPose;
@@ -101,6 +105,16 @@ void MecanumDrive2::Configure(const Entity &_entity,
         return;
     }
     // Get params from SDF
+    if (_sdf->HasElement("x_drive_gain"))
+        this->dataPtr->xDriveGain = _sdf->Get<double>("x_drive_gain");
+    if (_sdf->HasElement("x_drive_force_limit"))
+        this->dataPtr->xDriveForceLimit = _sdf->Get<double>("x_drive_force_limit");
+    if (!std::isfinite(this->dataPtr->xDriveGain) || this->dataPtr->xDriveGain <= 0.0 ||
+        !std::isfinite(this->dataPtr->xDriveForceLimit) || this->dataPtr->xDriveForceLimit <= 0.0)
+    {
+        ignerr << "MecanumDrive2 x drive gain and force limit must be finite and positive." << std::endl;
+        return;
+    }
     // Get chassis link
     this->dataPtr->chassisLinkName = _sdf->Get<std::string>("chassis_link");
     this->dataPtr->chassisLink = this->dataPtr->model.LinkByName(_ecm, this->dataPtr->chassisLinkName);
@@ -130,7 +144,8 @@ void MecanumDrive2::Configure(const Entity &_entity,
     this->dataPtr->odomFrameId=this->dataPtr->model.Name(_ecm) + "/odom" ;
     this->dataPtr->odomChildFrameId = this->dataPtr->model.Name(_ecm) + "/" + ignition::common::replaceAll(this->dataPtr->chassisLinkName, "::", "/");
     //init PID
-    this->dataPtr->xPid.Init(100, 0, 0, 0, 0, 100, -100, 0);
+    this->dataPtr->xPid.Init(this->dataPtr->xDriveGain, 0, 0, 0, 0,
+                             this->dataPtr->xDriveForceLimit, -this->dataPtr->xDriveForceLimit, 0);
     this->dataPtr->yPid.Init(500, 0, 0, 0, 0, 200, -200, 0);
     this->dataPtr->wPid.Init(200, 0, 0, 0, 0, 100, -100, 0);
 }
@@ -166,6 +181,24 @@ void MecanumDrive2::PreUpdate(const ignition::gazebo::UpdateInfo &_info,
     {
         this->dataPtr->initPose = chassisPose;
         this->dataPtr->initFlag = true;
+    }
+    // Brake with the original proportional controller. Enable integral control
+    // only near a commanded stop to hold position on slopes without retaining
+    // drive-time integral error after a collision or stop.
+    const bool stopCommand = std::hypot(targetVel.linear().x(), targetVel.linear().y()) <= 0.01;
+    const double speed = std::hypot(linearVel.X(), linearVel.Y());
+    if (!stopCommand && this->dataPtr->holdIntegralActive)
+    {
+        this->dataPtr->xPid.Init(this->dataPtr->xDriveGain, 0, 0, 0, 0,
+                                 this->dataPtr->xDriveForceLimit, -this->dataPtr->xDriveForceLimit, 0);
+        this->dataPtr->yPid.Init(500, 0, 0, 0, 0, 200, -200, 0);
+        this->dataPtr->holdIntegralActive = false;
+    }
+    else if (stopCommand && !this->dataPtr->holdIntegralActive && speed < 0.10)
+    {
+        this->dataPtr->xPid.Init(500, 400, 0, 160, -160, 200, -200, 0);
+        this->dataPtr->yPid.Init(500, 100, 0, 80, -80, 200, -200, 0);
+        this->dataPtr->holdIntegralActive = true;
     }
     //for linear velocity control
     double xErr = linearVel.X() - targetVel.linear().x();

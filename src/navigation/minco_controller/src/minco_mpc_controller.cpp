@@ -700,6 +700,7 @@ geometry_msgs::msg::TwistStamped MincoMpcController::computeVelocityCommands(
   }
 
   // 1) 构造当前状态（基于 pose + 最新里程计速度，用于延迟补偿）
+  bool odom_frame_valid = true;
   State curr;
   curr.x = pose.pose.position.x;
   curr.y = pose.pose.position.y;
@@ -709,6 +710,25 @@ geometry_msgs::msg::TwistStamped MincoMpcController::computeVelocityCommands(
     double vy = latest_odom->twist.twist.linear.y;
     double omega = latest_odom->twist.twist.angular.z;
     double yaw = normalizeYaw(tf2::getYaw(latest_odom->pose.pose.orientation));
+    // curr.x/y and the reference are in global_frame_; rotate the body
+    // velocity into that same frame before applying delay compensation.
+    const auto & source_frame = latest_odom->header.frame_id;
+    if (source_frame.empty() || global_frame_.empty()) {
+      odom_frame_valid = false;
+    } else if (source_frame != global_frame_) {
+      try {
+        geometry_msgs::msg::PoseStamped input, output;
+        input.header = latest_odom->header;
+        input.pose = latest_odom->pose.pose;
+        tf2::doTransform(input, output,
+          tf_->lookupTransform(global_frame_, source_frame, tf2::TimePointZero));
+        yaw = normalizeYaw(tf2::getYaw(output.pose.orientation));
+      } catch (const tf2::TransformException & ex) {
+        RCLCPP_WARN_THROTTLE(logger_, *node->get_clock(), 2000,
+          "Unable to transform odometry to controller frame: %s", ex.what());
+        odom_frame_valid = false;
+      }
+    }
     // extractGlobalVelocityAndYaw(latest_odom, vx, vy, omega, yaw);
     compensateLeverArm(vx, vy, omega, yaw, curr.vx, curr.vy, curr.omega);
 
@@ -741,6 +761,14 @@ geometry_msgs::msg::TwistStamped MincoMpcController::computeVelocityCommands(
       cmd_vel_mpc_pub_->publish(geometry_msgs::msg::Twist());
     }
   };
+
+  if (!odom_frame_valid) {
+    publish_zero_command();
+    cmd.twist.linear.x = 0.0;
+    cmd.twist.linear.y = 0.0;
+    cmd.twist.angular.z = 0.0;
+    return finish(cmd, false, "ODOM_TF_UNAVAILABLE");
+  }
 
   // Sync Nav2 success semantics: if GoalChecker says reached, output zero command immediately.
   if (goal_checker != nullptr) {

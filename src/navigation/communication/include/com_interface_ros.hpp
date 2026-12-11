@@ -7,6 +7,7 @@
 #include <deque>
 #include <limits>
 
+#include "std_msgs/msg/bool.hpp"
 #include "ros_interfaces/msg/ally_robot_status.hpp"
 #include "ros_interfaces/msg/behavior.hpp"
 #include "ros_interfaces/msg/enemy_robot_status.hpp"
@@ -193,8 +194,18 @@ private:
     rclcpp::SubscriptionOptions odom_sub_opt;
     odom_sub_opt.callback_group = odom_cb_group_;
 
+    enforce_localization_gate_ = this->declare_parameter<bool>("communication.localization_gate", false);
+    if (enforce_localization_gate_) {
+      localization_gate_sub_ = create_subscription<std_msgs::msg::Bool>(
+        "/localization_velocity_gate/allowed", 1,
+        [this](std_msgs::msg::Bool::ConstSharedPtr msg) {
+          std::lock_guard<std::mutex> lk(state_mutex_);
+          gate_allowed_ = msg->data;
+          gate_last_received_ = std::chrono::steady_clock::now();
+        }, sub_opt);
+    }
     chassis_sub_ = create_subscription<geometry_msgs::msg::Twist>(
-      "/cmd_vel_mpc",
+      enforce_localization_gate_ ? "/cmd_vel_guarded" : "/cmd_vel_mpc",
       1,
       [this](geometry_msgs::msg::Twist::ConstSharedPtr msg) {
         sendChassisCtrlCB(msg);
@@ -279,6 +290,7 @@ private:
     float fw_global = 0.0f;
     float delta_yaw = 0.0f;
     bool delta_yaw_initialized = false;
+    bool localization_gate_ok = !enforce_localization_gate_;
 
     // Behavior-related variables
     uint8_t pitch_mode = 0;
@@ -323,6 +335,10 @@ private:
       fw_global = cmd_wrench_.torque.z;
       delta_yaw = delta_yaw_;
       delta_yaw_initialized = delta_yaw_initialized_;
+      if (enforce_localization_gate_) {
+        localization_gate_ok = gate_allowed_ &&
+          (std::chrono::steady_clock::now() - gate_last_received_ < std::chrono::milliseconds(500));
+      }
 
       pitch_mode = behavior_.pitch_mode;
       desire_stance = behavior_.desired_stance;
@@ -357,6 +373,11 @@ private:
         vx_mps *= 0.15f;
         vy_mps *= 0.15f;
       }
+    }
+
+    if (!localization_gate_ok) {
+      vx_mps = vy_mps = vw_rpm = 0.0f;
+      fx_global = fy_global = fw_global = 0.0f;
     }
 
     if (!delta_yaw_initialized) {
@@ -800,6 +821,7 @@ private:
 
   // Subscriptions
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr chassis_sub_;
+  rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr localization_gate_sub_;
   rclcpp::Subscription<geometry_msgs::msg::WrenchStamped>::SharedPtr cmd_wrench_sub_;
   rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
   // rclcpp::Subscription<nav_msgs::msg::Path>::SharedPtr astar_path_sub_;
@@ -853,6 +875,9 @@ private:
   std::string minimap_frame_{"minimap"};
 
   // State
+  bool enforce_localization_gate_{false};
+  bool gate_allowed_{false};
+  std::chrono::steady_clock::time_point gate_last_received_{};
   geometry_msgs::msg::Twist cmd_vel_;
   geometry_msgs::msg::Wrench cmd_wrench_;
   nav_msgs::msg::Odometry odom_;

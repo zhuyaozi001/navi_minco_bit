@@ -17,7 +17,9 @@ find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
 
-add_library(pointcloud_adapter_component SHARED src/pointcloud_adapter.cpp)
+add_library(pointcloud_adapter_component SHARED
+  src/pointcloud_adapter.cpp
+  src/pointcloud_adapter_coverage.cpp)
 target_compile_features(pointcloud_adapter_component PUBLIC cxx_std_17)
 target_include_directories(pointcloud_adapter_component PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -43,6 +45,9 @@ install(PROGRAMS sentry_simulation/cmd_vel_adapter.py
 install(PROGRAMS sentry_simulation/imu_filter.py
   DESTINATION lib/${PROJECT_NAME}
   RENAME sentry_sim_imu_filter)
+install(PROGRAMS sentry_simulation/imu_integrated_filter.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME sentry_sim_imu_integrated_filter)
 install(DIRECTORY include/ DESTINATION include)
 install(TARGETS pointcloud_adapter_component
   ARCHIVE DESTINATION lib
@@ -60,9 +65,16 @@ ament_export_include_directories(include)
 ament_export_dependencies(livox_ros_driver2 pcl_conversions rclcpp rclcpp_components sensor_msgs)
 
 if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
   find_package(ament_cmake_pytest REQUIRED)
+  ament_add_gtest(test_pointcloud_adapter_coverage
+    test/test_pointcloud_adapter_coverage.cpp
+    src/pointcloud_adapter_coverage.cpp)
+  target_include_directories(test_pointcloud_adapter_coverage PRIVATE include)
+  target_compile_features(test_pointcloud_adapter_coverage PRIVATE cxx_std_17)
   ament_add_pytest_test(simulation_kinematics test/test_kinematics.py)
   ament_add_pytest_test(simulation_imu_filter test/test_imu_filter.py)
+  ament_add_pytest_test(simulation_imu_integrated_filter test/imu_integration_checks.py)
   ament_add_pytest_test(simulation_contract test/test_simulation_contract.py)
 endif()
 

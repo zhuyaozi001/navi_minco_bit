@@ -46,6 +46,21 @@ class KinematicsTest(unittest.TestCase):
         self.assertAlmostEqual(vy, -1.0, places=6)
         self.assertAlmostEqual(wz, 0.4, places=6)
 
+    def test_yaw_is_composed_into_command_frame(self):
+        self.require_module()
+        # The odometry frame is rotated 45 degrees in map; body is aligned to it.
+        q = (0.0, 0.0, math.sin(math.pi / 8), math.cos(math.pi / 8))
+        yaw = self.kinematics.transformed_yaw((0.0, 0.0, 0.0, 1.0), q)
+        vx, vy, _ = self.kinematics.adapt_command("omni", 1.0, 0.0, 0.0, yaw)
+        self.assertAlmostEqual(vx, math.sqrt(0.5), places=6)
+        self.assertAlmostEqual(vy, -math.sqrt(0.5), places=6)
+
+    def test_yaw_composition_preserves_tilt(self):
+        self.require_module()
+        s, c = math.sin(math.pi / 8), math.cos(math.pi / 8)
+        yaw = self.kinematics.transformed_yaw((0.0, 0.0, s, c), (s, 0.0, 0.0, c))
+        self.assertAlmostEqual(yaw, math.atan2(0.5, math.sqrt(0.5)), places=6)
+
     def test_diff_never_outputs_lateral_velocity(self):
         self.require_module()
         _, vy, _ = self.kinematics.adapt_command("diff", 1.0, 1.0, 0.0, 0.0)
@@ -82,6 +97,14 @@ class KinematicsTest(unittest.TestCase):
         self.assertFalse(self.kinematics.command_timed_out(None, 10.0, 0.25))
         self.assertFalse(self.kinematics.command_timed_out(9.8, 10.0, 0.25))
         self.assertTrue(self.kinematics.command_timed_out(9.7, 10.0, 0.25))
+
+    def test_optional_translation_limit_preserves_direction_and_slower_commands(self):
+        self.require_module()
+        self.assertEqual(self.kinematics.limit_translation(0.3, -0.4, 0.8), (0.3, -0.4))
+        self.assertEqual(self.kinematics.limit_translation(3.0, 4.0, 0.0), (3.0, 4.0))
+        vx, vy = self.kinematics.limit_translation(3.0, -4.0, 0.8)
+        self.assertAlmostEqual(math.hypot(vx, vy), 0.8)
+        self.assertAlmostEqual(vx / vy, -0.75)
 
 
 if __name__ == "__main__":

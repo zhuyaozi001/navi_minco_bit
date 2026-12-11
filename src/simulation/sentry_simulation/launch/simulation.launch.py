@@ -2,12 +2,15 @@
 
 import math
 import os
+import tempfile
+import xml.etree.ElementTree as ET
 
 import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, RegisterEventHandler
 from launch.conditions import IfCondition
+from launch.event_handlers import OnShutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import ComposableNodeContainer, Node
@@ -17,6 +20,36 @@ from nav2_common.launch import ReplaceString, RewrittenYaml
 
 def _as_bool(value: str) -> bool:
     return value.strip().lower() in ("1", "true", "yes", "on")
+
+
+def _experimental_model(model_path, high_rate_imu, drive_gain, force_limit):
+    """Create an opt-in model without modifying the original SDF."""
+    tree = ET.parse(model_path)
+    if high_rate_imu:
+        sensors = tree.findall(".//link[@name='sim_lidar']/sensor[@name='sim_imu']")
+        if len(sensors) != 1 or sensors[0].get("type") != "imu":
+            raise RuntimeError("integrated IMU requires exactly one sim_lidar/sim_imu sensor")
+        sensor = sensors[0]
+        if sensor.findtext("topic") != "/sim/imu" or sensor.find("update_rate") is None:
+            raise RuntimeError("integrated IMU requires the /sim/imu topic and an update rate")
+        sensor.find("update_rate").text = "1000"
+    if drive_gain is not None or force_limit is not None:
+        plugins = tree.findall(".//plugin[@name='ignition::gazebo::systems::MecanumDrive2']")
+        if len(plugins) != 1:
+            raise RuntimeError("x drive overrides require exactly one MecanumDrive2 plugin")
+        for name, value in (("x_drive_gain", drive_gain), ("x_drive_force_limit", force_limit)):
+            if value is not None:
+                element = plugins[0].find(name)
+                if element is None:
+                    element = ET.SubElement(plugins[0], name)
+                element.text = str(value)
+    with tempfile.NamedTemporaryFile(prefix="sentry-imu-", suffix=".sdf", delete=False) as model:
+        try:
+            tree.write(model, encoding="utf-8", xml_declaration=True)
+        except Exception:
+            os.unlink(model.name)
+            raise
+        return model.name
 
 
 def _launch_setup(context, package_share):
@@ -46,9 +79,30 @@ def _launch_setup(context, package_share):
     spawn = world_config["spawn"]
     world_path = os.path.join(package_share, world_config["world"])
     map_path = os.path.join(package_share, world_config["map"])
-    model_path = os.path.join(
+    model_path = LaunchConfiguration("vehicle_model_path").perform(context) or os.path.join(
         package_share, "resource", "models", f"sentry_{chassis_type}", "model.sdf"
     )
+    integrated_imu = _as_bool(LaunchConfiguration("integrated_imu", default="false").perform(context))
+    integrated_planar_limit = 4.0
+    if integrated_imu:
+        integrated_planar_limit = float(
+            LaunchConfiguration("integrated_imu_planar_limit").perform(context)
+        )
+        if not math.isfinite(integrated_planar_limit) or integrated_planar_limit <= 0.0:
+            raise RuntimeError("integrated_imu_planar_limit must be finite and positive")
+    drive_overrides = []
+    for key in ("x_drive_gain", "x_drive_force_limit"):
+        value = LaunchConfiguration(key, default="").perform(context)
+        number = float(value) if value else None
+        if number is not None and (not math.isfinite(number) or number <= 0.0):
+            raise RuntimeError(f"{key} must be finite and positive")
+        drive_overrides.append(number)
+    temporary_model = (
+        _experimental_model(model_path, integrated_imu, *drive_overrides)
+        if integrated_imu or any(value is not None for value in drive_overrides) else None
+    )
+    if temporary_model:
+        model_path = temporary_model
     bridge_path = os.path.join(package_share, "config", "ros_gz_bridge.yaml")
     point_lio_path = os.path.join(package_share, "config", "point_lio_sim.yaml")
     gicp_path = os.path.join(package_share, "config", "gicp_sim.yaml")
@@ -82,17 +136,25 @@ def _launch_setup(context, package_share):
         convert_types=True,
     )
 
-    # 定位回退对照：保留先验地图配置，但禁用 Point-LIO hot_restart 恢复链。
-    hot_restart_overrides = {}
+    point_lio_overrides = {
+        "runtime_pos_log_enable": _as_bool(
+            LaunchConfiguration("point_lio_runtime_log").perform(context)
+        ),
+        "runtime_log_path": LaunchConfiguration("point_lio_runtime_log_path").perform(context),
+        "mapping.imu_en": _as_bool(LaunchConfiguration("point_lio_imu_en").perform(context)),
+        "base_link_tf_real_yaw": _as_bool(
+            LaunchConfiguration("point_lio_base_link_real_yaw").perform(context)
+        ),
+    }
     icp_cfg = world_config.get("icp", {})
     if use_icp and bool(icp_cfg.get("enable", False)):
         hot_restart_pcd = os.path.join(package_share, icp_cfg["target_pcd"])
         if os.path.isfile(hot_restart_pcd):
-            hot_restart_overrides = {
+            point_lio_overrides.update({
                 "hot_restart.enable": False,
                 "hot_restart.map_frame": "pcd_map",
                 "hot_restart.prior_pcd_map_path": hot_restart_pcd,
-            }
+            })
 
     x = float(spawn_overrides["x"] or spawn["x"])
     y = float(spawn_overrides["y"] or spawn["y"])
@@ -130,22 +192,25 @@ def _launch_setup(context, package_share):
         parameters=[{"config_file": bridge_path, "use_sim_time": True}],
     )
 
+    imu_parameters = {
+        "use_sim_time": True,
+        "input_topic": "/sim/imu_raw",
+        "output_topic": "/sim/imu",
+        "acceleration_limit": 29.43,
+        "angular_velocity_limit": 35.0,
+        "dynamic_acceleration_limit": 4.0,
+        "vertical_dynamic_acceleration_limit": LaunchConfiguration(
+            "vertical_dynamic_acceleration_limit"
+        ),
+    }
+    if integrated_imu:
+        imu_parameters["dynamic_acceleration_limit"] = integrated_planar_limit
     imu_filter = Node(
         package="sentry_simulation",
-        executable="sentry_sim_imu_filter",
+        executable="sentry_sim_imu_filter" if not integrated_imu else "sentry_sim_imu_integrated_filter",
         name="sentry_sim_imu_filter",
         output="screen",
-        parameters=[{
-            "use_sim_time": True,
-            "input_topic": "/sim/imu_raw",
-            "output_topic": "/sim/imu",
-            "acceleration_limit": 29.43,
-            "angular_velocity_limit": 35.0,
-            "dynamic_acceleration_limit": 4.0,
-            "vertical_dynamic_acceleration_limit": LaunchConfiguration(
-                "vertical_dynamic_acceleration_limit"
-            ),
-        }],
+        parameters=[imu_parameters],
     )
 
     point_lio_container = ComposableNodeContainer(
@@ -167,8 +232,9 @@ def _launch_setup(context, package_share):
                     "right_rear_input_topic": "/sim/lidar/right/rear/points",
                     "output_topic": "/livox/lidar",
                     "output_frame_id": "sim_lidar",
-            "left_sensor_pose": [-0.0496, 0.352530918687, 0.0, -0.5835987756, 0.0, 0.0],
-            "right_sensor_pose": [-0.0496, 0.047469081313, 0.0, 0.5835987756, 0.0, 0.0],
+                    "reliable_input": _as_bool(LaunchConfiguration("reliable_lidar_input", default="false").perform(context)),
+                    "left_sensor_pose": [-0.0496, 0.352530918687, 0.025034550672437105, -0.5835987756, 0.0, 0.0],
+                    "right_sensor_pose": [-0.0496, 0.047469081313, 0.025034550672437105, 0.5835987756, 0.0, 0.0],
                     "pattern_file": mid360_pattern_path,
                     "pattern_points_per_frame": 20000,
                     "sync_tolerance_ms": 5.0,
@@ -191,7 +257,7 @@ def _launch_setup(context, package_share):
         executable="pointlio_mapping",
         name="laserMapping",
         output="screen",
-        parameters=[point_lio_path, hot_restart_overrides],
+        parameters=[point_lio_path, point_lio_overrides],
     )
 
     navigation = IncludeLaunchDescription(
@@ -283,7 +349,16 @@ def _launch_setup(context, package_share):
             parameters=[{"use_sim_time": True}],
         ))
 
-    return [
+    cleanup = []
+    if temporary_model:
+        def remove_temporary_model(_context):
+            if os.path.exists(temporary_model):
+                os.unlink(temporary_model)
+            return []
+        cleanup.append(RegisterEventHandler(OnShutdown(on_shutdown=[
+            OpaqueFunction(function=remove_temporary_model)
+        ])))
+    return cleanup + [
         gazebo,
         spawn_robot,
         bridge,
@@ -315,7 +390,11 @@ def _launch_setup(context, package_share):
             executable="sentry_sim_cmd_adapter",
             name="sentry_sim_cmd_adapter",
             output="screen",
-            parameters=[{"use_sim_time": True, "chassis_type": chassis_type}],
+            parameters=[{
+                "use_sim_time": True,
+                "chassis_type": chassis_type,
+                "max_translation_speed": LaunchConfiguration("max_translation_speed"),
+            }],
         ),
         Node(
             condition=IfCondition(LaunchConfiguration("rviz")),
@@ -354,10 +433,21 @@ def generate_launch_description():
         DeclareLaunchArgument("gicp_continuous", default_value="false"),
         DeclareLaunchArgument("gicp_results_path", default_value=""),
         DeclareLaunchArgument("vertical_dynamic_acceleration_limit", default_value="0.0"),
+        DeclareLaunchArgument("reliable_lidar_input", default_value="false"),
+        DeclareLaunchArgument("integrated_imu", default_value="false"),
+        DeclareLaunchArgument("integrated_imu_planar_limit", default_value="4.0"),
+        DeclareLaunchArgument("max_translation_speed", default_value="0.0"),
+        DeclareLaunchArgument("x_drive_gain", default_value=""),
+        DeclareLaunchArgument("x_drive_force_limit", default_value=""),
         DeclareLaunchArgument("spawn_x", default_value=""),
         DeclareLaunchArgument("spawn_y", default_value=""),
         DeclareLaunchArgument("spawn_z", default_value=""),
         DeclareLaunchArgument("spawn_yaw", default_value=""),
         DeclareLaunchArgument("log_level", default_value="info"),
+        DeclareLaunchArgument("point_lio_runtime_log", default_value="false"),
+        DeclareLaunchArgument("point_lio_runtime_log_path", default_value="/tmp/point_lio_sim_log"),
+        DeclareLaunchArgument("point_lio_imu_en", default_value="true"),
+        DeclareLaunchArgument("point_lio_base_link_real_yaw", default_value="true"),
+        DeclareLaunchArgument("vehicle_model_path", default_value=""),
         OpaqueFunction(function=_launch_setup, args=[package_share]),
     ])

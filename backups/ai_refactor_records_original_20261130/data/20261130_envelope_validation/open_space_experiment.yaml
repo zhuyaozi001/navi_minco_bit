@@ -1,0 +1,42 @@
+question: "真实包络校验接入后，正式节点能否在开阔地完成位置+yaw轨迹优化、硬校验、发布与跟踪？"
+design:
+  control: "与right_ab使用相同出生点和环境，仅把目标改为附近开阔地，隔离SMAC洞口中心净距阻断。"
+  sampling: "沿用cave_experiment统一采样与真值健康检查。"
+thresholds:
+  collision_dist: 0.30
+  max_anchor_error: 0.30
+  max_abs_gt_z: 2.0
+  min_field_age_ms: 0.0
+  max_field_age_ms: 500.0
+  max_tf_lio_skew_ms: 500.0
+hole_crossing:
+  max_time_gap: 1.0
+  max_abs_z: 2.0
+hole_gates:
+  A:
+    center: [12.9679, 14.1371]
+    normal_xy: [0.86055, 0.50937]
+    half_length: 0.60
+    confirm_distance: 0.40
+  B:
+    center: [14.2218, 14.8793]
+    normal_xy: [0.86055, 0.50937]
+    half_length: 0.60
+    confirm_distance: 0.40
+  C:
+    center: [9.4293, 2.6575]
+    normal_xy: [0.760, 0.650]
+    half_length: 0.60
+    confirm_distance: 0.40
+scenarios:
+  - name: open_space
+    intended_hole: NONE
+    sample_group: open_space
+    world: rmuc_2027
+    spawn: [11.0, 14.0, 0.15, 0.0]
+    observe_sec: 8.0
+    goal_timeout_sec: 20.0
+    goal: {label: OPEN, xy: [11.5, 14.0], yaw: 0.0}
+    probes:
+      START: [11.0, 14.0]
+      GOAL: [11.5, 14.0]

@@ -40,6 +40,7 @@ private:
   {
     Eigen::Vector3f center{Eigen::Vector3f::Zero()};
     Eigen::Vector3f size{Eigen::Vector3f::Zero()};
+    float yaw{0.0F};
   };
 
   static Eigen::Matrix4f transformToMatrix(const geometry_msgs::msg::TransformStamped & transform);

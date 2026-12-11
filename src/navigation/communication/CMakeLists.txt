@@ -89,6 +89,7 @@ install(
   DIRECTORY launch
   DESTINATION share/${PROJECT_NAME}
 )
+install(PROGRAMS scripts/localization_velocity_gate.py DESTINATION lib/${PROJECT_NAME})
 
 
 ament_package()

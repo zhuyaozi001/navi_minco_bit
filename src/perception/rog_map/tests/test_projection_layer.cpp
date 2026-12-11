@@ -121,11 +121,11 @@ TEST(VehicleClearance, UnknownBodySpaceFollowsUnknownFreeConfiguration)
   EXPECT_EQ(cells[4].mask, 1U);
 }
 
-TEST(VehicleClearance, DiscontinuousGroundDoesNotPass)
+TEST(VehicleClearance, NeighborGroundDoesNotOverrideClearColumn)
 {
   const auto cells = classifyGrid(testConfig(), tunnelStats(), true);
-  EXPECT_EQ(cells[4].type, rog_map::CellType::OCCUPIED);
-  EXPECT_EQ(cells[4].raw_reason, rog_map::ProjectionClassReason::AMBIGUOUS_OCCUPIED);
+  EXPECT_EQ(cells[4].type, rog_map::CellType::PASSABLE);
+  EXPECT_EQ(cells[4].raw_reason, rog_map::ProjectionClassReason::HOLLOW_TUNNEL);
 }
 
 TEST(VehicleClearance, ThinSurfaceWithoutCeilingKeepsLegacyClassification)

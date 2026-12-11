@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "minco_core/components/map_query_adapters.hpp"
+#include "minco_core/components/trajectory_safety_checker.hpp"
 #include "rog_map/query_adapter.hpp"
 #include "smac_search/smac_planner_2d_simple.hpp"
 
@@ -70,9 +71,12 @@ public:
     return result.ok;
   }
 
-  void setCell(unsigned int mx, unsigned int my, double distance, uint64_t sequence)
+  void setCell(
+    unsigned int mx, unsigned int my, double distance, uint64_t sequence,
+    unsigned char cost = 0u)
   {
     distances_[index(mx, my)] = distance;
+    values_[index(mx, my)] = cost;
     snapshot_sequence_ = sequence;
   }
 
@@ -185,6 +189,190 @@ TEST(MincoSnapshot, PinnedQueryDoesNotFollowLiveMap)
   ASSERT_TRUE(refreshed.ok);
   EXPECT_DOUBLE_EQ(refreshed.distance, 1.0);
   EXPECT_EQ(refreshed.snapshot_sequence, 2u);
+}
+
+traj_opt::Trajectory makeTwoPieceLinearTrajectory()
+{
+  traj_opt::Trajectory trajectory;
+  for (int piece = 0; piece < 2; ++piece) {
+    Eigen::MatrixXd coefficients(3, 6);
+    coefficients.setZero();
+    coefficients(0, 4) = 1.0;
+    coefficients(0, 5) = static_cast<double>(piece);
+    trajectory.emplace_back(1.0, coefficients);
+  }
+  return trajectory;
+}
+
+TEST(TrajectorySafety, ReportsCollisionIntervalAndValidatesCrossPiecePrefix)
+{
+  auto map = std::make_shared<FakeGridQuery>(30u, 1u);
+  for (unsigned int x = 15u; x < 30u; ++x) {
+    map->setCell(x, 0u, 0.1, 1u);
+  }
+
+  minco_planner::TrajectorySafetyChecker checker;
+  checker.configure(0.3, 0.05, std::make_shared<rclcpp::Clock>(RCL_ROS_TIME),
+    rclcpp::get_logger("trajectory_safety_test"));
+  checker.setQuery(map);
+
+  const auto trajectory = makeTwoPieceLinearTrajectory();
+  double last_safe_time = 0.0;
+  double first_invalid_time = 0.0;
+  ASSERT_TRUE(checker.findCollisionInterval(trajectory, last_safe_time, first_invalid_time));
+  EXPECT_NEAR(last_safe_time, 1.45, 1e-9);
+  EXPECT_NEAR(first_invalid_time, 1.50, 1e-9);
+  EXPECT_FALSE(checker.checkTrajectory(trajectory));
+
+  traj_opt::Trajectory prefix;
+  ASSERT_TRUE(trajectory.getPartialTrajectoryByTime(0.0, last_safe_time, prefix));
+  EXPECT_NEAR(prefix.getTotalDuration(), last_safe_time, 1e-9);
+  EXPECT_NEAR(prefix.getPos(prefix.getTotalDuration()).x(), last_safe_time, 1e-9);
+  EXPECT_TRUE(checker.checkTrajectory(prefix));
+}
+
+TEST(TrajectorySafety, CollisionAtStartHasNoSafePrefix)
+{
+  auto map = std::make_shared<FakeGridQuery>(30u, 1u);
+  map->setCell(0u, 0u, 0.1, 1u);
+
+  minco_planner::TrajectorySafetyChecker checker;
+  checker.configure(0.3, 0.05, std::make_shared<rclcpp::Clock>(RCL_ROS_TIME),
+    rclcpp::get_logger("trajectory_safety_start_test"));
+  checker.setQuery(map);
+
+  double last_safe_time = 0.0;
+  double first_invalid_time = 0.0;
+  ASSERT_TRUE(checker.findCollisionInterval(
+    makeTwoPieceLinearTrajectory(), last_safe_time, first_invalid_time));
+  EXPECT_FALSE(std::isfinite(last_safe_time));
+  EXPECT_DOUBLE_EQ(first_invalid_time, 0.0);
+
+  const traj_opt::Trajectory empty_trajectory;
+  EXPECT_FALSE(checker.checkTrajectory(empty_trajectory));
+}
+
+traj_opt::Trajectory makeConstantTrajectory(const Eigen::Vector3d & value, double duration = 1.0)
+{
+  Eigen::MatrixXd coefficients(3, 6);
+  coefficients.setZero();
+  coefficients.col(5) = value;
+  traj_opt::Trajectory trajectory;
+  trajectory.emplace_back(duration, coefficients);
+  return trajectory;
+}
+
+TEST(TrajectorySafety, ChecksOrientedFootprintAndYawDuration)
+{
+  auto map = std::make_shared<FakeGridQuery>(30u, 30u);
+  for (unsigned int x = 12u; x < 30u; ++x) {
+    for (unsigned int y = 0u; y < 30u; ++y) {
+      map->setCell(x, y, 0.0, 1u);
+    }
+  }
+  map->setCell(10u, 10u, 0.2, 1u, nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE);
+
+  minco_planner::TrajectorySafetyChecker checker;
+  checker.configure(0.3, 0.05, std::make_shared<rclcpp::Clock>(RCL_ROS_TIME),
+    rclcpp::get_logger("trajectory_safety_footprint_test"));
+  checker.setQuery(map);
+  checker.setFootprintRequired(true);
+  EXPECT_FALSE(checker.checkPose(Eigen::Vector3d(1.0, 1.0, 0.0), 0.0));
+  checker.setFootprint({
+    geometry_msgs::msg::Point().set__x(0.18).set__y(-0.18),
+    geometry_msgs::msg::Point().set__x(0.18).set__y(0.18),
+    geometry_msgs::msg::Point().set__x(-0.18).set__y(0.18),
+    geometry_msgs::msg::Point().set__x(-0.18).set__y(-0.18)});
+
+  const Eigen::Vector3d position(1.0, 1.0, 0.0);
+  EXPECT_FALSE(checker.checkPoint(position));
+  EXPECT_TRUE(checker.checkPose(position, 0.0));
+  EXPECT_FALSE(checker.checkPose(position, M_PI_4));
+
+  const auto position_traj = makeConstantTrajectory(position);
+  const auto aligned_yaw = makeConstantTrajectory(Eigen::Vector3d::Zero());
+  const auto rotated_yaw = makeConstantTrajectory(Eigen::Vector3d(M_PI_4, 0.0, 0.0));
+  EXPECT_TRUE(checker.checkTrajectory(position_traj, aligned_yaw));
+  EXPECT_FALSE(checker.checkTrajectory(position_traj, rotated_yaw));
+
+  const auto short_yaw = makeConstantTrajectory(Eigen::Vector3d::Zero(), 0.5);
+  EXPECT_FALSE(checker.checkTrajectory(position_traj, short_yaw));
+}
+
+TEST(TrajectorySafety, HonorsFootprintMargin)
+{
+  auto map = std::make_shared<FakeGridQuery>(30u, 30u);
+  map->setCell(10u, 10u, 0.2, 1u);
+  map->setCell(11u, 10u, 0.02, 1u);
+  minco_planner::TrajectorySafetyChecker checker;
+  checker.configure(0.3, 0.05, std::make_shared<rclcpp::Clock>(RCL_ROS_TIME),
+    rclcpp::get_logger("footprint_margin_test"));
+  checker.setQuery(map);
+  checker.setFootprint({
+    geometry_msgs::msg::Point().set__x(0.18).set__y(-0.18),
+    geometry_msgs::msg::Point().set__x(0.18).set__y(0.18),
+    geometry_msgs::msg::Point().set__x(-0.18).set__y(0.18),
+    geometry_msgs::msg::Point().set__x(-0.18).set__y(-0.18)});
+  const Eigen::Vector3d position(1.05, 1.05, 0.0);
+  EXPECT_TRUE(checker.checkPose(position, 0.0));
+  EXPECT_FALSE(checker.checkPose(position, 0.0, 0.025));
+  EXPECT_FALSE(checker.checkPose(position, 0.0, -0.01));
+}
+
+TEST(TrajectorySafety, RecoveryChecksSweptFootprintAndUpdatedObstacles)
+{
+  auto map = std::make_shared<FakeGridQuery>(30u, 30u);
+  for (unsigned int x = 0; x < 30; ++x) {
+    for (unsigned int y = 0; y < 30; ++y) {
+      map->setCell(x, y, 0.15, 1u);
+    }
+  }
+  minco_planner::TrajectorySafetyChecker checker;
+  checker.configure(0.3, 0.05, std::make_shared<rclcpp::Clock>(RCL_ROS_TIME),
+    rclcpp::get_logger("recovery_safety_test"));
+  checker.setQuery(map);
+  checker.setFootprintRequired(true);
+  checker.setFootprint({
+    geometry_msgs::msg::Point().set__x(0.04).set__y(-0.04),
+    geometry_msgs::msg::Point().set__x(0.04).set__y(0.04),
+    geometry_msgs::msg::Point().set__x(-0.04).set__y(0.04),
+    geometry_msgs::msg::Point().set__x(-0.04).set__y(-0.04)});
+  const Eigen::Vector3d start(1.05, 1.05, 0.0);
+  const Eigen::Vector2d velocity(1.0, 0.0);
+  EXPECT_TRUE(checker.checkRecoveryMotion(start, 0.0, velocity, 0.5));
+  map->setCell(12u, 10u, 0.0, 2u, nav2_costmap_2d::LETHAL_OBSTACLE);
+  EXPECT_TRUE(checker.checkPose(start, 0.0));
+  EXPECT_TRUE(checker.checkPose(Eigen::Vector3d(1.55, 1.05, 0.0), 0.0));
+  EXPECT_FALSE(checker.checkRecoveryMotion(start, 0.0, velocity, 0.5));
+  Eigen::Vector2d alternative = velocity;
+  EXPECT_TRUE(checker.selectRecoveryMotion(start, 0.0, alternative, 0.5));
+  EXPECT_GT((alternative - velocity).norm(), 0.01);
+  EXPECT_TRUE(checker.checkRecoveryMotion(start, 0.0, alternative, 0.5));
+  map->setCell(10u, 10u, 0.0, 3u, nav2_costmap_2d::LETHAL_OBSTACLE);
+  alternative = velocity;
+  EXPECT_FALSE(checker.selectRecoveryMotion(start, 0.0, alternative, 0.5));
+  EXPECT_FALSE(checker.checkRecoveryMotion(start, 0.0, Eigen::Vector2d::Zero(), 0.5));
+}
+
+TEST(MincoSnapshot, DistinguishesInflationFromObstaclesAndUnknown)
+{
+  auto raw = std::make_shared<FakeGridQuery>(30u, 30u);
+  auto prior = std::make_shared<FakeGridQuery>(30u, 30u);
+  prior->setCell(20u, 20u, 0.0, 1u, nav2_costmap_2d::LETHAL_OBSTACLE);
+  prior->setCell(10u, 10u, 1.0, 1u, nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE);
+  prior->setCell(11u, 10u, 1.0, 1u, nav2_costmap_2d::NO_INFORMATION);
+  auto clock = std::make_shared<rclcpp::Clock>(RCL_ROS_TIME);
+  minco_planner::FrameAwareRogQuery query(
+    raw, nullptr, "map", "map", clock, rclcpp::get_logger("static_inflation_test"), prior);
+  const auto inflated = query.query(Eigen::Vector3d(1.05, 1.05, 0.0));
+  const auto unknown = query.query(Eigen::Vector3d(1.15, 1.05, 0.0));
+  const auto obstacle = query.query(Eigen::Vector3d(2.05, 2.05, 0.0));
+  ASSERT_TRUE(inflated.ok);
+  EXPECT_GT(inflated.distance, 0.0);
+  ASSERT_TRUE(unknown.ok);
+  EXPECT_LT(unknown.distance, 0.0);
+  ASSERT_TRUE(obstacle.ok);
+  EXPECT_LT(obstacle.distance, 0.0);
 }
 
 }  // namespace

@@ -1,0 +1,222 @@
+{
+  "scenario": "open_space",
+  "question": "真实包络校验接入后，正式节点能否在开阔地完成位置+yaw轨迹优化、硬校验、发布与跟踪？",
+  "row_count": 40,
+  "path_counts": {
+    "guide": 4,
+    "candidate": 136
+  },
+  "route_cell_counts": {},
+  "topics_received": [
+    "confidence",
+    "dynamic_mask",
+    "field",
+    "gt",
+    "height",
+    "imu_filtered",
+    "imu_raw",
+    "lidar",
+    "mask",
+    "occupancy_ratio",
+    "odom",
+    "reason",
+    "type"
+  ],
+  "action_status": "SUCCEEDED",
+  "hole_crossing": {
+    "status": "EVALUATED",
+    "criterion": "entry_plane -> gate_plane -> exit_plane; all intersections inside gate half_length",
+    "gates": {
+      "A": {
+        "center": [
+          12.9679,
+          14.1371
+        ],
+        "normal_xy": [
+          0.86055,
+          0.50937
+        ],
+        "half_length": 0.6,
+        "confirm_distance": 0.4
+      },
+      "B": {
+        "center": [
+          14.2218,
+          14.8793
+        ],
+        "normal_xy": [
+          0.86055,
+          0.50937
+        ],
+        "half_length": 0.6,
+        "confirm_distance": 0.4
+      },
+      "C": {
+        "center": [
+          9.4293,
+          2.6575
+        ],
+        "normal_xy": [
+          0.76,
+          0.65
+        ],
+        "half_length": 0.6,
+        "confirm_distance": 0.4
+      }
+    },
+    "holes": {
+      "A": {
+        "crossed": false,
+        "crossing_count": 0,
+        "forward": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 1.7578820448735377
+        },
+        "reverse": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 1.7578820448735377
+        },
+        "first_crossing": null
+      },
+      "B": {
+        "crossed": false,
+        "crossing_count": 0,
+        "forward": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 3.13050732993919
+        },
+        "reverse": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 3.13050732993919
+        },
+        "first_crossing": null
+      },
+      "C": {
+        "crossed": false,
+        "crossing_count": 0,
+        "forward": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 11.448405764023134
+        },
+        "reverse": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 11.448405764023134
+        },
+        "first_crossing": null
+      }
+    }
+  },
+  "gt_trajectory_samples": 635,
+  "localization_valid": true,
+  "localization_invalid_samples": 0,
+  "localization_invalid_reasons": {},
+  "max_abs_tf_lio_skew_ms": 0.0,
+  "anchor_error": {
+    "min": 0.01270705039762733,
+    "median": 0.033788829096510944,
+    "max": 0.1074346458972265,
+    "samples": 40
+  },
+  "gt_z": {
+    "min": -0.05731374846920834,
+    "median": -0.057292506059554354,
+    "max": -0.05729250145831591,
+    "samples": 40
+  },
+  "probes": {
+    "START": {
+      "type_counts": {
+        "FREE": 20
+      },
+      "occupied_reason_counts": {},
+      "height_delta": null,
+      "occupied_height_delta": null,
+      "occupied_occupancy_ratio": null,
+      "occupied_esdf": null,
+      "esdf": {
+        "min": 0.3499999940395355,
+        "median": 0.4000000059604645,
+        "max": 1.4705440998077393,
+        "samples": 20
+      },
+      "confidence": {
+        "min": 100,
+        "median": 100.0,
+        "max": 100,
+        "samples": 20
+      },
+      "global_cost": null,
+      "clearance_blocked_samples": 0,
+      "observation": "分类持续放行，且未观察到 ESDF 低于门限"
+    },
+    "GOAL": {
+      "type_counts": {
+        "FREE": 20
+      },
+      "occupied_reason_counts": {},
+      "height_delta": null,
+      "occupied_height_delta": null,
+      "occupied_occupancy_ratio": null,
+      "occupied_esdf": null,
+      "esdf": {
+        "min": 0.380788654088974,
+        "median": 0.40311288833618164,
+        "max": 1.0547511577606201,
+        "samples": 20
+      },
+      "confidence": {
+        "min": 100,
+        "median": 100.0,
+        "max": 100,
+        "samples": 20
+      },
+      "global_cost": null,
+      "clearance_blocked_samples": 0,
+      "observation": "分类持续放行，且未观察到 ESDF 低于门限"
+    }
+  },
+  "log_counts": {
+    "smac_open_exhausted": 0,
+    "smac_not_traversable": 0,
+    "odom_timeout": 0,
+    "trajectory_validation_failed": 0,
+    "rog_query_failed": 0,
+    "process_died": 0
+  },
+  "events": [
+    {
+      "event": "goal_sent",
+      "stamp": 8.978,
+      "label": "OPEN"
+    },
+    {
+      "event": "action_end",
+      "stamp": 10.077,
+      "status": "SUCCEEDED"
+    }
+  ]
+}

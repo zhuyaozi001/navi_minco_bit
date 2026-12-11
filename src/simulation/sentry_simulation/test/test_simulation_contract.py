@@ -551,8 +551,8 @@ class SimulationContractTest(unittest.TestCase):
             encoding="utf-8"
         )
         for token in (
-            '"left_sensor_pose": [-0.0496, 0.352530918687, 0.0, -0.5835987756',
-            '"right_sensor_pose": [-0.0496, 0.047469081313, 0.0, 0.5835987756',
+            '"left_sensor_pose": [-0.0496, 0.352530918687, 0.025034550672437105, -0.5835987756',
+            '"right_sensor_pose": [-0.0496, 0.047469081313, 0.025034550672437105, 0.5835987756',
             '"output_frame_id": "sim_lidar"',
             "fusion_x = x + 0.2 * math.sin(yaw)",
             "fusion_y = y - 0.2 * math.cos(yaw)",
@@ -1056,6 +1056,27 @@ class SimulationContractTest(unittest.TestCase):
         self.assertNotIn("package=\"communication\"", launch_text)
         self.assertNotIn("package='communication'", launch_text)
 
+    def test_experimental_model_overrides_leave_source_unchanged(self):
+        launch_path = PACKAGE_ROOT / "launch" / "simulation.launch.py"
+        spec = importlib.util.spec_from_file_location("sentry_simulation_launch_options", launch_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        source = PACKAGE_ROOT / "resource" / "models" / "sentry_omni" / "model.sdf"
+        original = source.read_bytes()
+        generated = Path(module._experimental_model(str(source), True, 250.0, 200.0))
+        try:
+            tree = ET.parse(generated)
+            self.assertEqual(
+                tree.findtext(".//link[@name='sim_lidar']/sensor[@name='sim_imu']/update_rate"),
+                "1000",
+            )
+            plugin = tree.find(".//plugin[@name='ignition::gazebo::systems::MecanumDrive2']")
+            self.assertEqual(plugin.findtext("x_drive_gain"), "250.0")
+            self.assertEqual(plugin.findtext("x_drive_force_limit"), "200.0")
+            self.assertEqual(source.read_bytes(), original)
+        finally:
+            generated.unlink(missing_ok=True)
+
     def test_launch_setup_instantiates_for_every_chassis_and_world(self):
         launch_path = PACKAGE_ROOT / "launch" / "simulation.launch.py"
         spec = importlib.util.spec_from_file_location("sentry_simulation_launch", launch_path)
@@ -1093,6 +1114,17 @@ class SimulationContractTest(unittest.TestCase):
                             "gicp_continuous": "false",
                             "gicp_results_path": "",
                             "vertical_dynamic_acceleration_limit": "0.0",
+                            "reliable_lidar_input": "false",
+                            "integrated_imu": "false",
+                            "integrated_imu_planar_limit": "4.0",
+                            "max_translation_speed": "0.0",
+                            "x_drive_gain": "",
+                            "x_drive_force_limit": "",
+                            "vehicle_model_path": "",
+                            "point_lio_runtime_log": "false",
+                            "point_lio_runtime_log_path": "/tmp/point_lio_sim_log",
+                            "point_lio_imu_en": "true",
+                            "point_lio_base_link_real_yaw": "true",
                             "spawn_x": "",
                             "spawn_y": "",
                             "spawn_z": "",

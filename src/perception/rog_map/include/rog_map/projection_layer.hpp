@@ -189,8 +189,6 @@ private:
     const ProjectionLayerConfig & config,
     const std::vector<int> * base_dirty_indices,
     double * view_time_ms = nullptr);
-  void validateVehicleClearance(
-    const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices);
   void fillMask(
     const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices);
   void denoiseMask(

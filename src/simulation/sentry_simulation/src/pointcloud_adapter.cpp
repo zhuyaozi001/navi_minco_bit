@@ -21,7 +21,6 @@
 
 namespace {
 constexpr double kDegreesToRadians = M_PI / 180.0;
-constexpr double kHalfPi = M_PI / 2.0;
 
 }  // namespace
 
@@ -90,9 +89,9 @@ PointCloudAdapter::PointCloudAdapter(const rclcpp::NodeOptions & options)
   const double sync_tolerance_ms = declare_parameter<double>("sync_tolerance_ms", 5.0);
   sync_tolerance_ns_ = static_cast<std::int64_t>(std::llround(sync_tolerance_ms * 1.0e6));
   left_transform_ = make_sensor_transform(declare_parameter<std::vector<double>>(
-    "left_sensor_pose", {-0.0496, 0.352530918687, 0.0, -0.5835987756, 0.0, 0.0}));
+    "left_sensor_pose", {-0.0496, 0.352530918687, 0.025034550672437105, -0.5835987756, 0.0, 0.0}));
   right_transform_ = make_sensor_transform(declare_parameter<std::vector<double>>(
-    "right_sensor_pose", {-0.0496, 0.047469081313, 0.0, 0.5835987756, 0.0, 0.0}));
+    "right_sensor_pose", {-0.0496, 0.047469081313, 0.025034550672437105, 0.5835987756, 0.0, 0.0}));
 
   if (pattern_points_per_frame_ <= 0 || scan_period_ <= 0.0 || sync_tolerance_ns_ < 0 ||
       vertical_max_rad_ <= vertical_min_rad_ || output_frame_id_.empty()) {
@@ -133,18 +132,22 @@ PointCloudAdapter::PointCloudAdapter(const rclcpp::NodeOptions & options)
     "Loaded %zu MID360 pattern rays; publishing up to %d points per dual-lidar frame",
     pattern_.size(),
     pattern_points_per_frame_ * 2);
+  auto input_qos = rclcpp::SensorDataQoS();
+  if (declare_parameter<bool>("reliable_input", false)) {
+    input_qos.keep_last(20).reliable();
+  }
   publisher_ = create_publisher<livox_ros_driver2::msg::CustomMsg>(output_topic, rclcpp::SensorDataQoS());
   left_front_subscription_ = create_subscription<sensor_msgs::msg::PointCloud2>(left_front_input_topic,
-    rclcpp::SensorDataQoS(),
+    input_qos,
     std::bind(&PointCloudAdapter::left_front_cloud_callback, this, std::placeholders::_1));
   left_rear_subscription_ = create_subscription<sensor_msgs::msg::PointCloud2>(left_rear_input_topic,
-    rclcpp::SensorDataQoS(),
+    input_qos,
     std::bind(&PointCloudAdapter::left_rear_cloud_callback, this, std::placeholders::_1));
   right_front_subscription_ = create_subscription<sensor_msgs::msg::PointCloud2>(right_front_input_topic,
-    rclcpp::SensorDataQoS(),
+    input_qos,
     std::bind(&PointCloudAdapter::right_front_cloud_callback, this, std::placeholders::_1));
   right_rear_subscription_ = create_subscription<sensor_msgs::msg::PointCloud2>(right_rear_input_topic,
-    rclcpp::SensorDataQoS(),
+    input_qos,
     std::bind(&PointCloudAdapter::right_rear_cloud_callback, this, std::placeholders::_1));
 }
 
@@ -235,6 +238,22 @@ void PointCloudAdapter::publish_synchronized_clouds()
     return;
   }
 
+  const auto ensure_coverage_fill = [](const pcl::PointCloud<pcl::PointXYZ> & front,
+                                      const std::vector<PatternRay> & pattern,
+                                      double vertical_min_rad,
+                                      double vertical_max_rad,
+                                      std::vector<std::size_t> & fill_cells) {
+    if (!fill_cells.empty()) {
+      return;
+    }
+    fill_cells =
+      build_pattern_coverage_fill(pattern, front.width, front.height, vertical_min_rad, vertical_max_rad);
+  };
+  ensure_coverage_fill(
+    left_front_input, pattern_, vertical_min_rad_, vertical_max_rad_, left_pattern_fill_cells_);
+  ensure_coverage_fill(
+    right_front_input, pattern_, vertical_min_rad_, vertical_max_rad_, right_pattern_fill_cells_);
+
   auto output = std::make_unique<livox_ros_driver2::msg::CustomMsg>();
   const rclcpp::Time snapshot_stamp(*max_stamp, RCL_ROS_TIME);
   constexpr std::uint32_t snapshot_offset_time = 0;
@@ -243,28 +262,16 @@ void PointCloudAdapter::publish_synchronized_clouds()
   output->header.frame_id = output_frame_id_;
   output->timebase = static_cast<std::uint64_t>(snapshot_stamp.nanoseconds());
   output->lidar_id = 0;
-  output->points.reserve(static_cast<std::size_t>(pattern_points_per_frame_) * 2);
-  const double vertical_span = vertical_max_rad_ - vertical_min_rad_;
+  output->points.reserve(static_cast<std::size_t>(pattern_points_per_frame_) * 4);
 
-  const auto append_sensor_point = [&](const pcl::PointCloud<pcl::PointXYZ> & front,
-                                     const pcl::PointCloud<pcl::PointXYZ> & rear,
-                                     const SensorTransform & sensor_transform,
-                                     const PatternRay & ray,
-                                     std::size_t ray_index,
-                                     std::uint32_t offset_time) {
-    const bool use_rear = ray.azimuth_rad > kHalfPi || ray.azimuth_rad < -kHalfPi;
-    double local_azimuth = ray.azimuth_rad;
-    if (use_rear) {
-      local_azimuth += ray.azimuth_rad > 0.0 ? -M_PI : M_PI;
-    }
+  const auto append_grid_point = [&](const pcl::PointCloud<pcl::PointXYZ> & front,
+                                   const pcl::PointCloud<pcl::PointXYZ> & rear,
+                                   const SensorTransform & sensor_transform,
+                                   bool use_rear,
+                                   std::size_t row,
+                                   std::size_t column,
+                                   std::size_t ray_index) {
     const auto & input = use_rear ? rear : front;
-    const double horizontal_position = std::clamp((local_azimuth + kHalfPi) / M_PI, 0.0, 1.0);
-    const double vertical_position =
-      std::clamp((ray.elevation_rad - vertical_min_rad_) / vertical_span, 0.0, 1.0);
-    const std::size_t column =
-      static_cast<std::size_t>(std::lround(horizontal_position * static_cast<double>(input.width - 1)));
-    const std::size_t row =
-      static_cast<std::size_t>(std::lround(vertical_position * static_cast<double>(input.height - 1)));
     const auto & point = input.points[row * input.width + column];
     if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(point.z)) {
       return;
@@ -277,17 +284,35 @@ void PointCloudAdapter::publish_synchronized_clouds()
     converted.reflectivity = 0;
     converted.tag = 0x10;
     converted.line = static_cast<std::uint8_t>(ray_index % 4);
-    converted.offset_time = offset_time;
+    converted.offset_time = snapshot_offset_time;
     output->points.push_back(converted);
+  };
+
+  const auto append_sensor_point = [&](const pcl::PointCloud<pcl::PointXYZ> & front,
+                                     const pcl::PointCloud<pcl::PointXYZ> & rear,
+                                     const SensorTransform & sensor_transform,
+                                     const PatternRay & ray,
+                                     std::size_t ray_index,
+                                     const std::vector<std::size_t> & fill_cells) {
+    const auto primary =
+      locate_pattern_cell(ray, front.width, front.height, vertical_min_rad_, vertical_max_rad_);
+    append_grid_point(
+      front, rear, sensor_transform, primary.use_rear, primary.row, primary.column, ray_index);
+
+    const std::size_t fill = fill_cells[ray_index];
+    if (fill != kNoPatternFillCell) {
+      append_grid_point(
+        front, rear, sensor_transform, primary.use_rear, fill / front.width, fill % front.width, ray_index);
+    }
   };
 
   for (int offset = 0; offset < pattern_points_per_frame_; ++offset) {
     const std::size_t ray_index = (pattern_index_ + static_cast<std::size_t>(offset)) % pattern_.size();
     const auto & ray = pattern_[ray_index];
     append_sensor_point(
-      left_front_input, left_rear_input, left_transform_, ray, ray_index, snapshot_offset_time);
+      left_front_input, left_rear_input, left_transform_, ray, ray_index, left_pattern_fill_cells_);
     append_sensor_point(
-      right_front_input, right_rear_input, right_transform_, ray, ray_index, snapshot_offset_time);
+      right_front_input, right_rear_input, right_transform_, ray, ray_index, right_pattern_fill_cells_);
   }
   pattern_index_ = (pattern_index_ + static_cast<std::size_t>(pattern_points_per_frame_)) % pattern_.size();
 

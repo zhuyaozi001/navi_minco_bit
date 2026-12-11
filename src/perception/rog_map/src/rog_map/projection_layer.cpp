@@ -550,10 +550,6 @@ void ProjectionLayer::filterMask(
     }
   }
 
-  if (config.vehicle_clearance_enable) {
-    validateVehicleClearance(config, affected);
-  }
-
   if (config.mask_filter_en) {
     fillMask(config, affected);
     denoiseMask(config, affected);
@@ -578,53 +574,6 @@ void ProjectionLayer::filterMask(
   }
   if (view_time_ms) {
     *view_time_ms += elapsedMs(view_start);
-  }
-}
-
-void ProjectionLayer::validateVehicleClearance(
-  const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices)
-{
-  for (const int view_id : candidate_indices) {
-    const int x = view_id % width_;
-    const int y = view_id / width_;
-    CellData & cell = cell_buffer_[static_cast<size_t>(hashIndexFromLocal(x, y))];
-    if (!cell.vehicle_clearance_candidate || cell.raw_type != CellType::PASSABLE ||
-        cell.base_type != CellType::PASSABLE) {
-      continue;
-    }
-
-    std::vector<double> ground_samples;
-    ground_samples.reserve(9U);
-    for (int dy = -1; dy <= 1; ++dy) {
-      for (int dx = -1; dx <= 1; ++dx) {
-        const int nx = x + dx;
-        const int ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= width_ || ny >= height_) {
-          continue;
-        }
-        const CellData & neighbor =
-          cell_buffer_[static_cast<size_t>(hashIndexFromLocal(nx, ny))];
-        if (std::isfinite(neighbor.ground_z_abs)) {
-          ground_samples.push_back(neighbor.ground_z_abs);
-        }
-      }
-    }
-    bool ground_continuous = ground_samples.size() >= 3U;
-    if (ground_continuous) {
-      std::sort(ground_samples.begin(), ground_samples.end());
-      const double median = ground_samples[ground_samples.size() / 2U];
-      ground_continuous =
-        std::abs(static_cast<double>(cell.ground_z_abs) - median) <=
-        config.surface_height_delta_max + kClassificationTolerance;
-    }
-    if (!ground_continuous) {
-      cell.base_type = CellType::OCCUPIED;
-      cell.raw_reason = ProjectionClassReason::AMBIGUOUS_OCCUPIED;
-      cell.traversable = 0U;
-      cell.pending_type = CellType::OCCUPIED;
-      cell.pending_count = 0U;
-      cell.occupied_clear_deadline = 0.0;
-    }
   }
 }
 

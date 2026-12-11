@@ -1,0 +1,531 @@
+{
+  "seed": 20261211,
+  "points_per_route": 7,
+  "source_files": [
+    {
+      "path": "/media/gwood/Data/北极熊开源/pb2025_sentry_nav-main/navi_minco_bit/tools/nav_acceptance/seven_region_points.json",
+      "sha256": "a9b62c844c23831da21616f5161dbb828ceb71e2159e02277d3be7ffd9198b8c"
+    }
+  ],
+  "regions": [
+    [
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      5,
+      6,
+      8
+    ],
+    [
+      7,
+      10,
+      13,
+      21
+    ],
+    [
+      9,
+      14,
+      15,
+      17,
+      23,
+      20
+    ],
+    [
+      11,
+      12,
+      16,
+      19,
+      22,
+      18
+    ],
+    [
+      24,
+      28,
+      25
+    ],
+    [
+      26,
+      27,
+      29,
+      30,
+      31
+    ]
+  ],
+  "sampling": "one uniformly random point from each region in region order; first point is spawn",
+  "limitations": "Original screenshot-derived coordinates, including points 13 and 17. Candidates are not newly screened for inflation, 3D spawn, collision, or route feasibility.",
+  "routes": [
+    {
+      "id": "route_0001",
+      "points": [
+        {
+          "point_number": 4,
+          "region": "region_1",
+          "x": 2.29,
+          "y": 1.57
+        },
+        {
+          "point_number": 5,
+          "region": "region_2",
+          "x": 5.12,
+          "y": 6.14
+        },
+        {
+          "point_number": 7,
+          "region": "region_3",
+          "x": 7.11,
+          "y": 14.58
+        },
+        {
+          "point_number": 15,
+          "region": "region_4",
+          "x": 11.85,
+          "y": 2.16
+        },
+        {
+          "point_number": 16,
+          "region": "region_5",
+          "x": 12.9,
+          "y": 10.81
+        },
+        {
+          "point_number": 25,
+          "region": "region_6",
+          "x": 21.04,
+          "y": 8.93
+        },
+        {
+          "point_number": 30,
+          "region": "region_7",
+          "x": 26.82,
+          "y": 9.99
+        }
+      ]
+    },
+    {
+      "id": "route_0002",
+      "points": [
+        {
+          "point_number": 4,
+          "region": "region_1",
+          "x": 2.29,
+          "y": 1.57
+        },
+        {
+          "point_number": 5,
+          "region": "region_2",
+          "x": 5.12,
+          "y": 6.14
+        },
+        {
+          "point_number": 10,
+          "region": "region_3",
+          "x": 9.99,
+          "y": 11.54
+        },
+        {
+          "point_number": 17,
+          "region": "region_4",
+          "x": 14.16,
+          "y": 1.03
+        },
+        {
+          "point_number": 22,
+          "region": "region_5",
+          "x": 16.89,
+          "y": 7.17
+        },
+        {
+          "point_number": 24,
+          "region": "region_6",
+          "x": 18.77,
+          "y": 11.79
+        },
+        {
+          "point_number": 30,
+          "region": "region_7",
+          "x": 26.82,
+          "y": 9.99
+        }
+      ]
+    },
+    {
+      "id": "route_0003",
+      "points": [
+        {
+          "point_number": 2,
+          "region": "region_1",
+          "x": 1.2,
+          "y": 5.68
+        },
+        {
+          "point_number": 8,
+          "region": "region_2",
+          "x": 8.12,
+          "y": 5.09
+        },
+        {
+          "point_number": 13,
+          "region": "region_3",
+          "x": 11.47,
+          "y": 13.95
+        },
+        {
+          "point_number": 20,
+          "region": "region_4",
+          "x": 16.76,
+          "y": 0.84
+        },
+        {
+          "point_number": 12,
+          "region": "region_5",
+          "x": 10.95,
+          "y": 5.41
+        },
+        {
+          "point_number": 28,
+          "region": "region_6",
+          "x": 23.17,
+          "y": 14.47
+        },
+        {
+          "point_number": 29,
+          "region": "region_7",
+          "x": 24.28,
+          "y": 10.03
+        }
+      ]
+    },
+    {
+      "id": "route_0004",
+      "points": [
+        {
+          "point_number": 2,
+          "region": "region_1",
+          "x": 1.2,
+          "y": 5.68
+        },
+        {
+          "point_number": 8,
+          "region": "region_2",
+          "x": 8.12,
+          "y": 5.09
+        },
+        {
+          "point_number": 7,
+          "region": "region_3",
+          "x": 7.11,
+          "y": 14.58
+        },
+        {
+          "point_number": 15,
+          "region": "region_4",
+          "x": 11.85,
+          "y": 2.16
+        },
+        {
+          "point_number": 16,
+          "region": "region_5",
+          "x": 12.9,
+          "y": 10.81
+        },
+        {
+          "point_number": 28,
+          "region": "region_6",
+          "x": 23.17,
+          "y": 14.47
+        },
+        {
+          "point_number": 29,
+          "region": "region_7",
+          "x": 24.28,
+          "y": 10.03
+        }
+      ]
+    },
+    {
+      "id": "route_0005",
+      "points": [
+        {
+          "point_number": 1,
+          "region": "region_1",
+          "x": 0.93,
+          "y": 9.45
+        },
+        {
+          "point_number": 6,
+          "region": "region_2",
+          "x": 6.3,
+          "y": 9.13
+        },
+        {
+          "point_number": 13,
+          "region": "region_3",
+          "x": 11.47,
+          "y": 13.95
+        },
+        {
+          "point_number": 15,
+          "region": "region_4",
+          "x": 11.85,
+          "y": 2.16
+        },
+        {
+          "point_number": 18,
+          "region": "region_5",
+          "x": 14.52,
+          "y": 4.17
+        },
+        {
+          "point_number": 24,
+          "region": "region_6",
+          "x": 18.77,
+          "y": 11.79
+        },
+        {
+          "point_number": 27,
+          "region": "region_7",
+          "x": 23.0,
+          "y": 6.61
+        }
+      ]
+    },
+    {
+      "id": "route_0006",
+      "points": [
+        {
+          "point_number": 2,
+          "region": "region_1",
+          "x": 1.2,
+          "y": 5.68
+        },
+        {
+          "point_number": 8,
+          "region": "region_2",
+          "x": 8.12,
+          "y": 5.09
+        },
+        {
+          "point_number": 10,
+          "region": "region_3",
+          "x": 9.99,
+          "y": 11.54
+        },
+        {
+          "point_number": 15,
+          "region": "region_4",
+          "x": 11.85,
+          "y": 2.16
+        },
+        {
+          "point_number": 19,
+          "region": "region_5",
+          "x": 16.23,
+          "y": 10.54
+        },
+        {
+          "point_number": 28,
+          "region": "region_6",
+          "x": 23.17,
+          "y": 14.47
+        },
+        {
+          "point_number": 29,
+          "region": "region_7",
+          "x": 24.28,
+          "y": 10.03
+        }
+      ]
+    },
+    {
+      "id": "route_0007",
+      "points": [
+        {
+          "point_number": 4,
+          "region": "region_1",
+          "x": 2.29,
+          "y": 1.57
+        },
+        {
+          "point_number": 6,
+          "region": "region_2",
+          "x": 6.3,
+          "y": 9.13
+        },
+        {
+          "point_number": 21,
+          "region": "region_3",
+          "x": 16.8,
+          "y": 13.8
+        },
+        {
+          "point_number": 14,
+          "region": "region_4",
+          "x": 11.71,
+          "y": 0.89
+        },
+        {
+          "point_number": 19,
+          "region": "region_5",
+          "x": 16.23,
+          "y": 10.54
+        },
+        {
+          "point_number": 28,
+          "region": "region_6",
+          "x": 23.17,
+          "y": 14.47
+        },
+        {
+          "point_number": 26,
+          "region": "region_7",
+          "x": 22.63,
+          "y": 3.48
+        }
+      ]
+    },
+    {
+      "id": "route_0008",
+      "points": [
+        {
+          "point_number": 3,
+          "region": "region_1",
+          "x": 2.11,
+          "y": 3.65
+        },
+        {
+          "point_number": 6,
+          "region": "region_2",
+          "x": 6.3,
+          "y": 9.13
+        },
+        {
+          "point_number": 10,
+          "region": "region_3",
+          "x": 9.99,
+          "y": 11.54
+        },
+        {
+          "point_number": 20,
+          "region": "region_4",
+          "x": 16.76,
+          "y": 0.84
+        },
+        {
+          "point_number": 12,
+          "region": "region_5",
+          "x": 10.95,
+          "y": 5.41
+        },
+        {
+          "point_number": 28,
+          "region": "region_6",
+          "x": 23.17,
+          "y": 14.47
+        },
+        {
+          "point_number": 29,
+          "region": "region_7",
+          "x": 24.28,
+          "y": 10.03
+        }
+      ]
+    },
+    {
+      "id": "route_0009",
+      "points": [
+        {
+          "point_number": 3,
+          "region": "region_1",
+          "x": 2.11,
+          "y": 3.65
+        },
+        {
+          "point_number": 5,
+          "region": "region_2",
+          "x": 5.12,
+          "y": 6.14
+        },
+        {
+          "point_number": 13,
+          "region": "region_3",
+          "x": 11.47,
+          "y": 13.95
+        },
+        {
+          "point_number": 15,
+          "region": "region_4",
+          "x": 11.85,
+          "y": 2.16
+        },
+        {
+          "point_number": 12,
+          "region": "region_5",
+          "x": 10.95,
+          "y": 5.41
+        },
+        {
+          "point_number": 24,
+          "region": "region_6",
+          "x": 18.77,
+          "y": 11.79
+        },
+        {
+          "point_number": 27,
+          "region": "region_7",
+          "x": 23.0,
+          "y": 6.61
+        }
+      ]
+    },
+    {
+      "id": "route_0010",
+      "points": [
+        {
+          "point_number": 4,
+          "region": "region_1",
+          "x": 2.29,
+          "y": 1.57
+        },
+        {
+          "point_number": 6,
+          "region": "region_2",
+          "x": 6.3,
+          "y": 9.13
+        },
+        {
+          "point_number": 21,
+          "region": "region_3",
+          "x": 16.8,
+          "y": 13.8
+        },
+        {
+          "point_number": 20,
+          "region": "region_4",
+          "x": 16.76,
+          "y": 0.84
+        },
+        {
+          "point_number": 16,
+          "region": "region_5",
+          "x": 12.9,
+          "y": 10.81
+        },
+        {
+          "point_number": 28,
+          "region": "region_6",
+          "x": 23.17,
+          "y": 14.47
+        },
+        {
+          "point_number": 27,
+          "region": "region_7",
+          "x": 23.0,
+          "y": 6.61
+        }
+      ]
+    }
+  ]
+}

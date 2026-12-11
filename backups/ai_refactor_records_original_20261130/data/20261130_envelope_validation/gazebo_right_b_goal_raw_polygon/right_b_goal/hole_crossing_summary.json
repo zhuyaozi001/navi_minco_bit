@@ -1,0 +1,119 @@
+{
+  "status": "EVALUATED",
+  "criterion": "entry_plane -> gate_plane -> exit_plane; all intersections inside gate half_length",
+  "gates": {
+    "A": {
+      "center": [
+        12.9679,
+        14.1371
+      ],
+      "normal_xy": [
+        0.86055,
+        0.50937
+      ],
+      "half_length": 0.6,
+      "confirm_distance": 0.4
+    },
+    "B": {
+      "center": [
+        14.2218,
+        14.8793
+      ],
+      "normal_xy": [
+        0.86055,
+        0.50937
+      ],
+      "half_length": 0.6,
+      "confirm_distance": 0.4
+    },
+    "C": {
+      "center": [
+        9.4293,
+        2.6575
+      ],
+      "normal_xy": [
+        0.76,
+        0.65
+      ],
+      "half_length": 0.6,
+      "confirm_distance": 0.4
+    }
+  },
+  "holes": {
+    "A": {
+      "crossed": true,
+      "crossing_count": 1,
+      "forward": {
+        "entries": 1,
+        "crossings": 1,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 0.10850353204710957
+      },
+      "reverse": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 0.10850353204710957
+      },
+      "first_crossing": {
+        "hole": "A",
+        "direction": "forward",
+        "entry_stamp": 11.440936310630786,
+        "gate_stamp": 11.73851844922496,
+        "exit_stamp": 12.030648675548285,
+        "entry_x": 12.57847012929681,
+        "entry_y": 14.009732968872274,
+        "gate_x": 13.022654081436709,
+        "gate_y": 14.044596270333235,
+        "exit_x": 13.472981249514058,
+        "exit_y": 14.06908097769762
+      }
+    },
+    "B": {
+      "crossed": false,
+      "crossing_count": 0,
+      "forward": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 0.7076077201799651
+      },
+      "reverse": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 0.7076077201799651
+      },
+      "first_crossing": null
+    },
+    "C": {
+      "crossed": false,
+      "crossing_count": 0,
+      "forward": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 11.400105622572305
+      },
+      "reverse": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 11.400105622572305
+      },
+      "first_crossing": null
+    }
+  }
+}

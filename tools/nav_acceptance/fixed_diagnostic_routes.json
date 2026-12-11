@@ -1,0 +1,43 @@
+{
+  "description": "固定诊断路线初版；坐标来自既有 route_stability_experiment.yaml，仅用于可复现回归，路线的实际经过区域和物理可行性待验证。",
+  "source": "tools/nav_acceptance/route_stability_experiment.yaml: 2027_open, right_b_goal",
+  "limitations": "箱体通过 set_pose 瞬移而非连续移动；不判定连续碰撞和洞口穿越；车型、初始化和定位链由多点 benchmark 运行器决定，与历史单目标实验条件不完全一致。",
+  "routes": [
+    {
+      "id": "fixed_open_01",
+      "scenario": "open",
+      "purpose": "开阔地导航及定位基线；实际路线和定位质量待验证",
+      "points": [
+        {"region": "open_start", "x": 22.0, "y": 6.0},
+        {"region": "open_goal", "x": 18.5, "y": 4.0}
+      ]
+    },
+    {
+      "id": "fixed_open_box_01",
+      "scenario": "open_box_teleport",
+      "pair": "fixed_open_01",
+      "purpose": "与开阔地无箱体基线配对；箱体服务响应和传感器实际观测尚待验证",
+      "gazebo_obstacle": {
+        "name": "eval_dynamic_box",
+        "world": "default",
+        "xyz": [20.25, 6.5, 0.5],
+        "size": [0.6, 0.6, 1.0],
+        "move_to": [20.25, 5.0, 0.5],
+        "move_delay_sim_s": 1.0
+      },
+      "points": [
+        {"region": "open_start", "x": 22.0, "y": 6.0},
+        {"region": "open_goal", "x": 18.5, "y": 4.0}
+      ]
+    },
+    {
+      "id": "fixed_tunnel_approach_01",
+      "scenario": "tunnel_approach",
+      "purpose": "接近 B 洞目标；不代表已穿越洞口",
+      "points": [
+        {"region": "b_approach_start", "x": 11.0, "y": 14.0},
+        {"region": "b_goal", "x": 14.2218, "y": 14.8793}
+      ]
+    }
+  ]
+}

@@ -189,6 +189,7 @@ public:
     cloud_filter_sizes_x.clear();
     cloud_filter_sizes_y.clear();
     cloud_filter_sizes_z.clear();
+    cloud_filter_yaws.clear();
     load("cloud_filter.enable", cloud_filter_en);
     load("cloud_filter.z_offset", cloud_filter_z_offset);
     load("cloud_filter.position_frame", cloud_filter_position_frame);
@@ -213,6 +214,7 @@ public:
     load("cloud_filter.positions.z", cloud_filter_centers_z);
     load("cloud_filter.box_sizes.x", cloud_filter_sizes_x);
     load("cloud_filter.box_sizes.y", cloud_filter_sizes_y);
+    load("cloud_filter.yaws", cloud_filter_yaws);
     load("cloud_filter.box_sizes.z", cloud_filter_sizes_z);
     if (cloud_filter_mode != "transform_cloud" && cloud_filter_mode != "transform_center") {
       RCLCPP_WARN(node->get_logger(),
@@ -628,6 +630,7 @@ public:
   vector<double> cloud_filter_sizes_x{};
   vector<double> cloud_filter_sizes_y{};
   vector<double> cloud_filter_sizes_z{};
+  vector<double> cloud_filter_yaws{};
 
   bool field_en{true};
   double field_inflation_radius{0.33};

@@ -1,0 +1,107 @@
+{
+  "status": "EVALUATED",
+  "criterion": "entry_plane -> gate_plane -> exit_plane; all intersections inside gate half_length",
+  "gates": {
+    "A": {
+      "center": [
+        12.9679,
+        14.1371
+      ],
+      "normal_xy": [
+        0.86055,
+        0.50937
+      ],
+      "half_length": 0.6,
+      "confirm_distance": 0.4
+    },
+    "B": {
+      "center": [
+        14.2218,
+        14.8793
+      ],
+      "normal_xy": [
+        0.86055,
+        0.50937
+      ],
+      "half_length": 0.6,
+      "confirm_distance": 0.4
+    },
+    "C": {
+      "center": [
+        9.4293,
+        2.6575
+      ],
+      "normal_xy": [
+        0.76,
+        0.65
+      ],
+      "half_length": 0.6,
+      "confirm_distance": 0.4
+    }
+  },
+  "holes": {
+    "A": {
+      "crossed": false,
+      "crossing_count": 0,
+      "forward": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 1.7942776808167742
+      },
+      "reverse": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 1.7942776808167742
+      },
+      "first_crossing": null
+    },
+    "B": {
+      "crossed": false,
+      "crossing_count": 0,
+      "forward": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 3.1655921779093994
+      },
+      "reverse": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 3.1655921779093994
+      },
+      "first_crossing": null
+    },
+    "C": {
+      "crossed": false,
+      "crossing_count": 0,
+      "forward": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 11.448405764023134
+      },
+      "reverse": {
+        "entries": 0,
+        "crossings": 0,
+        "incomplete_entry_at_end": 0,
+        "aborted_entries": 0,
+        "outside_gate_crossings": 0,
+        "closest_approach": 11.448405764023134
+      },
+      "first_crossing": null
+    }
+  }
+}

@@ -55,6 +55,8 @@ public:
   // === Utility & Helper Functions ===
   bool checkCollision();
   bool checkCollision(const geometry_utils::Trajectory & traj);
+  bool checkCollision(
+    const geometry_utils::Trajectory & traj, const geometry_utils::Trajectory & yaw_traj);
 
   // Accessors for FSM
   bool isTrajSafe() const { return is_traj_safe_.load(); }
@@ -73,8 +75,11 @@ public:
   // Query ESDF distance at the given position.
   double getEsdfDistance(const Eigen::Vector3d & pos) const;
 
-  void publishEscapeCommand(
+  bool publishEscapeCommand(
     const geometry_msgs::msg::PoseStamped & current_pose, const Eigen::Vector2d & escape_vel);
+  bool selectSafeEscape(const geometry_msgs::msg::PoseStamped & current_pose,
+    Eigen::Vector2d & escape_vel) const;
+  void publishRecoveryStop(const geometry_msgs::msg::PoseStamped & current_pose);
 
   void clearRecoveryDebugVisualization();
 
@@ -114,7 +119,9 @@ private:
     VecDf & init_ts,
     VecDf & local_vmaxs) const;
 
-  bool validateTrajectory(const traj_opt::Trajectory & traj, const Eigen::Vector3d & expected_end_pos);
+  bool validateTrajectory(
+    const traj_opt::Trajectory & traj, const traj_opt::Trajectory & yaw_traj,
+    const Eigen::Vector3d & expected_end_pos);
 
   bool optimizeYaw(const Eigen::Matrix3d & start_state,
     const traj_opt::Trajectory & pos_traj,

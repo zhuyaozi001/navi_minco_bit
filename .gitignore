@@ -43,3 +43,5 @@ test_*
 !src/perception/rog_map/tests/test_projection_layer.cpp
 !src/navigation/minco_planner/test/
 !src/navigation/minco_planner/test/test_route_stability_and_snapshot.cpp
+!src/simulation/sentry_simulation/test/
+!src/simulation/sentry_simulation/test/test_pointcloud_adapter_coverage.cpp

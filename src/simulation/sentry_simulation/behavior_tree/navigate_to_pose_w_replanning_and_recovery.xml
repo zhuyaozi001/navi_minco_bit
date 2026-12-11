@@ -28,8 +28,8 @@
       <ReactiveFallback name="RecoveryFallback">
         <GoalUpdated/>
         <RoundRobin name="RecoveryActions">
-          <!-- 2026-11-02 启用倒车脱困: 物理楔死时规划/控制失败后自动倒车 0.3m 再重试。
-               Spin 保持注释(仿真暂不需要原地旋转恢复)。 -->
+          <!-- 先等待地图更新并重试规划；再次失败时倒车脱困。 -->
+          <Wait wait_duration="2"/>
           <BackUp backup_dist="0.3" backup_speed="0.05"/>
           <!-- <Spin spin_dist="0.523"/> -->
         </RoundRobin>
@@ -37,4 +37,3 @@
     </RecoveryNode>
   </BehaviorTree>
 </root>
-

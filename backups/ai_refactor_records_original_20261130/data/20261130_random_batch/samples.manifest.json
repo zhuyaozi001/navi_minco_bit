@@ -1,0 +1,2097 @@
+{
+  "seed": 20261130,
+  "config": "/media/gwood/Data/北极熊开源/pb2025_sentry_nav-main/navi_minco_bit/tools/nav_acceptance/random_sampling.yaml",
+  "map": {
+    "yaml": "/media/gwood/Data/北极熊开源/pb2025_sentry_nav-main/navi_minco_bit/src/simulation/sentry_simulation/maps/rmuc_2027.yaml",
+    "image": "/media/gwood/Data/北极熊开源/pb2025_sentry_nav-main/navi_minco_bit/src/simulation/sentry_simulation/maps/rmuc_2027.pgm",
+    "sha256": "a75a866cdf0a979727815f5a4214b2be35cfe895e75298c1b1f9bfe70b4071b3",
+    "resolution": 0.05,
+    "origin": [
+      0,
+      0,
+      0
+    ]
+  },
+  "nav2_params": {
+    "path": "/media/gwood/Data/北极熊开源/pb2025_sentry_nav-main/navi_minco_bit/src/simulation/sentry_simulation/config/nav2_sim.yaml",
+    "sha256": "b3507a4ca17c747de0177a7f8349d7c065cd441775487da61ddfdc0d543dc6e3",
+    "inflation_radius": 0.55,
+    "footprint_circumradius": 0.38749451609022806
+  },
+  "connectivity": {
+    "rule": "four_connected",
+    "path_clearance": 0.38749451609022806,
+    "component_count": 3
+  },
+  "groups": [
+    {
+      "name": "right_upper_to_center",
+      "generated": 40,
+      "spawn_candidates": 14294,
+      "goal_candidates": 8932,
+      "shared_goal_components": [
+        2
+      ]
+    },
+    {
+      "name": "right_lower_to_center",
+      "generated": 40,
+      "spawn_candidates": 17128,
+      "goal_candidates": 8932,
+      "shared_goal_components": [
+        2
+      ]
+    },
+    {
+      "name": "left_to_center",
+      "generated": 40,
+      "spawn_candidates": 32724,
+      "goal_candidates": 8932,
+      "shared_goal_components": [
+        2
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "name": "right_upper_to_center_0001",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        20.325000000000003,
+        8.925
+      ],
+      "goal_xy": [
+        12.175,
+        10.275
+      ],
+      "spawn_yaw": 0.5281716608868674,
+      "spawn_clearance": 1.5297058540778357,
+      "goal_clearance": 1.3647344063956182,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0002",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        23.325000000000003,
+        14.525
+      ],
+      "goal_xy": [
+        15.175,
+        6.425000000000001
+      ],
+      "spawn_yaw": 2.3752221787540337,
+      "spawn_clearance": 1.0,
+      "goal_clearance": 1.0124228365658294,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0003",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        25.875,
+        11.725000000000001
+      ],
+      "goal_xy": [
+        12.225000000000001,
+        10.675
+      ],
+      "spawn_yaw": 1.417834439330826,
+      "spawn_clearance": 1.35,
+      "goal_clearance": 1.2776932339180638,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0004",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        23.825000000000003,
+        8.375
+      ],
+      "goal_xy": [
+        16.975,
+        10.075000000000001
+      ],
+      "spawn_yaw": -1.1808996866063226,
+      "spawn_clearance": 0.9,
+      "goal_clearance": 0.9340770846134703,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0005",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        26.325000000000003,
+        15.425
+      ],
+      "goal_xy": [
+        13.925,
+        9.725000000000001
+      ],
+      "spawn_yaw": -2.5216192582978953,
+      "spawn_clearance": 0.6000000000000001,
+      "goal_clearance": 0.7211102550927979,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0006",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        26.675,
+        9.075000000000001
+      ],
+      "goal_xy": [
+        16.075,
+        9.375
+      ],
+      "spawn_yaw": -0.9902577229698886,
+      "spawn_clearance": 0.6103277807866851,
+      "goal_clearance": 0.7905694150420949,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0007",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        20.525000000000002,
+        9.675
+      ],
+      "goal_xy": [
+        13.075000000000001,
+        5.9750000000000005
+      ],
+      "spawn_yaw": -1.4769620893649757,
+      "spawn_clearance": 1.746424919657298,
+      "goal_clearance": 0.7000000000000001,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0008",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        22.625,
+        8.575000000000001
+      ],
+      "goal_xy": [
+        12.625,
+        4.775
+      ],
+      "spawn_yaw": 0.44791240116042186,
+      "spawn_clearance": 2.109502310972899,
+      "goal_clearance": 1.4560219778561037,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0009",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        22.775000000000002,
+        14.825000000000001
+      ],
+      "goal_xy": [
+        12.425,
+        10.825000000000001
+      ],
+      "spawn_yaw": -1.8782185947899708,
+      "spawn_clearance": 0.65,
+      "goal_clearance": 1.3793114224133722,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0010",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        21.075000000000003,
+        8.775
+      ],
+      "goal_xy": [
+        12.225000000000001,
+        6.4750000000000005
+      ],
+      "spawn_yaw": -1.8720195301853142,
+      "spawn_clearance": 2.254994456755936,
+      "goal_clearance": 0.6020797289396148,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0011",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        21.975,
+        14.425
+      ],
+      "goal_xy": [
+        13.575000000000001,
+        9.625
+      ],
+      "spawn_yaw": -1.8843811102812962,
+      "spawn_clearance": 1.0,
+      "goal_clearance": 0.8845903006477066,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0012",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        22.575000000000003,
+        8.725
+      ],
+      "goal_xy": [
+        14.125,
+        10.675
+      ],
+      "spawn_yaw": -1.518275326313836,
+      "spawn_clearance": 2.1783020910791966,
+      "goal_clearance": 1.5182226450688976,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0013",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        20.775000000000002,
+        8.825000000000001
+      ],
+      "goal_xy": [
+        15.375,
+        6.825
+      ],
+      "spawn_yaw": -1.414953533285368,
+      "spawn_clearance": 1.960229578391266,
+      "goal_clearance": 0.6670832032063168,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0014",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        23.675,
+        13.575000000000001
+      ],
+      "goal_xy": [
+        13.675,
+        10.875
+      ],
+      "spawn_yaw": 0.7820194069032129,
+      "spawn_clearance": 0.65,
+      "goal_clearance": 1.8580904176062045,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0015",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        26.325000000000003,
+        9.525
+      ],
+      "goal_xy": [
+        15.925,
+        8.575000000000001
+      ],
+      "spawn_yaw": -0.32243943140471654,
+      "spawn_clearance": 0.8200609733428363,
+      "goal_clearance": 0.552268050859363,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0016",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        26.125,
+        11.475000000000001
+      ],
+      "goal_xy": [
+        15.925,
+        10.425
+      ],
+      "spawn_yaw": -1.3572041995115711,
+      "spawn_clearance": 1.6007810593582121,
+      "goal_clearance": 1.3601470508735445,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0017",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        22.725,
+        9.125
+      ],
+      "goal_xy": [
+        13.575000000000001,
+        6.075
+      ],
+      "spawn_yaw": -2.804578387629615,
+      "spawn_clearance": 2.1360009363293826,
+      "goal_clearance": 0.7280109889280518,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0018",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        19.575000000000003,
+        10.475000000000001
+      ],
+      "goal_xy": [
+        16.075,
+        9.775
+      ],
+      "spawn_yaw": -0.5309298734812615,
+      "spawn_clearance": 1.4317821063276355,
+      "goal_clearance": 0.9924716620639604,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0019",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        26.925,
+        12.675
+      ],
+      "goal_xy": [
+        15.675,
+        4.875
+      ],
+      "spawn_yaw": -2.201431393160088,
+      "spawn_clearance": 0.570087712549569,
+      "goal_clearance": 1.101135777277262,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0020",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        20.075000000000003,
+        9.475
+      ],
+      "goal_xy": [
+        12.725000000000001,
+        10.575000000000001
+      ],
+      "spawn_yaw": 2.12051634735551,
+      "spawn_clearance": 1.4866068747318506,
+      "goal_clearance": 1.7670597047072292,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0021",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        27.275000000000002,
+        12.375
+      ],
+      "goal_xy": [
+        12.175,
+        10.775
+      ],
+      "spawn_yaw": -3.116891494701839,
+      "spawn_clearance": 0.75,
+      "goal_clearance": 1.1853269591129698,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0022",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        21.675,
+        8.725
+      ],
+      "goal_xy": [
+        14.925,
+        10.925
+      ],
+      "spawn_yaw": 1.4248220432468752,
+      "spawn_clearance": 2.5500000000000003,
+      "goal_clearance": 1.6,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0023",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        26.275000000000002,
+        10.825000000000001
+      ],
+      "goal_xy": [
+        12.375,
+        5.125
+      ],
+      "spawn_yaw": 0.7696772774269385,
+      "spawn_clearance": 1.75,
+      "goal_clearance": 1.3729530217745982,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0024",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        25.525000000000002,
+        13.175
+      ],
+      "goal_xy": [
+        15.875,
+        8.825000000000001
+      ],
+      "spawn_yaw": -1.8117061834453578,
+      "spawn_clearance": 1.0,
+      "goal_clearance": 0.552268050859363,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0025",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        26.775000000000002,
+        10.525
+      ],
+      "goal_xy": [
+        16.975,
+        6.425000000000001
+      ],
+      "spawn_yaw": 2.0394824930038284,
+      "spawn_clearance": 1.25,
+      "goal_clearance": 0.9219544457292888,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0026",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        25.775000000000002,
+        12.575000000000001
+      ],
+      "goal_xy": [
+        16.075,
+        10.925
+      ],
+      "spawn_yaw": 0.11588367639853336,
+      "spawn_clearance": 1.25,
+      "goal_clearance": 0.9924716620639604,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0027",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        22.675,
+        8.975
+      ],
+      "goal_xy": [
+        13.475000000000001,
+        9.775
+      ],
+      "spawn_yaw": -1.9904805099291212,
+      "spawn_clearance": 2.1360009363293826,
+      "goal_clearance": 1.0606601717798214,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0028",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        23.025000000000002,
+        8.475
+      ],
+      "goal_xy": [
+        12.725000000000001,
+        9.325000000000001
+      ],
+      "spawn_yaw": -2.2981847387706313,
+      "spawn_clearance": 1.7029386365926404,
+      "goal_clearance": 0.8500000000000001,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0029",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        20.725,
+        12.275
+      ],
+      "goal_xy": [
+        15.375,
+        6.125
+      ],
+      "spawn_yaw": -3.0124524515079267,
+      "spawn_clearance": 0.7826237921249265,
+      "goal_clearance": 1.0700467279516348,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0030",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        19.375,
+        11.975000000000001
+      ],
+      "goal_xy": [
+        15.875,
+        11.275
+      ],
+      "spawn_yaw": 1.23006792610464,
+      "spawn_clearance": 1.118033988749895,
+      "goal_clearance": 0.9848857801796105,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0031",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        23.525000000000002,
+        8.575000000000001
+      ],
+      "goal_xy": [
+        16.025000000000002,
+        9.275
+      ],
+      "spawn_yaw": -0.05435078035837293,
+      "spawn_clearance": 1.216552506059644,
+      "goal_clearance": 0.7158910531638177,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0032",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        27.025000000000002,
+        9.725000000000001
+      ],
+      "goal_xy": [
+        14.775,
+        5.375
+      ],
+      "spawn_yaw": 1.6416223672061916,
+      "spawn_clearance": 1.0,
+      "goal_clearance": 1.8601075237738276,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0033",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        24.675,
+        9.425
+      ],
+      "goal_xy": [
+        13.075000000000001,
+        5.325
+      ],
+      "spawn_yaw": 3.0548328807499674,
+      "spawn_clearance": 0.7211102550927979,
+      "goal_clearance": 1.35,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0034",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        19.525000000000002,
+        9.625
+      ],
+      "goal_xy": [
+        13.125,
+        6.075
+      ],
+      "spawn_yaw": -0.1107546766442078,
+      "spawn_clearance": 1.044030650891055,
+      "goal_clearance": 0.6020797289396148,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0035",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        22.425,
+        14.275
+      ],
+      "goal_xy": [
+        13.575000000000001,
+        5.025
+      ],
+      "spawn_yaw": 0.3916659248028642,
+      "spawn_clearance": 0.8500000000000001,
+      "goal_clearance": 1.7240939649566667,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0036",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        21.975,
+        9.475
+      ],
+      "goal_xy": [
+        16.775000000000002,
+        5.625
+      ],
+      "spawn_yaw": 1.884447024514449,
+      "spawn_clearance": 1.8110770276274835,
+      "goal_clearance": 0.6363961030678928,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0037",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        25.925,
+        10.725000000000001
+      ],
+      "goal_xy": [
+        14.025,
+        5.925000000000001
+      ],
+      "spawn_yaw": -1.1147873517789928,
+      "spawn_clearance": 1.6124515496597098,
+      "goal_clearance": 1.0062305898749055,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0038",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        24.975,
+        10.675
+      ],
+      "goal_xy": [
+        15.375,
+        11.475000000000001
+      ],
+      "spawn_yaw": -0.35345207589448524,
+      "spawn_clearance": 0.9617692030835672,
+      "goal_clearance": 1.4142135623730951,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0039",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        25.725,
+        11.375
+      ],
+      "goal_xy": [
+        16.975,
+        7.425000000000001
+      ],
+      "spawn_yaw": 1.8036619176574593,
+      "spawn_clearance": 1.2093386622447824,
+      "goal_clearance": 0.9962429422585638,
+      "component": 2
+    },
+    {
+      "name": "right_upper_to_center_0040",
+      "intended_hole": "A",
+      "group": "right_upper_to_center",
+      "spawn_xy": [
+        21.125,
+        10.075000000000001
+      ],
+      "goal_xy": [
+        13.225000000000001,
+        4.875
+      ],
+      "spawn_yaw": -1.1537271322337068,
+      "spawn_clearance": 1.2041594578792296,
+      "goal_clearance": 1.8062391868188443,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0001",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.775000000000002,
+        1.2750000000000001
+      ],
+      "goal_xy": [
+        12.025,
+        6.125
+      ],
+      "spawn_yaw": 2.6186403331996253,
+      "spawn_clearance": 1.2000000000000002,
+      "goal_clearance": 0.9899494936611666,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0002",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        26.325000000000003,
+        6.125
+      ],
+      "goal_xy": [
+        14.475000000000001,
+        6.275
+      ],
+      "spawn_yaw": 1.7190789765883512,
+      "spawn_clearance": 0.75,
+      "goal_clearance": 0.9899494936611666,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0003",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.475,
+        1.475
+      ],
+      "goal_xy": [
+        15.675,
+        6.2250000000000005
+      ],
+      "spawn_yaw": -1.889017334666546,
+      "spawn_clearance": 1.4000000000000001,
+      "goal_clearance": 0.8276472678623424,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0004",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        20.725,
+        3.825
+      ],
+      "goal_xy": [
+        15.475000000000001,
+        6.525
+      ],
+      "spawn_yaw": 1.4633355390312497,
+      "spawn_clearance": 2.5124689052802225,
+      "goal_clearance": 0.7106335201775948,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0005",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.875,
+        3.825
+      ],
+      "goal_xy": [
+        16.625,
+        10.375
+      ],
+      "spawn_yaw": -1.4422204515858676,
+      "spawn_clearance": 2.0,
+      "goal_clearance": 1.1412712210513327,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0006",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        23.925,
+        6.925000000000001
+      ],
+      "goal_xy": [
+        14.675,
+        9.875
+      ],
+      "spawn_yaw": -1.78747763535465,
+      "spawn_clearance": 1.051189802081432,
+      "goal_clearance": 0.6020797289396148,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0007",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        23.925,
+        5.425000000000001
+      ],
+      "goal_xy": [
+        12.625,
+        5.025
+      ],
+      "spawn_yaw": -2.751888121112491,
+      "spawn_clearance": 0.9962429422585638,
+      "goal_clearance": 1.5435349040433133,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0008",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.275000000000002,
+        3.6750000000000003
+      ],
+      "goal_xy": [
+        16.375,
+        10.925
+      ],
+      "spawn_yaw": 0.03535402512355157,
+      "spawn_clearance": 2.6,
+      "goal_clearance": 0.7810249675906654,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0009",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        23.675,
+        1.5750000000000002
+      ],
+      "goal_xy": [
+        16.625,
+        9.825000000000001
+      ],
+      "spawn_yaw": -2.9997437166007255,
+      "spawn_clearance": 1.2000000000000002,
+      "goal_clearance": 1.25,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0010",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        23.975,
+        5.775
+      ],
+      "goal_xy": [
+        16.675,
+        9.475
+      ],
+      "spawn_yaw": -2.8854807028910217,
+      "spawn_clearance": 1.110180165558726,
+      "goal_clearance": 1.2041594578792296,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0011",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        20.225,
+        1.175
+      ],
+      "goal_xy": [
+        16.025000000000002,
+        9.825000000000001
+      ],
+      "spawn_yaw": 2.739151915243971,
+      "spawn_clearance": 1.1,
+      "goal_clearance": 0.9899494936611666,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0012",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.725,
+        1.375
+      ],
+      "goal_xy": [
+        13.125,
+        5.675000000000001
+      ],
+      "spawn_yaw": 1.2862718618141287,
+      "spawn_clearance": 1.3,
+      "goal_clearance": 1.0012492197250393,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0013",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        20.825000000000003,
+        4.7250000000000005
+      ],
+      "goal_xy": [
+        13.725000000000001,
+        4.9750000000000005
+      ],
+      "spawn_yaw": 1.9486467194236274,
+      "spawn_clearance": 3.0,
+      "goal_clearance": 1.8200274723201297,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0014",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        20.325000000000003,
+        2.1750000000000003
+      ],
+      "goal_xy": [
+        12.525,
+        9.375
+      ],
+      "spawn_yaw": 0.2659647044740536,
+      "spawn_clearance": 1.7755280904564703,
+      "goal_clearance": 0.7106335201775948,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0015",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        24.075000000000003,
+        7.625
+      ],
+      "goal_xy": [
+        13.475000000000001,
+        9.225
+      ],
+      "spawn_yaw": 1.7855106886305245,
+      "spawn_clearance": 0.65,
+      "goal_clearance": 0.6726812023536856,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0016",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        20.625,
+        2.4250000000000003
+      ],
+      "goal_xy": [
+        16.625,
+        6.425000000000001
+      ],
+      "spawn_yaw": 0.22229493426164337,
+      "spawn_clearance": 2.0506096654409878,
+      "goal_clearance": 0.8139410298049854,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0017",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.125,
+        1.0250000000000001
+      ],
+      "goal_xy": [
+        12.975000000000001,
+        11.325000000000001
+      ],
+      "spawn_yaw": -0.46094459947095023,
+      "spawn_clearance": 0.9500000000000001,
+      "goal_clearance": 1.5239750654128172,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0018",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        24.025000000000002,
+        3.725
+      ],
+      "goal_xy": [
+        16.025000000000002,
+        5.925000000000001
+      ],
+      "spawn_yaw": 2.0299398262700015,
+      "spawn_clearance": 0.8500000000000001,
+      "goal_clearance": 1.05,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0019",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        21.875,
+        3.075
+      ],
+      "goal_xy": [
+        12.175,
+        10.625
+      ],
+      "spawn_yaw": -1.337069618529484,
+      "spawn_clearance": 3.0,
+      "goal_clearance": 1.2619429464123963,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0020",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        21.525000000000002,
+        5.9750000000000005
+      ],
+      "goal_xy": [
+        13.475000000000001,
+        9.775
+      ],
+      "spawn_yaw": 0.14971278281872458,
+      "spawn_clearance": 2.9347061181658383,
+      "goal_clearance": 1.0606601717798214,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0021",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.925,
+        7.425000000000001
+      ],
+      "goal_xy": [
+        15.975000000000001,
+        9.875
+      ],
+      "spawn_yaw": 0.9153355443153766,
+      "spawn_clearance": 1.8110770276274835,
+      "goal_clearance": 0.9899494936611666,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0022",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        21.525000000000002,
+        7.775
+      ],
+      "goal_xy": [
+        14.025,
+        6.075
+      ],
+      "spawn_yaw": 1.9781311630418106,
+      "spawn_clearance": 2.7,
+      "goal_clearance": 0.873212459828649,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0023",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        23.425,
+        6.4750000000000005
+      ],
+      "goal_xy": [
+        13.475000000000001,
+        11.075000000000001
+      ],
+      "spawn_yaw": 2.1665645182439386,
+      "spawn_clearance": 1.7066048165876013,
+      "goal_clearance": 2.0700241544484452,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0024",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        20.125,
+        2.725
+      ],
+      "goal_xy": [
+        16.175,
+        6.375
+      ],
+      "spawn_yaw": 0.6633580030618114,
+      "spawn_clearance": 1.5628499608087785,
+      "goal_clearance": 0.6184658438426491,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0025",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.925,
+        3.4250000000000003
+      ],
+      "goal_xy": [
+        16.425,
+        8.575000000000001
+      ],
+      "spawn_yaw": 2.2573360840474095,
+      "spawn_clearance": 1.9500000000000002,
+      "goal_clearance": 0.7106335201775948,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0026",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        21.525000000000002,
+        7.9750000000000005
+      ],
+      "goal_xy": [
+        16.725,
+        7.4750000000000005
+      ],
+      "spawn_yaw": 0.1550572107286472,
+      "spawn_clearance": 2.7,
+      "goal_clearance": 0.75,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0027",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        19.525000000000002,
+        1.175
+      ],
+      "goal_xy": [
+        15.775,
+        10.725000000000001
+      ],
+      "spawn_yaw": 2.145542724508105,
+      "spawn_clearance": 1.1,
+      "goal_clearance": 1.3509256086106296,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0028",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        27.375,
+        6.175000000000001
+      ],
+      "goal_xy": [
+        14.775,
+        6.275
+      ],
+      "spawn_yaw": -3.0907258459454474,
+      "spawn_clearance": 0.65,
+      "goal_clearance": 1.2020815280171309,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0029",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        20.975,
+        2.7750000000000004
+      ],
+      "goal_xy": [
+        16.525000000000002,
+        8.775
+      ],
+      "spawn_yaw": -0.10427598102301294,
+      "spawn_clearance": 2.412985702402731,
+      "goal_clearance": 0.9300537618869138,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0030",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        26.175,
+        6.025
+      ],
+      "goal_xy": [
+        15.975000000000001,
+        9.725000000000001
+      ],
+      "spawn_yaw": -1.2755313736313365,
+      "spawn_clearance": 0.65,
+      "goal_clearance": 0.8845903006477066,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0031",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        19.275000000000002,
+        4.425
+      ],
+      "goal_xy": [
+        15.875,
+        10.925
+      ],
+      "spawn_yaw": 1.8873704083777136,
+      "spawn_clearance": 1.94164878389476,
+      "goal_clearance": 1.1510864433221337,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0032",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.425,
+        5.675000000000001
+      ],
+      "goal_xy": [
+        12.975000000000001,
+        9.525
+      ],
+      "spawn_yaw": -1.454896014409756,
+      "spawn_clearance": 2.510975905897944,
+      "goal_clearance": 1.1661903789690602,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0033",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        24.175,
+        5.625
+      ],
+      "goal_xy": [
+        16.725,
+        9.525
+      ],
+      "spawn_yaw": -0.17842694974006035,
+      "spawn_clearance": 0.8602325267042628,
+      "goal_clearance": 1.1510864433221337,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0034",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        20.625,
+        7.275
+      ],
+      "goal_xy": [
+        15.325000000000001,
+        10.025
+      ],
+      "spawn_yaw": -2.3025724274717727,
+      "spawn_clearance": 1.8,
+      "goal_clearance": 0.7280109889280518,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0035",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        22.125,
+        7.575
+      ],
+      "goal_xy": [
+        13.825000000000001,
+        11.025
+      ],
+      "spawn_yaw": -0.30695000319907084,
+      "spawn_clearance": 2.600480724789169,
+      "goal_clearance": 1.9448650338776723,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0036",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        23.675,
+        1.475
+      ],
+      "goal_xy": [
+        14.475000000000001,
+        5.2250000000000005
+      ],
+      "spawn_yaw": 1.3585900556295902,
+      "spawn_clearance": 1.2000000000000002,
+      "goal_clearance": 1.833712082089225,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0037",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        23.575000000000003,
+        5.875
+      ],
+      "goal_xy": [
+        16.675,
+        10.725000000000001
+      ],
+      "spawn_yaw": 1.976795719400621,
+      "spawn_clearance": 1.5008331019803636,
+      "goal_clearance": 0.8077747210701756,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0038",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        25.125,
+        6.125
+      ],
+      "goal_xy": [
+        15.375,
+        6.575
+      ],
+      "spawn_yaw": 2.4699156097043247,
+      "spawn_clearance": 0.75,
+      "goal_clearance": 0.7632168761236874,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0039",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        23.925,
+        4.675
+      ],
+      "goal_xy": [
+        13.675,
+        10.975000000000001
+      ],
+      "spawn_yaw": 1.5839359190778186,
+      "spawn_clearance": 0.9500000000000001,
+      "goal_clearance": 1.9500000000000002,
+      "component": 2
+    },
+    {
+      "name": "right_lower_to_center_0040",
+      "intended_hole": "B",
+      "group": "right_lower_to_center",
+      "spawn_xy": [
+        21.825000000000003,
+        4.175
+      ],
+      "goal_xy": [
+        14.925,
+        10.175
+      ],
+      "spawn_yaw": -1.7305300419442171,
+      "spawn_clearance": 3.0500000000000003,
+      "goal_clearance": 0.8500000000000001,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0001",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        1.075,
+        4.025
+      ],
+      "goal_xy": [
+        15.625,
+        10.775
+      ],
+      "spawn_yaw": -1.2455437763157637,
+      "spawn_clearance": 1.0,
+      "goal_clearance": 1.4422205101855958,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0002",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        9.125,
+        10.025
+      ],
+      "goal_xy": [
+        15.675,
+        5.825
+      ],
+      "spawn_yaw": 1.995131259048236,
+      "spawn_clearance": 0.6800735254367722,
+      "goal_clearance": 1.2020815280171309,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0003",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        6.175000000000001,
+        7.2250000000000005
+      ],
+      "goal_xy": [
+        12.975000000000001,
+        5.075
+      ],
+      "spawn_yaw": -1.0124883355971375,
+      "spawn_clearance": 2.5,
+      "goal_clearance": 1.6,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0004",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        1.5250000000000001,
+        2.025
+      ],
+      "goal_xy": [
+        13.875,
+        11.225000000000001
+      ],
+      "spawn_yaw": 0.4800052778445405,
+      "spawn_clearance": 0.6000000000000001,
+      "goal_clearance": 2.118962010041709,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0005",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        1.975,
+        2.475
+      ],
+      "goal_xy": [
+        12.575000000000001,
+        10.525
+      ],
+      "spawn_yaw": 1.0762734207419289,
+      "spawn_clearance": 1.05,
+      "goal_clearance": 1.6560495161679196,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0006",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.9750000000000005,
+        11.775
+      ],
+      "goal_xy": [
+        13.575000000000001,
+        9.575000000000001
+      ],
+      "spawn_yaw": -3.0324462586757654,
+      "spawn_clearance": 2.229910312097776,
+      "goal_clearance": 0.848528137423857,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0007",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.7250000000000005,
+        3.975
+      ],
+      "goal_xy": [
+        16.175,
+        9.975000000000001
+      ],
+      "spawn_yaw": -3.067181463029862,
+      "spawn_clearance": 0.9178779875342911,
+      "goal_clearance": 1.2020815280171309,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0008",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        5.775,
+        11.925
+      ],
+      "goal_xy": [
+        14.075000000000001,
+        11.475000000000001
+      ],
+      "spawn_yaw": -0.7840181038207743,
+      "spawn_clearance": 2.6500000000000004,
+      "goal_clearance": 1.9500000000000002,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0009",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.7250000000000005,
+        13.525
+      ],
+      "goal_xy": [
+        13.225000000000001,
+        4.675
+      ],
+      "spawn_yaw": -2.3255584900547905,
+      "spawn_clearance": 1.7000000000000002,
+      "goal_clearance": 2.0056171120131583,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0010",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        6.275,
+        14.775
+      ],
+      "goal_xy": [
+        16.275000000000002,
+        6.2250000000000005
+      ],
+      "spawn_yaw": 0.31320923058517147,
+      "spawn_clearance": 0.7566372975210779,
+      "goal_clearance": 0.7905694150420949,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0011",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.875,
+        6.325
+      ],
+      "goal_xy": [
+        16.675,
+        10.625
+      ],
+      "spawn_yaw": 0.44603483107883246,
+      "spawn_clearance": 1.6101242188104619,
+      "goal_clearance": 0.9013878188659974,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0012",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.775,
+        13.325000000000001
+      ],
+      "goal_xy": [
+        12.425,
+        4.825
+      ],
+      "spawn_yaw": 0.6039067353073482,
+      "spawn_clearance": 1.6568041525780892,
+      "goal_clearance": 1.2816005617976298,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0013",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        9.075000000000001,
+        10.975000000000001
+      ],
+      "goal_xy": [
+        12.325000000000001,
+        4.925000000000001
+      ],
+      "spawn_yaw": -0.14793938600132828,
+      "spawn_clearance": 1.30384048104053,
+      "goal_clearance": 1.2298373876248845,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0014",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        9.525,
+        12.675
+      ],
+      "goal_xy": [
+        12.075000000000001,
+        6.075
+      ],
+      "spawn_yaw": 1.8230611967167114,
+      "spawn_clearance": 0.75,
+      "goal_clearance": 0.9899494936611666,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0015",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        6.925000000000001,
+        5.9750000000000005
+      ],
+      "goal_xy": [
+        13.225000000000001,
+        5.425000000000001
+      ],
+      "spawn_yaw": -2.524546245215181,
+      "spawn_clearance": 1.2589678312014172,
+      "goal_clearance": 1.2589678312014172,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0016",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        3.2750000000000004,
+        5.175000000000001
+      ],
+      "goal_xy": [
+        16.075,
+        10.875
+      ],
+      "spawn_yaw": 0.009994902436143427,
+      "spawn_clearance": 0.7280109889280518,
+      "goal_clearance": 1.0259142264341596,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0017",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        0.7250000000000001,
+        4.425
+      ],
+      "goal_xy": [
+        15.175,
+        10.925
+      ],
+      "spawn_yaw": 0.4906340847378199,
+      "spawn_clearance": 0.65,
+      "goal_clearance": 1.6007810593582121,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0018",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        0.9750000000000001,
+        6.7250000000000005
+      ],
+      "goal_xy": [
+        14.125,
+        5.9750000000000005
+      ],
+      "spawn_yaw": 2.5431615553049083,
+      "spawn_clearance": 0.9,
+      "goal_clearance": 1.0062305898749055,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0019",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        6.125,
+        6.2250000000000005
+      ],
+      "goal_xy": [
+        12.075000000000001,
+        6.7250000000000005
+      ],
+      "spawn_yaw": -0.7291818617154484,
+      "spawn_clearance": 1.5008331019803636,
+      "goal_clearance": 0.6184658438426491,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0020",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.025,
+        11.025
+      ],
+      "goal_xy": [
+        12.925,
+        5.325
+      ],
+      "spawn_yaw": 1.4766754536133515,
+      "spawn_clearance": 2.982029510249689,
+      "goal_clearance": 1.35,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0021",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        3.975,
+        7.575
+      ],
+      "goal_xy": [
+        16.175,
+        10.525
+      ],
+      "spawn_yaw": -1.7059036071778877,
+      "spawn_clearance": 0.7280109889280518,
+      "goal_clearance": 1.2206555615733703,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0022",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        1.7750000000000001,
+        1.375
+      ],
+      "goal_xy": [
+        16.725,
+        6.375
+      ],
+      "spawn_yaw": -1.096936529113906,
+      "spawn_clearance": 0.8500000000000001,
+      "goal_clearance": 0.9219544457292888,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0023",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        4.325,
+        10.425
+      ],
+      "goal_xy": [
+        13.975000000000001,
+        5.525
+      ],
+      "spawn_yaw": -0.1142114722814882,
+      "spawn_clearance": 1.2816005617976298,
+      "goal_clearance": 1.3601470508735445,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0024",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        6.775,
+        7.7250000000000005
+      ],
+      "goal_xy": [
+        16.375,
+        6.525
+      ],
+      "spawn_yaw": -0.48966088256890394,
+      "spawn_clearance": 2.4000000000000004,
+      "goal_clearance": 0.570087712549569,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0025",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        8.075000000000001,
+        7.425000000000001
+      ],
+      "goal_xy": [
+        13.425,
+        9.175
+      ],
+      "spawn_yaw": -3.003298312976761,
+      "spawn_clearance": 1.1,
+      "goal_clearance": 0.6726812023536856,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0026",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        5.7250000000000005,
+        14.225000000000001
+      ],
+      "goal_xy": [
+        14.025,
+        10.175
+      ],
+      "spawn_yaw": -0.3240909277154782,
+      "spawn_clearance": 1.3,
+      "goal_clearance": 1.0770329614269007,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0027",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        1.625,
+        6.275
+      ],
+      "goal_xy": [
+        16.475,
+        8.325000000000001
+      ],
+      "spawn_yaw": 1.60532664819796,
+      "spawn_clearance": 1.0124228365658294,
+      "goal_clearance": 0.5830951894845301,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0028",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        1.625,
+        1.2750000000000001
+      ],
+      "goal_xy": [
+        12.825000000000001,
+        10.975000000000001
+      ],
+      "spawn_yaw": -2.1562940593435496,
+      "spawn_clearance": 0.7000000000000001,
+      "goal_clearance": 1.5953056133543817,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0029",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        5.2250000000000005,
+        10.125
+      ],
+      "goal_xy": [
+        12.475000000000001,
+        11.425
+      ],
+      "spawn_yaw": 0.9817332806249599,
+      "spawn_clearance": 2.229910312097776,
+      "goal_clearance": 1.0547511554864495,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0030",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        8.925,
+        4.4750000000000005
+      ],
+      "goal_xy": [
+        14.125,
+        5.625
+      ],
+      "spawn_yaw": -1.5601807798691176,
+      "spawn_clearance": 1.3756816492197605,
+      "goal_clearance": 1.3200378782444087,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0031",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        2.6750000000000003,
+        2.7750000000000004
+      ],
+      "goal_xy": [
+        14.675,
+        10.525
+      ],
+      "spawn_yaw": -1.811602098017865,
+      "spawn_clearance": 0.8,
+      "goal_clearance": 1.2257650672131264,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0032",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.125,
+        3.325
+      ],
+      "goal_xy": [
+        14.775,
+        7.025
+      ],
+      "spawn_yaw": 1.9545850702693262,
+      "spawn_clearance": 0.6000000000000001,
+      "goal_clearance": 0.6726812023536856,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0033",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        1.2750000000000001,
+        5.325
+      ],
+      "goal_xy": [
+        16.375,
+        10.425
+      ],
+      "spawn_yaw": 0.6609625224738958,
+      "spawn_clearance": 1.2000000000000002,
+      "goal_clearance": 1.2083045973594573,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0034",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        5.325,
+        11.475000000000001
+      ],
+      "goal_xy": [
+        12.925,
+        11.425
+      ],
+      "spawn_yaw": -0.7592295981635702,
+      "spawn_clearance": 2.2,
+      "goal_clearance": 1.4212670403551897,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0035",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.075,
+        1.7750000000000001
+      ],
+      "goal_xy": [
+        13.975000000000001,
+        9.625
+      ],
+      "spawn_yaw": 0.4114145339181916,
+      "spawn_clearance": 0.6000000000000001,
+      "goal_clearance": 0.6103277807866851,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0036",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        2.975,
+        5.9750000000000005
+      ],
+      "goal_xy": [
+        16.225,
+        5.175000000000001
+      ],
+      "spawn_yaw": -2.5111087407854713,
+      "spawn_clearance": 1.140175425099138,
+      "goal_clearance": 0.8200609733428363,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0037",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        4.575,
+        9.225
+      ],
+      "goal_xy": [
+        14.825000000000001,
+        9.875
+      ],
+      "spawn_yaw": 2.1849268844021825,
+      "spawn_clearance": 1.5508062419270825,
+      "goal_clearance": 0.5590169943749475,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0038",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        6.425000000000001,
+        9.925
+      ],
+      "goal_xy": [
+        15.875,
+        5.125
+      ],
+      "spawn_yaw": 0.7575994847776917,
+      "spawn_clearance": 2.9436372059070055,
+      "goal_clearance": 1.0816653826391969,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0039",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        4.2250000000000005,
+        11.475000000000001
+      ],
+      "goal_xy": [
+        13.375,
+        5.525
+      ],
+      "spawn_yaw": 0.15186974300361467,
+      "spawn_clearance": 1.1,
+      "goal_clearance": 1.1884864324004714,
+      "component": 2
+    },
+    {
+      "name": "left_to_center_0040",
+      "intended_hole": "C",
+      "group": "left_to_center",
+      "spawn_xy": [
+        7.875,
+        5.525
+      ],
+      "goal_xy": [
+        12.325000000000001,
+        11.375
+      ],
+      "spawn_yaw": -1.4018914643751026,
+      "spawn_clearance": 1.3509256086106296,
+      "goal_clearance": 0.9604686356149273,
+      "component": 2
+    }
+  ]
+}

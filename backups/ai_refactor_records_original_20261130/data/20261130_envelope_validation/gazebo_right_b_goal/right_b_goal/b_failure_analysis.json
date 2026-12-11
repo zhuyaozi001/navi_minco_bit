@@ -1,0 +1,39 @@
+{
+  "route_rows": 244,
+  "route_status_counts": {
+    "goal|candidate|NO_MAP_DATA": 1,
+    "goal|candidate|NO_SNAPSHOT": 6,
+    "goal|candidate|OK": 110,
+    "goal|guide|NO_SNAPSHOT": 6,
+    "goal|guide|OK": 1,
+    "observe|candidate|NO_MAP_DATA": 120
+  },
+  "hard_candidate_rows": 59,
+  "hard_first_type_counts": {
+    "PASSABLE": 15,
+    "FREE": 20,
+    "UNKNOWN": 9,
+    "OCCUPIED": 15
+  },
+  "hard_first_esdf": {
+    "min": -0.05000000074505806,
+    "median": 0.25,
+    "max": 0.29154759645462036,
+    "samples": 59
+  },
+  "anchor_error_by_a_crossing": {
+    "before_or_at_A_exit_t15.08": {
+      "min": 0.002213342953867637,
+      "median": 0.03241762936622894,
+      "max": 0.33196451290926443,
+      "samples": 54
+    },
+    "after_A_exit_t15.08": {
+      "min": 0.43122579861373384,
+      "median": 3.732839618885527,
+      "max": 5.447184393115289,
+      "samples": 68
+    }
+  },
+  "conclusion": "A forward crossing is confirmed by GT. B was not reached. Collision rejection and post-A localization/search behavior must be analyzed separately."
+}

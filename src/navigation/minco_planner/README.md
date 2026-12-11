@@ -127,7 +127,9 @@ A* / SMAC 搜索
 |---|---|---|
 | `minco_optimizer.max_velocity`, `max_acceleration` | 线速度、线加速度上限 | 过高会增加跟踪压力，过低会降低机动性 |
 | `minco_optimizer.safe_dist` | MINCO 软 ESDF 惩罚目标 | 高于硬门限时提供优化余量，不保证最终轨迹满足硬约束 |
-| `minco_optimizer.collision_dist` | SMAC/稀疏连线/最终轨迹的硬净距门限 | 最终安全检查器实际使用该参数，不是预留项 |
+| `minco_optimizer.collision_dist` | SMAC/稀疏连线/中心点回退校验的硬净距门限 | 朝向包络校验直接检查实体 footprint，不把该中心圆门限二次叠加到车体边界 |
+| `trajectory_validation.envelope_aware` | 按位置轨迹对应的 yaw 校验原始车体系 footprint | 默认 `false`；启用后发布前校验、安全前缀和运行中复查均使用位置+yaw，多边形缺失或非法时配置失败 |
+| `trajectory_validation.footprint` | 原始车体系多边形字符串 | 与局部 costmap `footprint` 保持一致；不使用地图系实时姿态的 `published_footprint` 作为原始形状 |
 | `minco_optimizer.lookahead_dist` | 局部优化前视长度 | 越大越平滑，但控制点、计算量与局部地图依赖增加 |
 | `minco_optimizer.integral_res` | 代价积分采样密度 | 越高越精细，也越耗时 |
 | `minco_optimizer.enable_yaw_opt` | 是否优化朝向轨迹 | 隧道、侧移和高速转向需结合控制器验证 |

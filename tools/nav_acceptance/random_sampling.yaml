@@ -1,0 +1,38 @@
+map: src/simulation/sentry_simulation/maps/rmuc_2027.yaml
+nav2_params: src/simulation/sentry_simulation/config/nav2_sim.yaml
+base_spec: tools/nav_acceptance/cave_experiment.yaml
+world: rmuc_2027
+seed: 20261129
+spawn_z: 0.15
+observe_sec: 8.0
+goal_timeout_sec: 90.0
+min_pair_distance: 1.0
+use_icp: false
+gicp_continuous: false
+regions:
+  right:
+    xyxy: [19.0, 28.5, 0.75, 15.45]
+  right_upper:
+    xyxy: [19.0, 28.5, 8.1, 15.45]
+  right_lower:
+    xyxy: [19.0, 28.5, 0.75, 8.1]
+  left:
+    xyxy: [0.65, 10.0, 0.75, 15.45]
+  center:
+    xyxy: [12.0, 17.0, 4.5, 11.5]
+groups:
+  - name: right_upper_to_center
+    intended_hole: A
+    count: 40
+    spawn_region: right_upper
+    goal_region: center
+  - name: right_lower_to_center
+    intended_hole: B
+    count: 40
+    spawn_region: right_lower
+    goal_region: center
+  - name: left_to_center
+    intended_hole: C
+    count: 40
+    spawn_region: left
+    goal_region: center

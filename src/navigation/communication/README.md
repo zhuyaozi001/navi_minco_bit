@@ -125,3 +125,11 @@ ros2 topic echo /sentry/game_info --once
 - `include/csv_recorder.hpp` / `src/csv_recorder.cpp`：可选 NAV CSV。
 - `include/utils/protocol.hpp`：协议结构。
 - `launch/com.launch.py`：节点启动与诊断总开关。
+
+### 定位停车与恢复
+
+`localization_velocity_gate.py` 是东大定位对接的速度门，失信时向 `/cmd_vel_guarded` 输出零速度。可信恢复后要有新的地图系定位、匹配当前位置的新轨迹和新速度指令才放行。若仅因为失信间隔超过 `max_gap` 锁定，而恢复位置距旧位置不超过 `margin`、朝向差不超过 `yaw_margin`，且定位输出连续稳定达到 `stable_time`，速度门自动重新准备；这只能表明定位输出稳定，不证明车体真实静止或位置正确。
+
+使用速度门时，启动通信和导航均需设置 `localization_gate:=true`，使 Nav2 BackUp 输出经 `/cmd_vel_recovery` 进入速度门。后退期间门控抑制 MPC 命令，并将车体系后退速度转换为地图系输出；定位失信时立即停车，当前后退动作不会因定位恢复而自动继续。后退结束后，正常导航须重新提供匹配当前位置的新轨迹。仿真速度适配器需订阅 `/cmd_vel_guarded`。
+
+位置明显跳变或其他连续性异常时不会自动放行。确认车辆已停稳、恢复位置与实际位置一致后，可调用 `ros2 service call /localization_velocity_gate/confirm_recovery std_srvs/srv/Trigger '{}'`。服务只在当前定位可信、新鲜且输出稳定时接受；接受后仍等待新的定位、轨迹和速度指令。默认稳定窗口 1 秒，位置和角度波动上限分别为 0.05 米和 0.1 弧度，可通过 `stable_time`、`stable_distance`、`stable_yaw` 配置。不能仅凭输出稳定就推断真实定位正确。

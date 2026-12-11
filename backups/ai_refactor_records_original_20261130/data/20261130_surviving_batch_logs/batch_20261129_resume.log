@@ -1,0 +1,226 @@
+RUN_SKIP right_upper_to_center_0001 verdict=VALID_FAIL
+RUN_SKIP right_upper_to_center_0002 verdict=INFRA_INVALID
+RUN_SKIP right_upper_to_center_0003 verdict=VALID_FAIL
+RUN_SKIP right_upper_to_center_0004 verdict=VALID_FAIL
+RUN_SKIP right_upper_to_center_0005 verdict=VALID_FAIL
+RUN_SKIP right_upper_to_center_0006 verdict=VALID_FAIL
+RUN_SKIP right_upper_to_center_0007 verdict=VALID_FAIL
+RUN_SKIP right_upper_to_center_0008 verdict=INFRA_INVALID
+RUN_SKIP right_upper_to_center_0009 verdict=VALID_FAIL
+RUN_SKIP right_upper_to_center_0010 verdict=INFRA_INVALID
+RUN_SKIP right_upper_to_center_0011 verdict=INFRA_INVALID
+RUN_SKIP right_upper_to_center_0012 verdict=INFRA_INVALID
+RUN_SKIP right_upper_to_center_0013 verdict=INFRA_INVALID
+RUN_SKIP right_upper_to_center_0014 verdict=INFRA_INVALID
+RUN_SKIP right_upper_to_center_0015 verdict=INFRA_INVALID
+RUN_START right_upper_to_center_0016 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0016 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=50.6s
+RUN_START right_upper_to_center_0017 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0017 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START right_upper_to_center_0018 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0018 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_upper_to_center_0019 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0019 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=113.1s
+RUN_START right_upper_to_center_0020 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0020 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.1s
+RUN_START right_upper_to_center_0021 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0021 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_upper_to_center_0022 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0022 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=37.5s
+RUN_START right_upper_to_center_0023 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0023 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.6s
+RUN_START right_upper_to_center_0024 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0024 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_upper_to_center_0025 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0025 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=111.6s
+RUN_START right_upper_to_center_0026 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0026 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=57.6s
+RUN_START right_upper_to_center_0027 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0027 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.1s
+RUN_START right_upper_to_center_0028 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0028 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.6s
+RUN_START right_upper_to_center_0029 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0029 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_upper_to_center_0030 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0030 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=114.6s
+RUN_START right_upper_to_center_0031 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0031 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_upper_to_center_0032 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0032 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_upper_to_center_0033 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0033 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.6s
+RUN_START right_upper_to_center_0034 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0034 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.6s
+RUN_START right_upper_to_center_0035 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0035 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START right_upper_to_center_0036 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0036 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_upper_to_center_0037 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0037 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_upper_to_center_0038 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0038 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.6s
+RUN_START right_upper_to_center_0039 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0039 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_upper_to_center_0040 attempt=1 domain=71
+RUN_COMPLETE right_upper_to_center_0040 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0001 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0001 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=53.6s
+RUN_START right_lower_to_center_0002 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0002 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=111.6s
+RUN_START right_lower_to_center_0003 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0003 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0004 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0004 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_lower_to_center_0005 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0005 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START right_lower_to_center_0006 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0006 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.1s
+RUN_START right_lower_to_center_0007 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0007 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.1s
+RUN_START right_lower_to_center_0008 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0008 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.1s
+RUN_START right_lower_to_center_0009 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0009 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_lower_to_center_0010 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0010 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0011 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0011 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.1s
+RUN_START right_lower_to_center_0012 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0012 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0013 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0013 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=115.1s
+RUN_START right_lower_to_center_0014 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0014 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=114.6s
+RUN_START right_lower_to_center_0015 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0015 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.6s
+RUN_START right_lower_to_center_0016 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0016 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=111.6s
+RUN_START right_lower_to_center_0017 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0017 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0018 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0018 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START right_lower_to_center_0019 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0019 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0020 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0020 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START right_lower_to_center_0021 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0021 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0022 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0022 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=114.1s
+RUN_START right_lower_to_center_0023 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0023 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0024 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0024 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START right_lower_to_center_0025 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0025 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START right_lower_to_center_0026 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0026 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.6s
+RUN_START right_lower_to_center_0027 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0027 verdict=INFRA_INVALID primary=LOCALIZATION_DATA_INVALID elapsed=112.6s
+RUN_START right_lower_to_center_0028 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0028 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_lower_to_center_0029 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0029 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START right_lower_to_center_0030 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0030 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START right_lower_to_center_0031 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0031 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START right_lower_to_center_0032 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0032 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.6s
+RUN_START right_lower_to_center_0033 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0033 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0034 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0034 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START right_lower_to_center_0035 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0035 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_lower_to_center_0036 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0036 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_lower_to_center_0037 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0037 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.1s
+RUN_START right_lower_to_center_0038 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0038 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START right_lower_to_center_0039 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0039 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START right_lower_to_center_0040 attempt=1 domain=71
+RUN_COMPLETE right_lower_to_center_0040 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START left_to_center_0001 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0001 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START left_to_center_0002 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0002 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.6s
+RUN_START left_to_center_0003 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0003 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.6s
+RUN_START left_to_center_0004 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0004 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START left_to_center_0005 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0005 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START left_to_center_0006 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0006 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START left_to_center_0007 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0007 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.1s
+RUN_START left_to_center_0008 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0008 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START left_to_center_0009 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0009 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=46.0s
+RUN_START left_to_center_0010 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0010 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.1s
+RUN_START left_to_center_0011 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0011 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START left_to_center_0012 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0012 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START left_to_center_0013 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0013 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=111.6s
+RUN_START left_to_center_0014 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0014 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=46.6s
+RUN_START left_to_center_0015 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0015 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START left_to_center_0016 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0016 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START left_to_center_0017 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0017 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START left_to_center_0018 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0018 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=113.1s
+RUN_START left_to_center_0019 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0019 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START left_to_center_0020 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0020 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=22.5s
+RUN_START left_to_center_0021 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0021 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=79.1s
+RUN_START left_to_center_0022 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0022 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START left_to_center_0023 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0023 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START left_to_center_0024 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0024 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START left_to_center_0025 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0025 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START left_to_center_0026 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0026 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START left_to_center_0027 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0027 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=113.1s
+RUN_START left_to_center_0028 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0028 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START left_to_center_0029 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0029 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START left_to_center_0030 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0030 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=111.6s
+RUN_START left_to_center_0031 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0031 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=111.1s
+RUN_START left_to_center_0032 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0032 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START left_to_center_0033 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0033 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START left_to_center_0034 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0034 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=112.6s
+RUN_START left_to_center_0035 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0035 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.6s
+RUN_START left_to_center_0036 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0036 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=112.1s
+RUN_START left_to_center_0037 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0037 verdict=VALID_FAIL primary=SMAC_OPEN_EXHAUSTED elapsed=113.1s
+RUN_START left_to_center_0038 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0038 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.6s
+RUN_START left_to_center_0039 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0039 verdict=INFRA_INVALID primary=GT_Z_UNHEALTHY elapsed=112.1s
+RUN_START left_to_center_0040 attempt=1 domain=71
+RUN_COMPLETE left_to_center_0040 verdict=VALID_FAIL primary=INTENDED_HOLE_NOT_ENTERED elapsed=111.1s
+{"batch_status": "COMPLETE", "executed_this_invocation": 105, "total_results": 120, "out_root": "/tmp/nav_batch_smoke"}

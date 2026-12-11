@@ -6,6 +6,7 @@
 namespace minco_planner {
 
 class PlannerModeContext;
+class TrajectorySafetyChecker;
 
 struct LocalPathSeed
 {
@@ -34,7 +35,8 @@ public:
 
   LocalPathSeed buildSeed(const std::vector<geometry_msgs::msg::PoseStamped> & global_path,
     const geometry_msgs::msg::PoseStamped & current_pose,
-    const PlannerModeContext & mode_context) const;
+    const PlannerModeContext & mode_context,
+    const TrajectorySafetyChecker * safety_checker = nullptr) const;
 
 private:
   std::vector<Eigen::Vector3d> extractLocalPath(

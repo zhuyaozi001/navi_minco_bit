@@ -1,0 +1,110 @@
+{
+  "method": "vertical static mesh rays from z=2 m at center and four wheel XY offsets, yaw zero; highest intersection only",
+  "results": [
+    {
+      "id": "S01",
+      "heights_m": [
+        -0.07316,
+        -0.0758,
+        -0.07056,
+        -0.07576,
+        -0.0705
+      ]
+    },
+    {
+      "id": "S02",
+      "heights_m": [
+        0.11274,
+        0.11519,
+        0.10996,
+        0.11532,
+        0.10992
+      ]
+    },
+    {
+      "id": "S03",
+      "heights_m": [
+        0.0968,
+        0.09934,
+        0.09416,
+        0.09935,
+        0.09415
+      ]
+    },
+    {
+      "id": "S04",
+      "heights_m": [
+        0.07377,
+        0.07106,
+        0.0763,
+        0.07114,
+        0.07611
+      ]
+    },
+    {
+      "id": "S05",
+      "heights_m": [
+        0.20907,
+        0.21166,
+        0.20645,
+        0.21166,
+        0.20646
+      ]
+    },
+    {
+      "id": "S06",
+      "heights_m": [
+        0.01303,
+        0.01041,
+        0.01566,
+        0.0104,
+        0.01565
+      ]
+    },
+    {
+      "id": "S07",
+      "heights_m": [
+        0.15152,
+        0.15413,
+        0.1489,
+        0.15414,
+        0.1489
+      ]
+    },
+    {
+      "id": "S08",
+      "heights_m": [
+        0.02746,
+        0.02484,
+        0.03008,
+        0.02484,
+        0.03009
+      ]
+    },
+    {
+      "id": "S09",
+      "heights_m": [
+        0.03651,
+        0.03913,
+        0.03389,
+        0.03913,
+        0.03389
+      ]
+    },
+    {
+      "id": "S10",
+      "heights_m": [
+        0.06055,
+        0.06318,
+        0.05778,
+        0.06315,
+        0.05793
+      ]
+    }
+  ],
+  "limitations": [
+    "not actual settled pose",
+    "overhead surfaces can be the first hit",
+    "does not prove safe spawning or traversability"
+  ]
+}

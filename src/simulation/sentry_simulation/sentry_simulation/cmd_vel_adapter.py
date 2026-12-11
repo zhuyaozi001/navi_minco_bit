@@ -8,8 +8,10 @@ from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
+from rclpy.time import Time
+from tf2_ros import Buffer, TransformException, TransformListener
 
-from sentry_simulation.kinematics import adapt_command, command_timed_out
+from sentry_simulation.kinematics import adapt_command, command_timed_out, limit_translation, transformed_yaw
 
 
 class SentrySimCmdAdapter(Node):
@@ -19,9 +21,11 @@ class SentrySimCmdAdapter(Node):
         self.declare_parameter("input_topic", "/cmd_vel_mpc")
         self.declare_parameter("output_topic", "/sim/cmd_vel")
         self.declare_parameter("odom_topic", "/aft_mapped_to_init")
+        self.declare_parameter("command_frame", "map")
         self.declare_parameter("heading_gain", 2.0)
         self.declare_parameter("max_heading_rate", 3.0)
         self.declare_parameter("command_timeout", 0.25)
+        self.declare_parameter("max_translation_speed", 0.0)
 
         self._chassis_type = str(self.get_parameter("chassis_type").value)
         if self._chassis_type not in ("omni", "diff"):
@@ -29,6 +33,15 @@ class SentrySimCmdAdapter(Node):
         self._heading_gain = float(self.get_parameter("heading_gain").value)
         self._max_heading_rate = float(self.get_parameter("max_heading_rate").value)
         self._command_timeout = float(self.get_parameter("command_timeout").value)
+        self._max_translation_speed = float(self.get_parameter("max_translation_speed").value)
+        if not math.isfinite(self._max_translation_speed) or self._max_translation_speed < 0.0:
+            raise ValueError("max_translation_speed must be finite and non-negative")
+        self._command_frame = str(self.get_parameter("command_frame").value)
+        if not self._command_frame:
+            raise ValueError("command_frame must not be empty")
+        self._tf_buffer = Buffer()
+        self._tf_listener = TransformListener(self._tf_buffer, self)
+        self._warned_no_transform = False
         if self._command_timeout <= 0.0:
             raise ValueError("command_timeout must be positive")
         self._yaw = None
@@ -55,13 +68,31 @@ class SentrySimCmdAdapter(Node):
 
     def _odom_callback(self, message: Odometry) -> None:
         orientation = message.pose.pose.orientation
-        sin_yaw = 2.0 * (
-            orientation.w * orientation.z + orientation.x * orientation.y
+        source_frame = message.header.frame_id
+        if not source_frame:
+            self._yaw = None
+            return
+        if source_frame == self._command_frame:
+            rotation = (0.0, 0.0, 0.0, 1.0)
+        else:
+            try:
+                transform = self._tf_buffer.lookup_transform(
+                    self._command_frame, source_frame, Time.from_msg(message.header.stamp)
+                )
+            except TransformException:
+                self._yaw = None
+                if not self._warned_no_transform:
+                    self.get_logger().warning(
+                        f"waiting for transform from {source_frame} to {self._command_frame}"
+                    )
+                    self._warned_no_transform = True
+                return
+            q = transform.transform.rotation
+            rotation = (q.x, q.y, q.z, q.w)
+        self._yaw = transformed_yaw(
+            (orientation.x, orientation.y, orientation.z, orientation.w), rotation
         )
-        cos_yaw = 1.0 - 2.0 * (
-            orientation.y * orientation.y + orientation.z * orientation.z
-        )
-        self._yaw = math.atan2(sin_yaw, cos_yaw)
+        self._warned_no_transform = False
 
     def _command_callback(self, message: Twist) -> None:
         if self._yaw is None:
@@ -81,6 +112,7 @@ class SentrySimCmdAdapter(Node):
             self._heading_gain,
             self._max_heading_rate,
         )
+        vx, vy = limit_translation(vx, vy, self._max_translation_speed)
         output = Twist()
         output.linear.x = vx
         output.linear.y = vy

@@ -409,6 +409,7 @@ class ROGMapROS : public ROGMap
       boxSearch(box_min, box_max, UNKNOWN, unknown_map);
       sensor_msgs::msg::PointCloud2 cloud_msg;
       vecEVec3fToPC2(unknown_map, cloud_msg);
+      cloud_msg.header.stamp = visualization_stamp_;
       vm_.unknown_pub->publish(cloud_msg);
     }
     if (cfg_.unk_inflation_en && vm_.unknown_inf_pub &&

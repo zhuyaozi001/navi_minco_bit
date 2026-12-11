@@ -37,9 +37,11 @@ LAUNCH_PID=""
 cleanup() {
   if [[ -n "$LAUNCH_PID" ]]; then
     kill "$LAUNCH_PID" 2>/dev/null || true
-    wait "$LAUNCH_PID" 2>/dev/null || true
   fi
   bash "$ROOT/tools/nav_acceptance/sim_harness.sh" clean >/dev/null 2>&1 || true
+  if [[ -n "$LAUNCH_PID" ]]; then
+    wait "$LAUNCH_PID" 2>/dev/null || true
+  fi
 }
 trap cleanup EXIT
 

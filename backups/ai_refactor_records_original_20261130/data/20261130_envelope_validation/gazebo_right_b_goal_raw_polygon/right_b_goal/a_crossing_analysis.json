@@ -1,0 +1,22 @@
+{
+  "validation_mode": "RAW_0P358_POLYGON",
+  "crossing": {
+    "hole": "A",
+    "direction": "forward",
+    "entry_stamp": "11.440936310630786",
+    "gate_stamp": "11.73851844922496",
+    "exit_stamp": "12.030648675548285",
+    "entry_x": "12.57847012929681",
+    "entry_y": "14.009732968872274",
+    "gate_x": "13.022654081436709",
+    "gate_y": "14.044596270333235",
+    "exit_x": "13.472981249514058",
+    "exit_y": "14.06908097769762"
+  },
+  "gate_tangent_offset_m": -0.10749417102615105,
+  "gt_yaw_nearest_deg": 6.365184771976312,
+  "gt_yaw_sample_stamp": 11.572000000000001,
+  "anchor_error_pre_exit_median": 0.03777071390123645,
+  "anchor_error_post_exit_median": 3.989455991348762,
+  "B_crossed": false
+}

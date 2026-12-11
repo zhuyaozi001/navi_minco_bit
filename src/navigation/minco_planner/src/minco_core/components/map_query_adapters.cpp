@@ -459,7 +459,10 @@ rog_map::QueryResult FrameAwareRogQuery::query(const Eigen::Vector3d & pos) cons
   if (static_nonfree_fail_closed_) {
     unsigned int mx = 0U;
     unsigned int my = 0U;
-    if (static_map_->worldToMap(pos.x(), pos.y(), mx, my) && !static_map_->isFree(mx, my)) {
+    if (static_map_->worldToMap(pos.x(), pos.y(), mx, my) && !static_map_->isFree(mx, my) &&
+        static_map_->value(mx, my) != nav2_costmap_2d::INSCRIBED_INFLATED_OBSTACLE) {
+      // Inscribed cells already include the robot radius. The caller applies
+      // its own clearance or footprint; treating these as obstacles doubles it.
       result.distance = -1.0;
       result.gradient = Eigen::Vector3d::Zero();
       return result;

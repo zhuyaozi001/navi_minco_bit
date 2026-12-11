@@ -74,6 +74,8 @@ def generate_launch_description():
                                              description='Full path to map file to load'),
         launch.actions.DeclareLaunchArgument('params_file', default_value=nav2_param_path,
                                              description='Full path to param file to load'),
+        launch.actions.DeclareLaunchArgument('localization_gate', default_value='false',
+                                             description='Route behavior velocity through the localization gate'),
 
         launch.actions.IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
@@ -84,6 +86,7 @@ def generate_launch_description():
                 'use_sim_time': use_sim_time,
                 'params_file': nav2_param_path,
                 'log_level': 'info',
+                'localization_gate': launch.substitutions.LaunchConfiguration('localization_gate'),
                 'planner_container_name': 'livox_pointlio_container'}.items(),
         ),       
         launch.actions.IncludeLaunchDescription(

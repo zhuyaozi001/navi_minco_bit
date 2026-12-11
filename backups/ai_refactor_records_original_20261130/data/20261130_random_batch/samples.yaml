@@ -1,0 +1,2565 @@
+question: 洞穴在运行时究竟被分类为墙，还是分类放行后被 ESDF/定位/规划其他环节拒绝？
+thresholds:
+  collision_dist: 0.3
+  max_anchor_error: 0.3
+  max_abs_gt_z: 2.0
+  min_field_age_ms: 0.0
+  max_field_age_ms: 500.0
+  max_tf_lio_skew_ms: 500.0
+sampling:
+  seed: 20261130
+  static_connectivity: four_connected
+  endpoint_clearance_strictly_greater_than: 0.55
+  path_clearance_at_least: 0.38749451609022806
+scenarios:
+- name: right_upper_to_center_0001
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.325000000000003
+  - 8.925
+  - 0.15
+  - 0.5281716608868674
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id001
+    - 12.175
+    - 10.275
+    yaw: 0.0
+  probes:
+    GOAL: *id001
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0002
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.325000000000003
+  - 14.525
+  - 0.15
+  - 2.3752221787540337
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id002
+    - 15.175
+    - 6.425000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id002
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0003
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 25.875
+  - 11.725000000000001
+  - 0.15
+  - 1.417834439330826
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id003
+    - 12.225000000000001
+    - 10.675
+    yaw: 0.0
+  probes:
+    GOAL: *id003
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0004
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.825000000000003
+  - 8.375
+  - 0.15
+  - -1.1808996866063226
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id004
+    - 16.975
+    - 10.075000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id004
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0005
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.325000000000003
+  - 15.425
+  - 0.15
+  - -2.5216192582978953
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id005
+    - 13.925
+    - 9.725000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id005
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0006
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.675
+  - 9.075000000000001
+  - 0.15
+  - -0.9902577229698886
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id006
+    - 16.075
+    - 9.375
+    yaw: 0.0
+  probes:
+    GOAL: *id006
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0007
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.525000000000002
+  - 9.675
+  - 0.15
+  - -1.4769620893649757
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id007
+    - 13.075000000000001
+    - 5.9750000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id007
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0008
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.625
+  - 8.575000000000001
+  - 0.15
+  - 0.44791240116042186
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id008
+    - 12.625
+    - 4.775
+    yaw: 0.0
+  probes:
+    GOAL: *id008
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0009
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.775000000000002
+  - 14.825000000000001
+  - 0.15
+  - -1.8782185947899708
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id009
+    - 12.425
+    - 10.825000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id009
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0010
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.075000000000003
+  - 8.775
+  - 0.15
+  - -1.8720195301853142
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id010
+    - 12.225000000000001
+    - 6.4750000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id010
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0011
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.975
+  - 14.425
+  - 0.15
+  - -1.8843811102812962
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id011
+    - 13.575000000000001
+    - 9.625
+    yaw: 0.0
+  probes:
+    GOAL: *id011
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0012
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.575000000000003
+  - 8.725
+  - 0.15
+  - -1.518275326313836
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id012
+    - 14.125
+    - 10.675
+    yaw: 0.0
+  probes:
+    GOAL: *id012
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0013
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.775000000000002
+  - 8.825000000000001
+  - 0.15
+  - -1.414953533285368
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id013
+    - 15.375
+    - 6.825
+    yaw: 0.0
+  probes:
+    GOAL: *id013
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0014
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.675
+  - 13.575000000000001
+  - 0.15
+  - 0.7820194069032129
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id014
+    - 13.675
+    - 10.875
+    yaw: 0.0
+  probes:
+    GOAL: *id014
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0015
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.325000000000003
+  - 9.525
+  - 0.15
+  - -0.32243943140471654
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id015
+    - 15.925
+    - 8.575000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id015
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0016
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.125
+  - 11.475000000000001
+  - 0.15
+  - -1.3572041995115711
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id016
+    - 15.925
+    - 10.425
+    yaw: 0.0
+  probes:
+    GOAL: *id016
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0017
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.725
+  - 9.125
+  - 0.15
+  - -2.804578387629615
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id017
+    - 13.575000000000001
+    - 6.075
+    yaw: 0.0
+  probes:
+    GOAL: *id017
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0018
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 19.575000000000003
+  - 10.475000000000001
+  - 0.15
+  - -0.5309298734812615
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id018
+    - 16.075
+    - 9.775
+    yaw: 0.0
+  probes:
+    GOAL: *id018
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0019
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.925
+  - 12.675
+  - 0.15
+  - -2.201431393160088
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id019
+    - 15.675
+    - 4.875
+    yaw: 0.0
+  probes:
+    GOAL: *id019
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0020
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.075000000000003
+  - 9.475
+  - 0.15
+  - 2.12051634735551
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id020
+    - 12.725000000000001
+    - 10.575000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id020
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0021
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 27.275000000000002
+  - 12.375
+  - 0.15
+  - -3.116891494701839
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id021
+    - 12.175
+    - 10.775
+    yaw: 0.0
+  probes:
+    GOAL: *id021
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0022
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.675
+  - 8.725
+  - 0.15
+  - 1.4248220432468752
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id022
+    - 14.925
+    - 10.925
+    yaw: 0.0
+  probes:
+    GOAL: *id022
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0023
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.275000000000002
+  - 10.825000000000001
+  - 0.15
+  - 0.7696772774269385
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id023
+    - 12.375
+    - 5.125
+    yaw: 0.0
+  probes:
+    GOAL: *id023
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0024
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 25.525000000000002
+  - 13.175
+  - 0.15
+  - -1.8117061834453578
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id024
+    - 15.875
+    - 8.825000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id024
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0025
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.775000000000002
+  - 10.525
+  - 0.15
+  - 2.0394824930038284
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id025
+    - 16.975
+    - 6.425000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id025
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0026
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 25.775000000000002
+  - 12.575000000000001
+  - 0.15
+  - 0.11588367639853336
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id026
+    - 16.075
+    - 10.925
+    yaw: 0.0
+  probes:
+    GOAL: *id026
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0027
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.675
+  - 8.975
+  - 0.15
+  - -1.9904805099291212
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id027
+    - 13.475000000000001
+    - 9.775
+    yaw: 0.0
+  probes:
+    GOAL: *id027
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0028
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.025000000000002
+  - 8.475
+  - 0.15
+  - -2.2981847387706313
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id028
+    - 12.725000000000001
+    - 9.325000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id028
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0029
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.725
+  - 12.275
+  - 0.15
+  - -3.0124524515079267
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id029
+    - 15.375
+    - 6.125
+    yaw: 0.0
+  probes:
+    GOAL: *id029
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0030
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 19.375
+  - 11.975000000000001
+  - 0.15
+  - 1.23006792610464
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id030
+    - 15.875
+    - 11.275
+    yaw: 0.0
+  probes:
+    GOAL: *id030
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0031
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.525000000000002
+  - 8.575000000000001
+  - 0.15
+  - -0.05435078035837293
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id031
+    - 16.025000000000002
+    - 9.275
+    yaw: 0.0
+  probes:
+    GOAL: *id031
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0032
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 27.025000000000002
+  - 9.725000000000001
+  - 0.15
+  - 1.6416223672061916
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id032
+    - 14.775
+    - 5.375
+    yaw: 0.0
+  probes:
+    GOAL: *id032
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0033
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 24.675
+  - 9.425
+  - 0.15
+  - 3.0548328807499674
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id033
+    - 13.075000000000001
+    - 5.325
+    yaw: 0.0
+  probes:
+    GOAL: *id033
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0034
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 19.525000000000002
+  - 9.625
+  - 0.15
+  - -0.1107546766442078
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id034
+    - 13.125
+    - 6.075
+    yaw: 0.0
+  probes:
+    GOAL: *id034
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0035
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.425
+  - 14.275
+  - 0.15
+  - 0.3916659248028642
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id035
+    - 13.575000000000001
+    - 5.025
+    yaw: 0.0
+  probes:
+    GOAL: *id035
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0036
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.975
+  - 9.475
+  - 0.15
+  - 1.884447024514449
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id036
+    - 16.775000000000002
+    - 5.625
+    yaw: 0.0
+  probes:
+    GOAL: *id036
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0037
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 25.925
+  - 10.725000000000001
+  - 0.15
+  - -1.1147873517789928
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id037
+    - 14.025
+    - 5.925000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id037
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0038
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 24.975
+  - 10.675
+  - 0.15
+  - -0.35345207589448524
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id038
+    - 15.375
+    - 11.475000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id038
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0039
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 25.725
+  - 11.375
+  - 0.15
+  - 1.8036619176574593
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id039
+    - 16.975
+    - 7.425000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id039
+  use_icp: false
+  gicp_continuous: false
+- name: right_upper_to_center_0040
+  intended_hole: A
+  sample_group: right_upper_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.125
+  - 10.075000000000001
+  - 0.15
+  - -1.1537271322337068
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id040
+    - 13.225000000000001
+    - 4.875
+    yaw: 0.0
+  probes:
+    GOAL: *id040
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0001
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.775000000000002
+  - 1.2750000000000001
+  - 0.15
+  - 2.6186403331996253
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id041
+    - 12.025
+    - 6.125
+    yaw: 0.0
+  probes:
+    GOAL: *id041
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0002
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.325000000000003
+  - 6.125
+  - 0.15
+  - 1.7190789765883512
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id042
+    - 14.475000000000001
+    - 6.275
+    yaw: 0.0
+  probes:
+    GOAL: *id042
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0003
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.475
+  - 1.475
+  - 0.15
+  - -1.889017334666546
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id043
+    - 15.675
+    - 6.2250000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id043
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0004
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.725
+  - 3.825
+  - 0.15
+  - 1.4633355390312497
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id044
+    - 15.475000000000001
+    - 6.525
+    yaw: 0.0
+  probes:
+    GOAL: *id044
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0005
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.875
+  - 3.825
+  - 0.15
+  - -1.4422204515858676
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id045
+    - 16.625
+    - 10.375
+    yaw: 0.0
+  probes:
+    GOAL: *id045
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0006
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.925
+  - 6.925000000000001
+  - 0.15
+  - -1.78747763535465
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id046
+    - 14.675
+    - 9.875
+    yaw: 0.0
+  probes:
+    GOAL: *id046
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0007
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.925
+  - 5.425000000000001
+  - 0.15
+  - -2.751888121112491
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id047
+    - 12.625
+    - 5.025
+    yaw: 0.0
+  probes:
+    GOAL: *id047
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0008
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.275000000000002
+  - 3.6750000000000003
+  - 0.15
+  - 0.03535402512355157
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id048
+    - 16.375
+    - 10.925
+    yaw: 0.0
+  probes:
+    GOAL: *id048
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0009
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.675
+  - 1.5750000000000002
+  - 0.15
+  - -2.9997437166007255
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id049
+    - 16.625
+    - 9.825000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id049
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0010
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.975
+  - 5.775
+  - 0.15
+  - -2.8854807028910217
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id050
+    - 16.675
+    - 9.475
+    yaw: 0.0
+  probes:
+    GOAL: *id050
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0011
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.225
+  - 1.175
+  - 0.15
+  - 2.739151915243971
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id051
+    - 16.025000000000002
+    - 9.825000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id051
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0012
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.725
+  - 1.375
+  - 0.15
+  - 1.2862718618141287
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id052
+    - 13.125
+    - 5.675000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id052
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0013
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.825000000000003
+  - 4.7250000000000005
+  - 0.15
+  - 1.9486467194236274
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id053
+    - 13.725000000000001
+    - 4.9750000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id053
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0014
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.325000000000003
+  - 2.1750000000000003
+  - 0.15
+  - 0.2659647044740536
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id054
+    - 12.525
+    - 9.375
+    yaw: 0.0
+  probes:
+    GOAL: *id054
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0015
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 24.075000000000003
+  - 7.625
+  - 0.15
+  - 1.7855106886305245
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id055
+    - 13.475000000000001
+    - 9.225
+    yaw: 0.0
+  probes:
+    GOAL: *id055
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0016
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.625
+  - 2.4250000000000003
+  - 0.15
+  - 0.22229493426164337
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id056
+    - 16.625
+    - 6.425000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id056
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0017
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.125
+  - 1.0250000000000001
+  - 0.15
+  - -0.46094459947095023
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id057
+    - 12.975000000000001
+    - 11.325000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id057
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0018
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 24.025000000000002
+  - 3.725
+  - 0.15
+  - 2.0299398262700015
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id058
+    - 16.025000000000002
+    - 5.925000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id058
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0019
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.875
+  - 3.075
+  - 0.15
+  - -1.337069618529484
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id059
+    - 12.175
+    - 10.625
+    yaw: 0.0
+  probes:
+    GOAL: *id059
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0020
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.525000000000002
+  - 5.9750000000000005
+  - 0.15
+  - 0.14971278281872458
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id060
+    - 13.475000000000001
+    - 9.775
+    yaw: 0.0
+  probes:
+    GOAL: *id060
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0021
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.925
+  - 7.425000000000001
+  - 0.15
+  - 0.9153355443153766
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id061
+    - 15.975000000000001
+    - 9.875
+    yaw: 0.0
+  probes:
+    GOAL: *id061
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0022
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.525000000000002
+  - 7.775
+  - 0.15
+  - 1.9781311630418106
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id062
+    - 14.025
+    - 6.075
+    yaw: 0.0
+  probes:
+    GOAL: *id062
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0023
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.425
+  - 6.4750000000000005
+  - 0.15
+  - 2.1665645182439386
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id063
+    - 13.475000000000001
+    - 11.075000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id063
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0024
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.125
+  - 2.725
+  - 0.15
+  - 0.6633580030618114
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id064
+    - 16.175
+    - 6.375
+    yaw: 0.0
+  probes:
+    GOAL: *id064
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0025
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.925
+  - 3.4250000000000003
+  - 0.15
+  - 2.2573360840474095
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id065
+    - 16.425
+    - 8.575000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id065
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0026
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.525000000000002
+  - 7.9750000000000005
+  - 0.15
+  - 0.1550572107286472
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id066
+    - 16.725
+    - 7.4750000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id066
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0027
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 19.525000000000002
+  - 1.175
+  - 0.15
+  - 2.145542724508105
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id067
+    - 15.775
+    - 10.725000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id067
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0028
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 27.375
+  - 6.175000000000001
+  - 0.15
+  - -3.0907258459454474
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id068
+    - 14.775
+    - 6.275
+    yaw: 0.0
+  probes:
+    GOAL: *id068
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0029
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.975
+  - 2.7750000000000004
+  - 0.15
+  - -0.10427598102301294
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id069
+    - 16.525000000000002
+    - 8.775
+    yaw: 0.0
+  probes:
+    GOAL: *id069
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0030
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 26.175
+  - 6.025
+  - 0.15
+  - -1.2755313736313365
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id070
+    - 15.975000000000001
+    - 9.725000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id070
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0031
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 19.275000000000002
+  - 4.425
+  - 0.15
+  - 1.8873704083777136
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id071
+    - 15.875
+    - 10.925
+    yaw: 0.0
+  probes:
+    GOAL: *id071
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0032
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.425
+  - 5.675000000000001
+  - 0.15
+  - -1.454896014409756
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id072
+    - 12.975000000000001
+    - 9.525
+    yaw: 0.0
+  probes:
+    GOAL: *id072
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0033
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 24.175
+  - 5.625
+  - 0.15
+  - -0.17842694974006035
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id073
+    - 16.725
+    - 9.525
+    yaw: 0.0
+  probes:
+    GOAL: *id073
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0034
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 20.625
+  - 7.275
+  - 0.15
+  - -2.3025724274717727
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id074
+    - 15.325000000000001
+    - 10.025
+    yaw: 0.0
+  probes:
+    GOAL: *id074
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0035
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 22.125
+  - 7.575
+  - 0.15
+  - -0.30695000319907084
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id075
+    - 13.825000000000001
+    - 11.025
+    yaw: 0.0
+  probes:
+    GOAL: *id075
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0036
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.675
+  - 1.475
+  - 0.15
+  - 1.3585900556295902
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id076
+    - 14.475000000000001
+    - 5.2250000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id076
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0037
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.575000000000003
+  - 5.875
+  - 0.15
+  - 1.976795719400621
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id077
+    - 16.675
+    - 10.725000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id077
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0038
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 25.125
+  - 6.125
+  - 0.15
+  - 2.4699156097043247
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id078
+    - 15.375
+    - 6.575
+    yaw: 0.0
+  probes:
+    GOAL: *id078
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0039
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 23.925
+  - 4.675
+  - 0.15
+  - 1.5839359190778186
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id079
+    - 13.675
+    - 10.975000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id079
+  use_icp: false
+  gicp_continuous: false
+- name: right_lower_to_center_0040
+  intended_hole: B
+  sample_group: right_lower_to_center
+  world: rmuc_2027
+  spawn:
+  - 21.825000000000003
+  - 4.175
+  - 0.15
+  - -1.7305300419442171
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id080
+    - 14.925
+    - 10.175
+    yaw: 0.0
+  probes:
+    GOAL: *id080
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0001
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 1.075
+  - 4.025
+  - 0.15
+  - -1.2455437763157637
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id081
+    - 15.625
+    - 10.775
+    yaw: 0.0
+  probes:
+    GOAL: *id081
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0002
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 9.125
+  - 10.025
+  - 0.15
+  - 1.995131259048236
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id082
+    - 15.675
+    - 5.825
+    yaw: 0.0
+  probes:
+    GOAL: *id082
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0003
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 6.175000000000001
+  - 7.2250000000000005
+  - 0.15
+  - -1.0124883355971375
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id083
+    - 12.975000000000001
+    - 5.075
+    yaw: 0.0
+  probes:
+    GOAL: *id083
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0004
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 1.5250000000000001
+  - 2.025
+  - 0.15
+  - 0.4800052778445405
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id084
+    - 13.875
+    - 11.225000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id084
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0005
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 1.975
+  - 2.475
+  - 0.15
+  - 1.0762734207419289
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id085
+    - 12.575000000000001
+    - 10.525
+    yaw: 0.0
+  probes:
+    GOAL: *id085
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0006
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.9750000000000005
+  - 11.775
+  - 0.15
+  - -3.0324462586757654
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id086
+    - 13.575000000000001
+    - 9.575000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id086
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0007
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.7250000000000005
+  - 3.975
+  - 0.15
+  - -3.067181463029862
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id087
+    - 16.175
+    - 9.975000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id087
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0008
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 5.775
+  - 11.925
+  - 0.15
+  - -0.7840181038207743
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id088
+    - 14.075000000000001
+    - 11.475000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id088
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0009
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.7250000000000005
+  - 13.525
+  - 0.15
+  - -2.3255584900547905
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id089
+    - 13.225000000000001
+    - 4.675
+    yaw: 0.0
+  probes:
+    GOAL: *id089
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0010
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 6.275
+  - 14.775
+  - 0.15
+  - 0.31320923058517147
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id090
+    - 16.275000000000002
+    - 6.2250000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id090
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0011
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.875
+  - 6.325
+  - 0.15
+  - 0.44603483107883246
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id091
+    - 16.675
+    - 10.625
+    yaw: 0.0
+  probes:
+    GOAL: *id091
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0012
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.775
+  - 13.325000000000001
+  - 0.15
+  - 0.6039067353073482
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id092
+    - 12.425
+    - 4.825
+    yaw: 0.0
+  probes:
+    GOAL: *id092
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0013
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 9.075000000000001
+  - 10.975000000000001
+  - 0.15
+  - -0.14793938600132828
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id093
+    - 12.325000000000001
+    - 4.925000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id093
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0014
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 9.525
+  - 12.675
+  - 0.15
+  - 1.8230611967167114
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id094
+    - 12.075000000000001
+    - 6.075
+    yaw: 0.0
+  probes:
+    GOAL: *id094
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0015
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 6.925000000000001
+  - 5.9750000000000005
+  - 0.15
+  - -2.524546245215181
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id095
+    - 13.225000000000001
+    - 5.425000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id095
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0016
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 3.2750000000000004
+  - 5.175000000000001
+  - 0.15
+  - 0.009994902436143427
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id096
+    - 16.075
+    - 10.875
+    yaw: 0.0
+  probes:
+    GOAL: *id096
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0017
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 0.7250000000000001
+  - 4.425
+  - 0.15
+  - 0.4906340847378199
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id097
+    - 15.175
+    - 10.925
+    yaw: 0.0
+  probes:
+    GOAL: *id097
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0018
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 0.9750000000000001
+  - 6.7250000000000005
+  - 0.15
+  - 2.5431615553049083
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id098
+    - 14.125
+    - 5.9750000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id098
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0019
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 6.125
+  - 6.2250000000000005
+  - 0.15
+  - -0.7291818617154484
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id099
+    - 12.075000000000001
+    - 6.7250000000000005
+    yaw: 0.0
+  probes:
+    GOAL: *id099
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0020
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.025
+  - 11.025
+  - 0.15
+  - 1.4766754536133515
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id100
+    - 12.925
+    - 5.325
+    yaw: 0.0
+  probes:
+    GOAL: *id100
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0021
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 3.975
+  - 7.575
+  - 0.15
+  - -1.7059036071778877
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id101
+    - 16.175
+    - 10.525
+    yaw: 0.0
+  probes:
+    GOAL: *id101
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0022
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 1.7750000000000001
+  - 1.375
+  - 0.15
+  - -1.096936529113906
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id102
+    - 16.725
+    - 6.375
+    yaw: 0.0
+  probes:
+    GOAL: *id102
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0023
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 4.325
+  - 10.425
+  - 0.15
+  - -0.1142114722814882
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id103
+    - 13.975000000000001
+    - 5.525
+    yaw: 0.0
+  probes:
+    GOAL: *id103
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0024
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 6.775
+  - 7.7250000000000005
+  - 0.15
+  - -0.48966088256890394
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id104
+    - 16.375
+    - 6.525
+    yaw: 0.0
+  probes:
+    GOAL: *id104
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0025
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 8.075000000000001
+  - 7.425000000000001
+  - 0.15
+  - -3.003298312976761
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id105
+    - 13.425
+    - 9.175
+    yaw: 0.0
+  probes:
+    GOAL: *id105
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0026
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 5.7250000000000005
+  - 14.225000000000001
+  - 0.15
+  - -0.3240909277154782
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id106
+    - 14.025
+    - 10.175
+    yaw: 0.0
+  probes:
+    GOAL: *id106
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0027
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 1.625
+  - 6.275
+  - 0.15
+  - 1.60532664819796
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id107
+    - 16.475
+    - 8.325000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id107
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0028
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 1.625
+  - 1.2750000000000001
+  - 0.15
+  - -2.1562940593435496
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id108
+    - 12.825000000000001
+    - 10.975000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id108
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0029
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 5.2250000000000005
+  - 10.125
+  - 0.15
+  - 0.9817332806249599
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id109
+    - 12.475000000000001
+    - 11.425
+    yaw: 0.0
+  probes:
+    GOAL: *id109
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0030
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 8.925
+  - 4.4750000000000005
+  - 0.15
+  - -1.5601807798691176
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id110
+    - 14.125
+    - 5.625
+    yaw: 0.0
+  probes:
+    GOAL: *id110
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0031
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 2.6750000000000003
+  - 2.7750000000000004
+  - 0.15
+  - -1.811602098017865
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id111
+    - 14.675
+    - 10.525
+    yaw: 0.0
+  probes:
+    GOAL: *id111
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0032
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.125
+  - 3.325
+  - 0.15
+  - 1.9545850702693262
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id112
+    - 14.775
+    - 7.025
+    yaw: 0.0
+  probes:
+    GOAL: *id112
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0033
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 1.2750000000000001
+  - 5.325
+  - 0.15
+  - 0.6609625224738958
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id113
+    - 16.375
+    - 10.425
+    yaw: 0.0
+  probes:
+    GOAL: *id113
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0034
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 5.325
+  - 11.475000000000001
+  - 0.15
+  - -0.7592295981635702
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id114
+    - 12.925
+    - 11.425
+    yaw: 0.0
+  probes:
+    GOAL: *id114
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0035
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.075
+  - 1.7750000000000001
+  - 0.15
+  - 0.4114145339181916
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id115
+    - 13.975000000000001
+    - 9.625
+    yaw: 0.0
+  probes:
+    GOAL: *id115
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0036
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 2.975
+  - 5.9750000000000005
+  - 0.15
+  - -2.5111087407854713
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id116
+    - 16.225
+    - 5.175000000000001
+    yaw: 0.0
+  probes:
+    GOAL: *id116
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0037
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 4.575
+  - 9.225
+  - 0.15
+  - 2.1849268844021825
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id117
+    - 14.825000000000001
+    - 9.875
+    yaw: 0.0
+  probes:
+    GOAL: *id117
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0038
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 6.425000000000001
+  - 9.925
+  - 0.15
+  - 0.7575994847776917
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id118
+    - 15.875
+    - 5.125
+    yaw: 0.0
+  probes:
+    GOAL: *id118
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0039
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 4.2250000000000005
+  - 11.475000000000001
+  - 0.15
+  - 0.15186974300361467
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id119
+    - 13.375
+    - 5.525
+    yaw: 0.0
+  probes:
+    GOAL: *id119
+  use_icp: false
+  gicp_continuous: false
+- name: left_to_center_0040
+  intended_hole: C
+  sample_group: left_to_center
+  world: rmuc_2027
+  spawn:
+  - 7.875
+  - 5.525
+  - 0.15
+  - -1.4018914643751026
+  observe_sec: 8.0
+  goal_timeout_sec: 90.0
+  goal:
+    label: GOAL
+    xy: &id120
+    - 12.325000000000001
+    - 11.375
+    yaw: 0.0
+  probes:
+    GOAL: *id120
+  use_icp: false
+  gicp_continuous: false
+hole_crossing:
+  max_time_gap: 1.0
+  max_abs_z: 2.0
+hole_gates:
+  A:
+    center:
+    - 12.9679
+    - 14.1371
+    normal_xy:
+    - 0.86055
+    - 0.50937
+    half_length: 0.6
+    confirm_distance: 0.4
+  B:
+    center:
+    - 14.2218
+    - 14.8793
+    normal_xy:
+    - 0.86055
+    - 0.50937
+    half_length: 0.6
+    confirm_distance: 0.4
+  C:
+    center:
+    - 9.4293
+    - 2.6575
+    normal_xy:
+    - 0.76
+    - 0.65
+    half_length: 0.6
+    confirm_distance: 0.4

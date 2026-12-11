@@ -1,0 +1,5 @@
+<library path="tdt_yastar_planner">
+  <class name="tdt_yastar_planner/YAstarPlanner" type="tdt_yastar_planner::YAstarPlanner" base_class_type="nav2_core::GlobalPlanner">
+    <description>Experimental T-DT YAstar adapter; returns a Nav2 path only.</description>
+  </class>
+</library>

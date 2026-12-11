@@ -1,0 +1,243 @@
+{
+  "scenario": "right_b_goal",
+  "question": "洞穴在运行时究竟被分类为墙，还是分类放行后被 ESDF/定位/规划其他环节拒绝？",
+  "row_count": 116,
+  "path_counts": {
+    "guide": 542,
+    "candidate": 10987,
+    "normal_command_unmatched": 509
+  },
+  "route_cell_counts": {
+    "candidate": 1270
+  },
+  "topics_received": [
+    "confidence",
+    "dynamic_mask",
+    "field",
+    "gt",
+    "height",
+    "imu_filtered",
+    "imu_raw",
+    "lidar",
+    "mask",
+    "occupancy_ratio",
+    "odom",
+    "reason",
+    "type"
+  ],
+  "action_status": "TIMEOUT",
+  "hole_crossing": {
+    "status": "EVALUATED",
+    "criterion": "entry_plane -> gate_plane -> exit_plane; all intersections inside gate half_length",
+    "gates": {
+      "A": {
+        "center": [
+          12.9679,
+          14.1371
+        ],
+        "normal_xy": [
+          0.86055,
+          0.50937
+        ],
+        "half_length": 0.6,
+        "confirm_distance": 0.4
+      },
+      "B": {
+        "center": [
+          14.2218,
+          14.8793
+        ],
+        "normal_xy": [
+          0.86055,
+          0.50937
+        ],
+        "half_length": 0.6,
+        "confirm_distance": 0.4
+      },
+      "C": {
+        "center": [
+          9.4293,
+          2.6575
+        ],
+        "normal_xy": [
+          0.76,
+          0.65
+        ],
+        "half_length": 0.6,
+        "confirm_distance": 0.4
+      }
+    },
+    "holes": {
+      "A": {
+        "crossed": true,
+        "crossing_count": 1,
+        "forward": {
+          "entries": 1,
+          "crossings": 1,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 0.10850353204710957
+        },
+        "reverse": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 0.10850353204710957
+        },
+        "first_crossing": {
+          "hole": "A",
+          "direction": "forward",
+          "entry_stamp": 11.440936310630786,
+          "gate_stamp": 11.73851844922496,
+          "exit_stamp": 12.030648675548285,
+          "entry_x": 12.57847012929681,
+          "entry_y": 14.009732968872274,
+          "gate_x": 13.022654081436709,
+          "gate_y": 14.044596270333235,
+          "exit_x": 13.472981249514058,
+          "exit_y": 14.06908097769762
+        }
+      },
+      "B": {
+        "crossed": false,
+        "crossing_count": 0,
+        "forward": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 0.7076077201799651
+        },
+        "reverse": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 0.7076077201799651
+        },
+        "first_crossing": null
+      },
+      "C": {
+        "crossed": false,
+        "crossing_count": 0,
+        "forward": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 11.400105622572305
+        },
+        "reverse": {
+          "entries": 0,
+          "crossings": 0,
+          "incomplete_entry_at_end": 0,
+          "aborted_entries": 0,
+          "outside_gate_crossings": 0,
+          "closest_approach": 11.400105622572305
+        },
+        "first_crossing": null
+      }
+    }
+  },
+  "gt_trajectory_samples": 740,
+  "localization_valid": true,
+  "localization_invalid_samples": 0,
+  "localization_invalid_reasons": {},
+  "max_abs_tf_lio_skew_ms": 0.0,
+  "anchor_error": {
+    "min": 0.004010826885964302,
+    "median": 2.556307036295167,
+    "max": 4.462812668091895,
+    "samples": 116
+  },
+  "gt_z": {
+    "min": -0.0583246783628146,
+    "median": 0.16233305312402652,
+    "max": 0.3089870143943389,
+    "samples": 116
+  },
+  "probes": {
+    "A": {
+      "type_counts": {
+        "FREE": 37,
+        "PASSABLE": 21
+      },
+      "occupied_reason_counts": {},
+      "height_delta": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0,
+        "samples": 21
+      },
+      "occupied_height_delta": null,
+      "occupied_occupancy_ratio": null,
+      "occupied_esdf": null,
+      "esdf": {
+        "min": 0.10000000149011612,
+        "median": 1.520690679550171,
+        "max": 4.490545749664307,
+        "samples": 58
+      },
+      "confidence": {
+        "min": 100,
+        "median": 100.0,
+        "max": 100,
+        "samples": 58
+      },
+      "global_cost": null,
+      "clearance_blocked_samples": 22,
+      "observation": "分类放行，但存在 ESDF 净距不足"
+    },
+    "B": {
+      "type_counts": {
+        "UNKNOWN": 22,
+        "FREE": 36
+      },
+      "occupied_reason_counts": {},
+      "height_delta": null,
+      "occupied_height_delta": null,
+      "occupied_occupancy_ratio": null,
+      "occupied_esdf": null,
+      "esdf": {
+        "min": 0.5147815346717834,
+        "median": 1.4780351519584656,
+        "max": 4.893362998962402,
+        "samples": 58
+      },
+      "confidence": {
+        "min": 0,
+        "median": 100.0,
+        "max": 100,
+        "samples": 58
+      },
+      "global_cost": null,
+      "clearance_blocked_samples": 0,
+      "observation": "数据不足或存在 UNKNOWN/越界样本"
+    }
+  },
+  "log_counts": {
+    "smac_open_exhausted": 39,
+    "smac_not_traversable": 0,
+    "odom_timeout": 0,
+    "trajectory_validation_failed": 240,
+    "rog_query_failed": 0,
+    "process_died": 0
+  },
+  "events": [
+    {
+      "event": "goal_sent",
+      "stamp": 8.708,
+      "label": "B"
+    },
+    {
+      "event": "action_timeout",
+      "stamp": 33.709
+    }
+  ]
+}

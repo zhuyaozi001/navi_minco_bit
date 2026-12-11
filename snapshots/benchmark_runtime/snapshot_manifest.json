@@ -1,0 +1,21 @@
+{
+  "source_inputs": "/home/gwood/codex_artifacts/module_repair/random_route_candidates/runs/blue_overhead_video_20261211/route_4_9_17_13_28/inputs.json",
+  "copied": [
+    "random_route_candidates/run_blue_recovery_smooth_direct_start_domain228_20261211.py",
+    "random_route_candidates/seed10_20261206/routes.csv",
+    "random_route_candidates/fixed_routes_v1/spawn_surface_probe.json",
+    "random_route_candidates/goal010_accept015_20261211/nav2_goal010.yaml",
+    "multiscene_1245/lio_sim_support13.yaml",
+    "random_route_candidates/lidar_down03_clear_20261211/simulation_truth_imu.launch.py",
+    "random_route_candidates/lidar_down03_clear_20261211/model.sdf",
+    "random_route_candidates/lidar_down03_20261211/prior_bundle/keyframes.txt",
+    "random_route_candidates/ideal_drive_attitude_20261211/IdealDrive.cc",
+    "random_route_candidates/lidar_down03_clear_20261211/live_truth_imu.py",
+    "random_route_candidates/navigation_delayed_manager.launch.py",
+    "random_route_candidates/lidar_down03_clear_20261211/backend_navigation_relay.py",
+    "multiscene_1245/goal_when_ready.py",
+    "full_chain_oracle/ideal_reference/geometry.py"
+  ],
+  "prior_bundle": "/home/gwood/codex_artifacts/module_repair/random_route_candidates/lidar_down03_20261211/prior_bundle",
+  "note": "Local code snapshot; binaries and 209 keyframe point-cloud data files excluded. Original scripts contain machine-specific paths."
+}

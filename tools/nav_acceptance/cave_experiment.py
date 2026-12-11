@@ -16,6 +16,7 @@ from pathlib import Path
 
 import rclpy
 import yaml
+from hole_crossing import evaluate_hole_crossings, write_hole_crossing_outputs
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 from nav_msgs.msg import OccupancyGrid, Odometry, Path as NavPath
@@ -41,7 +42,15 @@ REASON_NAMES = {
 FIELDS = [
     "stamp", "phase", "probe", "map_x", "map_y", "rog_x", "rog_y",
     "rog_type", "rog_reason", "rog_confidence", "rog_occupancy_ratio",
-    "rog_mask_occupied", "height_delta", "occupied_z_max", "esdf", "field_age_ms",
+    "rog_mask_occupied", "height_delta", "occupied_z_max",
+    "ground_z", "ceiling_z", "vertical_clearance",
+    "body_occupied", "body_free", "body_unknown", "esdf", "field_age_ms",
+    "rog_stamp", "rog_synchronized", "obstacle_x", "obstacle_y", "obstacle_distance",
+    "obstacle_type", "obstacle_reason", "obstacle_height_delta", "obstacle_z_min",
+    "obstacle_z_max", "obstacle_occupancy_ratio", "obstacle_ground_z",
+    "obstacle_ceiling_z", "obstacle_clearance",
+    "obstacle_body_occupied", "obstacle_body_free", "obstacle_body_unknown",
+    "obstacle_ground_support", "obstacle_ground_median", "obstacle_ground_deviation",
     "global_cost", "gt_x", "gt_y", "gt_z", "gt_yaw", "gt_speed",
     "est_x", "est_y", "est_z", "est_yaw", "est_stamp", "lio_yaw", "lio_stamp",
     "tf_lio_skew_ms", "localization_valid", "localization_invalid_reason",
@@ -142,6 +151,7 @@ class CaveExperiment:
         self.path_rows = []
         self.route_rows = []
         self.route_path_rows = []
+        self.gt_trajectory = []
         self.cloud_cache = {}
         self.path_message_counts = Counter()
         self.events = []
@@ -188,8 +198,16 @@ class CaveExperiment:
         }
 
     def _make_subscriptions(self):
-        self.nav.create_subscription(
-            Odometry, "/sim/ground_truth/odom", lambda m: self.latest.__setitem__("gt", m), 10)
+        def on_gt(msg):
+            self.latest["gt"] = msg
+            self.gt_trajectory.append({
+                "stamp": msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9,
+                "x": msg.pose.pose.position.x,
+                "y": msg.pose.pose.position.y,
+                "z": msg.pose.pose.position.z,
+            })
+
+        self.nav.create_subscription(Odometry, "/sim/ground_truth/odom", on_gt, 10)
         for name, topic in (
             ("type", "/rog_map/layer_type"),
             ("confidence", "/rog_map/layer_confidence"),
@@ -421,6 +439,9 @@ class CaveExperiment:
                     "type": TYPE_NAMES.get(type_value, str(type_value)),
                     "reason": REASON_NAMES.get(reason_value, str(reason_value)),
                     "height_delta": height["intensity"] if height else math.nan,
+                    "occupied_z_max": height["z"] if height else math.nan,
+                    "occupancy_ratio": self.grid_value(
+                        self.latest.get("occupancy_ratio"), ox, oy),
                     "ground_z": ground_z,
                     "ceiling_z": height.get("ceiling_z", math.nan) if height else math.nan,
                     "clearance": height.get("vertical_clearance", math.nan) if height else math.nan,
@@ -625,6 +646,16 @@ class CaveExperiment:
             })
             if rog is not None:
                 rx, ry, _ = rog
+                rog_messages = [self.latest.get(name) for name in (
+                    "type", "reason", "occupancy_ratio", "dynamic_mask", "height", "field")]
+                rog_stamps = {
+                    (msg.header.stamp.sec, msg.header.stamp.nanosec)
+                    for msg in rog_messages if msg is not None
+                }
+                row["rog_stamp"] = (
+                    field_stamp.sec + field_stamp.nanosec * 1e-9 if field_stamp else math.nan)
+                row["rog_synchronized"] = int(
+                    all(msg is not None for msg in rog_messages) and len(rog_stamps) == 1)
                 type_value = self.grid_value(self.latest.get("type"), rx, ry)
                 reason_value = self.grid_value(self.latest.get("reason"), rx, ry)
                 occupancy_ratio = self.grid_value(self.latest.get("occupancy_ratio"), rx, ry)
@@ -636,11 +667,39 @@ class CaveExperiment:
                     "rog_occupancy_ratio": occupancy_ratio,
                     "rog_mask_occupied": self.grid_value(self.latest.get("mask"), rx, ry),
                 })
+                height_cell = self.cloud_cell("height", rx, ry)
                 height, z_max, _ = self.cloud_value("height", rx, ry)
                 esdf, _, _ = self.cloud_value("field", rx, ry)
                 row["height_delta"] = height if height is not None else math.nan
                 row["occupied_z_max"] = z_max if z_max is not None else math.nan
+                if height_cell is not None:
+                    for field_name in (
+                            "ground_z", "ceiling_z", "vertical_clearance",
+                            "body_occupied", "body_free", "body_unknown"):
+                        row[field_name] = height_cell.get(field_name, math.nan)
                 row["esdf"] = esdf if esdf is not None else math.nan
+                if row["rog_synchronized"]:
+                    obstacle = self.nearest_dynamic_obstacle(rx, ry)
+                    if obstacle is not None:
+                        row.update({
+                            "obstacle_x": obstacle["x"], "obstacle_y": obstacle["y"],
+                            "obstacle_distance": obstacle["distance"],
+                            "obstacle_type": obstacle["type"],
+                            "obstacle_reason": obstacle["reason"],
+                            "obstacle_height_delta": obstacle["height_delta"],
+                            "obstacle_z_min": obstacle["occupied_z_max"] - obstacle["height_delta"],
+                            "obstacle_z_max": obstacle["occupied_z_max"],
+                            "obstacle_occupancy_ratio": obstacle["occupancy_ratio"],
+                            "obstacle_ground_z": obstacle["ground_z"],
+                            "obstacle_ceiling_z": obstacle["ceiling_z"],
+                            "obstacle_clearance": obstacle["clearance"],
+                            "obstacle_body_occupied": obstacle["body_occupied"],
+                            "obstacle_body_free": obstacle["body_free"],
+                            "obstacle_body_unknown": obstacle["body_unknown"],
+                            "obstacle_ground_support": obstacle["ground_support"],
+                            "obstacle_ground_median": obstacle["ground_median"],
+                            "obstacle_ground_deviation": obstacle["ground_deviation"],
+                        })
             self.rows.append(row)
 
     def spawn_gazebo_obstacle(self):
@@ -755,6 +814,10 @@ class CaveExperiment:
             writer = csv.DictWriter(handle, fieldnames=FIELDS)
             writer.writeheader()
             writer.writerows(self.rows)
+        with (self.out / "gt_trajectory.csv").open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["stamp", "x", "y", "z"])
+            writer.writeheader()
+            writer.writerows(self.gt_trajectory)
         with (self.out / "paths.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=PATH_FIELDS)
             writer.writeheader()
@@ -767,16 +830,24 @@ class CaveExperiment:
             writer = csv.DictWriter(handle, fieldnames=ROUTE_PATH_FIELDS)
             writer.writeheader()
             writer.writerows(self.route_path_rows)
+        gate_configs = SPEC.get("hole_gates", {})
+        crossing_options = SPEC.get("hole_crossing", {})
+        crossings, crossing_summary = evaluate_hole_crossings(
+            self.gt_trajectory, gate_configs,
+            max_time_gap=float(crossing_options.get("max_time_gap", 1.0)),
+            max_abs_z=float(crossing_options.get("max_abs_z", 2.0)))
+        crossing_document = write_hole_crossing_outputs(
+            self.out, crossings, crossing_summary, gate_configs)
         log_text = ""
         if self.log_path and Path(self.log_path).is_file():
             log_text = Path(self.log_path).read_text(encoding="utf-8", errors="ignore")
-        summary = self.summarize(action_status, log_text)
+        summary = self.summarize(action_status, log_text, crossing_document)
         (self.out / "summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=True), encoding="utf-8")
         self.write_report(summary)
         return summary
 
-    def summarize(self, action_status, log_text):
+    def summarize(self, action_status, log_text, crossing_document):
         probes = {}
         for probe in self.scenario["probes"]:
             rows = [r for r in self.rows if r["probe"] == probe]
@@ -820,6 +891,8 @@ class CaveExperiment:
             "route_cell_counts": dict(Counter(r["source"] for r in self.route_rows)),
             "topics_received": sorted(self.latest),
             "action_status": action_status,
+            "hole_crossing": crossing_document,
+            "gt_trajectory_samples": len(self.gt_trajectory),
             "localization_valid": localization_valid,
             "localization_invalid_samples": len(invalid_rows),
             "localization_invalid_reasons": dict(Counter(
@@ -861,6 +934,19 @@ class CaveExperiment:
             lines.append(
                 f"| {name} | `{json.dumps(data['type_counts'], ensure_ascii=False)}` | `{reasons}` | "
                 f"{h:.3f} | {esdf} | {data['clearance_blocked_samples']} | {data['observation']} |")
+        lines.extend([
+            "", "## 洞口穿越（GZ 真值）", "",
+            "完整穿越要求依次穿过入口确认面、洞口门线和出口确认面，且交点均在门线宽度内。", "",
+            "| 洞 | 入口穿越 正/反 | 完整穿越 正/反 | 进入后退回 | 首次门线穿越时间(s) |",
+            "|---|---:|---:|---:|---:|",
+        ])
+        for name, data in summary["hole_crossing"]["holes"].items():
+            first = data["first_crossing"]
+            first_stamp = f"{first['gate_stamp']:.3f}" if first else "—"
+            lines.append(
+                f"| {name} | {data['forward']['entries']}/{data['reverse']['entries']} | "
+                f"{data['forward']['crossings']}/{data['reverse']['crossings']} | "
+                f"{data['forward']['aborted_entries'] + data['reverse']['aborted_entries']} | {first_stamp} |")
         lines.extend(["", "## 运行健康与日志", "", "```json", json.dumps({
             "localization_valid": summary["localization_valid"],
             "localization_invalid_samples": summary["localization_invalid_samples"],

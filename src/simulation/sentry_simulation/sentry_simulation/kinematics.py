@@ -4,12 +4,34 @@ import math
 from typing import Tuple
 
 
+def transformed_yaw(orientation, frame_rotation) -> float:
+    """Yaw of an orientation after applying a quaternion frame rotation (xyzw)."""
+    x, y, z, w = orientation
+    tx, ty, tz, tw = frame_rotation
+    qx = tw * x + tx * w + ty * z - tz * y
+    qy = tw * y - tx * z + ty * w + tz * x
+    qz = tw * z + tx * y - ty * x + tz * w
+    qw = tw * w - tx * x - ty * y - tz * z
+    return math.atan2(2.0 * (qw * qz + qx * qy), 1.0 - 2.0 * (qy * qy + qz * qz))
+
+
 def _clamp(value: float, limit: float) -> float:
     return max(-limit, min(limit, value))
 
 
 def _wrap_angle(angle: float) -> float:
     return math.atan2(math.sin(angle), math.cos(angle))
+
+
+def limit_translation(vx: float, vy: float, maximum: float) -> Tuple[float, float]:
+    """Optionally cap planar speed while preserving its direction."""
+    if maximum <= 0.0:
+        return vx, vy
+    speed = math.hypot(vx, vy)
+    if speed <= maximum:
+        return vx, vy
+    scale = maximum / speed
+    return vx * scale, vy * scale
 
 
 def command_timed_out(last_command_time, now: float, timeout: float) -> bool:

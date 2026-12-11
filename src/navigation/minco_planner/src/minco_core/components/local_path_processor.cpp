@@ -1,4 +1,5 @@
 #include "minco_core/components/local_path_processor.hpp"
+#include "minco_core/components/trajectory_safety_checker.hpp"
 
 namespace minco_planner {
 
@@ -8,7 +9,7 @@ bool isLineFree(const std::shared_ptr<rog_map::MapQueryInterface> & occupancy_ma
   const std::shared_ptr<rog_map::MapQueryInterface> & clearance_map,
   const Eigen::Vector3d & p1,
   const Eigen::Vector3d & p2,
-  double collision_dist)
+  double collision_dist, const TrajectorySafetyChecker * safety_checker, double yaw)
 {
   if (!occupancy_map || occupancy_map->resolution() <= 0.0 || !clearance_map) {
     return false;
@@ -28,8 +29,13 @@ bool isLineFree(const std::shared_ptr<rog_map::MapQueryInterface> & occupancy_ma
       return false;
     }
     const auto clearance = clearance_map->query(p);
+    // The circular clearance is conservative for a rectangular robot near a wall.
+    // Check its current oriented footprint before rejecting a seed. The final
+    // trajectory is checked separately using its own time-varying yaw.
+    constexpr double kSeedFootprintMargin = 0.025;
     if (!clearance.ok || !std::isfinite(clearance.distance) ||
-        clearance.distance <= collision_dist) {
+        (clearance.distance <= collision_dist &&
+         (!safety_checker || !safety_checker->checkPose(p, yaw, kSeedFootprintMargin)))) {
       return false;
     }
   }
@@ -73,7 +79,8 @@ void LocalPathProcessor::resetProgress()
 LocalPathSeed LocalPathProcessor::buildSeed(
   const std::vector<geometry_msgs::msg::PoseStamped> & global_path,
   const geometry_msgs::msg::PoseStamped & current_pose,
-  const PlannerModeContext & mode_context) const
+  const PlannerModeContext & mode_context,
+  const TrajectorySafetyChecker * safety_checker) const
 {
   LocalPathSeed seed;
   if (global_path.empty()) {
@@ -101,13 +108,14 @@ LocalPathSeed LocalPathProcessor::buildSeed(
 
   seed.global_end_index = global_start_index + seed.dense_path.size() - 1U;
   seed.local_end_is_goal = (global_goal - seed.dense_path.back()).head<2>().norm() <= traj_goal_tolerance_;
+  const double yaw = safety_checker ? utils::quaternionToYaw(current_pose.pose.orientation) : 0.0;
   seed.sparse_waypoints = utils::getSparseWaypoints(seed.dense_path,
     max_vel_,
     max_acc_,
     seed.local_end_is_goal,
-    [this, &mode_context](const Eigen::Vector3d & a, const Eigen::Vector3d & b) {
+    [this, &mode_context, safety_checker, yaw](const Eigen::Vector3d & a, const Eigen::Vector3d & b) {
       return isLineFree(mode_context.sparsifyQuery(), mode_context.dynamicQuery(),
-        a, b, collision_dist_);
+        a, b, collision_dist_, safety_checker, yaw);
     });
   seed.valid = seed.sparse_waypoints.size() >= 2U;
   return seed;

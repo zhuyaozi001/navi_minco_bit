@@ -1,0 +1,6269 @@
+[
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0001",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      20.975,
+      14.825000000000001
+    ],
+    "spawn_yaw": 1.0804035895969335,
+    "goal_xy": [
+      16.825,
+      5.625
+    ],
+    "pair_distance": 10.092695378341705,
+    "spawn_clearance": 0.55,
+    "goal_clearance": 0.6403124237432849,
+    "witness_cells": 422,
+    "witness_length_m": 21.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0002",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "spawn_xy": [
+      25.225,
+      12.975000000000001
+    ],
+    "spawn_yaw": -0.6611390577401455,
+    "goal_xy": [
+      14.075000000000001,
+      11.075000000000001
+    ],
+    "pair_distance": 11.310724998867226,
+    "spawn_clearance": 0.7000000000000001,
+    "goal_clearance": 1.9608671551127579,
+    "witness_cells": 380,
+    "witness_length_m": 18.95,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0003",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      23.975,
+      9.225
+    ],
+    "spawn_yaw": -1.9205773887086877,
+    "goal_xy": [
+      13.475000000000001,
+      10.125
+    ],
+    "pair_distance": 10.538500842150178,
+    "spawn_clearance": 1.110180165558726,
+    "goal_clearance": 1.3509256086106296,
+    "witness_cells": 375,
+    "witness_length_m": 18.7,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0004",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "spawn_xy": [
+      23.625,
+      14.825000000000001
+    ],
+    "spawn_yaw": -0.10964614796678207,
+    "goal_xy": [
+      12.475000000000001,
+      10.775
+    ],
+    "pair_distance": 11.86275684653445,
+    "spawn_clearance": 0.65,
+    "goal_clearance": 1.4142135623730951,
+    "witness_cells": 351,
+    "witness_length_m": 17.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0005",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      25.675,
+      14.575000000000001
+    ],
+    "spawn_yaw": -0.7660110800752364,
+    "goal_xy": [
+      12.575000000000001,
+      9.275
+    ],
+    "pair_distance": 14.131525041551601,
+    "spawn_clearance": 1.1500000000000001,
+    "goal_clearance": 0.7211102550927979,
+    "witness_cells": 487,
+    "witness_length_m": 24.3,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0006",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      20.225,
+      10.225000000000001
+    ],
+    "spawn_yaw": 1.7969879408544251,
+    "goal_xy": [
+      15.175,
+      10.725000000000001
+    ],
+    "pair_distance": 5.074692108887002,
+    "spawn_clearance": 1.4142135623730951,
+    "goal_clearance": 1.4508618128546908,
+    "witness_cells": 234,
+    "witness_length_m": 11.65,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0007",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      22.025000000000002,
+      9.625
+    ],
+    "spawn_yaw": 0.71848625683214,
+    "goal_xy": [
+      12.125,
+      5.575
+    ],
+    "pair_distance": 10.696377891604243,
+    "spawn_clearance": 1.6194134740701647,
+    "goal_clearance": 1.2903487900563941,
+    "witness_cells": 424,
+    "witness_length_m": 21.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0008",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "spawn_xy": [
+      26.175,
+      9.775
+    ],
+    "spawn_yaw": 2.692788732106944,
+    "goal_xy": [
+      15.925,
+      11.025
+    ],
+    "pair_distance": 10.32593821403169,
+    "spawn_clearance": 1.0062305898749055,
+    "goal_clearance": 1.0295630140987002,
+    "witness_cells": 341,
+    "witness_length_m": 17.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0009",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "spawn_xy": [
+      20.575000000000003,
+      9.775
+    ],
+    "spawn_yaw": -3.104047563856317,
+    "goal_xy": [
+      15.175,
+      5.4750000000000005
+    ],
+    "pair_distance": 6.902897942168928,
+    "spawn_clearance": 1.5890248582070705,
+    "goal_clearance": 1.680773631397161,
+    "witness_cells": 355,
+    "witness_length_m": 17.7,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0010",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_-15",
+    "spawn_xy": [
+      26.275000000000002,
+      10.375
+    ],
+    "spawn_yaw": -2.7847404004870038,
+    "goal_xy": [
+      14.325000000000001,
+      5.875
+    ],
+    "pair_distance": 12.769201227954708,
+    "spawn_clearance": 1.5976545308670458,
+    "goal_clearance": 1.1510864433221337,
+    "witness_cells": 466,
+    "witness_length_m": 23.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0011",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "spawn_xy": [
+      26.675,
+      10.025
+    ],
+    "spawn_yaw": 2.147773697912413,
+    "goal_xy": [
+      12.175,
+      5.4750000000000005
+    ],
+    "pair_distance": 15.197121437956598,
+    "spawn_clearance": 1.35,
+    "goal_clearance": 1.3462912017836262,
+    "witness_cells": 522,
+    "witness_length_m": 26.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0012",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "spawn_xy": [
+      25.775000000000002,
+      10.325000000000001
+    ],
+    "spawn_yaw": 2.763159784745479,
+    "goal_xy": [
+      12.525,
+      11.475000000000001
+    ],
+    "pair_distance": 13.299812028746874,
+    "spawn_clearance": 1.4508618128546908,
+    "goal_clearance": 1.051189802081432,
+    "witness_cells": 381,
+    "witness_length_m": 19.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0013",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      22.775000000000002,
+      9.575000000000001
+    ],
+    "spawn_yaw": 0.4377854218555379,
+    "goal_xy": [
+      15.075000000000001,
+      7.425000000000001
+    ],
+    "pair_distance": 7.994529379519474,
+    "spawn_clearance": 1.9000000000000001,
+    "goal_clearance": 0.5656854249492381,
+    "witness_cells": 366,
+    "witness_length_m": 18.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0014",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      23.525000000000002,
+      9.825000000000001
+    ],
+    "spawn_yaw": 1.8021852046032452,
+    "goal_xy": [
+      12.525,
+      9.575000000000001
+    ],
+    "pair_distance": 11.002840542332695,
+    "spawn_clearance": 1.6500000000000001,
+    "goal_clearance": 0.890224690738243,
+    "witness_cells": 384,
+    "witness_length_m": 19.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0015",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      26.525000000000002,
+      9.925
+    ],
+    "spawn_yaw": 1.464637035970168,
+    "goal_xy": [
+      15.675,
+      11.125
+    ],
+    "pair_distance": 10.916157748951782,
+    "spawn_clearance": 1.30384048104053,
+    "goal_clearance": 1.2083045973594573,
+    "witness_cells": 348,
+    "witness_length_m": 17.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0016",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 50.6,
+    "spawn_xy": [
+      20.175,
+      10.425
+    ],
+    "spawn_yaw": -1.757961944205155,
+    "goal_xy": [
+      14.425,
+      5.525
+    ],
+    "pair_distance": 7.554634339264873,
+    "spawn_clearance": 1.3200378782444087,
+    "goal_clearance": 1.5008331019803636,
+    "witness_cells": 348,
+    "witness_length_m": 17.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0017",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.625,
+      9.825000000000001
+    ],
+    "spawn_yaw": 3.089712894763081,
+    "goal_xy": [
+      12.325000000000001,
+      11.125
+    ],
+    "pair_distance": 8.401190391843288,
+    "spawn_clearance": 1.5231546211727818,
+    "goal_clearance": 1.0700467279516348,
+    "witness_cells": 299,
+    "witness_length_m": 14.9,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0018",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      21.175,
+      14.825000000000001
+    ],
+    "spawn_yaw": 1.9287302561842612,
+    "goal_xy": [
+      12.925,
+      4.875
+    ],
+    "pair_distance": 12.92536266415763,
+    "spawn_clearance": 0.5590169943749475,
+    "goal_clearance": 1.75,
+    "witness_cells": 493,
+    "witness_length_m": 24.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0019",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      22.475,
+      8.975
+    ],
+    "spawn_yaw": -1.0357855307288708,
+    "goal_xy": [
+      12.425,
+      5.525
+    ],
+    "pair_distance": 10.625676449054902,
+    "spawn_clearance": 2.342007685726074,
+    "goal_clearance": 1.1884864324004714,
+    "witness_cells": 413,
+    "witness_length_m": 20.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0020",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      19.625,
+      9.525
+    ],
+    "spawn_yaw": 1.4888144629462552,
+    "goal_xy": [
+      14.825000000000001,
+      10.675
+    ],
+    "pair_distance": 4.935838327984415,
+    "spawn_clearance": 1.118033988749895,
+    "goal_clearance": 1.40356688476182,
+    "witness_cells": 244,
+    "witness_length_m": 12.15,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0021",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.525000000000002,
+      9.125
+    ],
+    "spawn_yaw": -1.3792137325176703,
+    "goal_xy": [
+      16.875,
+      8.375
+    ],
+    "pair_distance": 3.726258176777344,
+    "spawn_clearance": 1.7867568385205637,
+    "goal_clearance": 0.9848857801796105,
+    "witness_cells": 295,
+    "witness_length_m": 14.700000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0022",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 37.5,
+    "spawn_xy": [
+      24.125,
+      9.175
+    ],
+    "spawn_yaw": 1.0854797786747516,
+    "goal_xy": [
+      13.425,
+      11.375
+    ],
+    "pair_distance": 10.923827168167756,
+    "spawn_clearance": 0.9604686356149273,
+    "goal_clearance": 1.8309833423600557,
+    "witness_cells": 355,
+    "witness_length_m": 17.7,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0023",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      26.175,
+      14.625
+    ],
+    "spawn_yaw": 1.405061908342967,
+    "goal_xy": [
+      16.625,
+      8.625
+    ],
+    "pair_distance": 11.278408575681235,
+    "spawn_clearance": 0.9,
+    "goal_clearance": 0.9192388155425117,
+    "witness_cells": 440,
+    "witness_length_m": 21.950000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0024",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      23.925,
+      9.875
+    ],
+    "spawn_yaw": -1.7869365502374333,
+    "goal_xy": [
+      13.775,
+      10.325000000000001
+    ],
+    "pair_distance": 10.159970472398038,
+    "spawn_clearance": 1.5913830462839549,
+    "goal_clearance": 1.3647344063956182,
+    "witness_cells": 351,
+    "witness_length_m": 17.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0025",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      26.075000000000003,
+      10.075000000000001
+    ],
+    "spawn_yaw": 2.629919555497385,
+    "goal_xy": [
+      14.825000000000001,
+      5.375
+    ],
+    "pair_distance": 12.192313152146317,
+    "spawn_clearance": 1.25,
+    "goal_clearance": 1.8506755523321747,
+    "witness_cells": 468,
+    "witness_length_m": 23.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0026",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 57.6,
+    "spawn_xy": [
+      25.775000000000002,
+      9.525
+    ],
+    "spawn_yaw": -0.047869292603529345,
+    "goal_xy": [
+      14.825000000000001,
+      6.625
+    ],
+    "pair_distance": 11.327510759209193,
+    "spawn_clearance": 0.651920240520265,
+    "goal_clearance": 0.95524865872714,
+    "witness_cells": 448,
+    "witness_length_m": 22.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0027",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      21.825000000000003,
+      10.675
+    ],
+    "spawn_yaw": -0.22133406456121163,
+    "goal_xy": [
+      13.275,
+      9.675
+    ],
+    "pair_distance": 8.608280896903867,
+    "spawn_clearance": 0.552268050859363,
+    "goal_clearance": 1.1672617529928753,
+    "witness_cells": 316,
+    "witness_length_m": 15.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0028",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      19.425,
+      12.525
+    ],
+    "spawn_yaw": 1.047417376972926,
+    "goal_xy": [
+      14.775,
+      7.025
+    ],
+    "pair_distance": 7.202256590819297,
+    "spawn_clearance": 0.5590169943749475,
+    "goal_clearance": 0.6363961030678928,
+    "witness_cells": 254,
+    "witness_length_m": 12.65,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0029",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      19.025000000000002,
+      10.675
+    ],
+    "spawn_yaw": -1.8365330481233488,
+    "goal_xy": [
+      16.675,
+      9.075000000000001
+    ],
+    "pair_distance": 2.842973795165901,
+    "spawn_clearance": 1.0295630140987002,
+    "goal_clearance": 1.2816005617976298,
+    "witness_cells": 216,
+    "witness_length_m": 10.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0030",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 114.6,
+    "spawn_xy": [
+      25.175,
+      15.225000000000001
+    ],
+    "spawn_yaw": -0.9296366907671474,
+    "goal_xy": [
+      14.575000000000001,
+      9.975000000000001
+    ],
+    "pair_distance": 11.828884140103833,
+    "spawn_clearance": 0.65,
+    "goal_clearance": 0.7648529270389178,
+    "witness_cells": 436,
+    "witness_length_m": 21.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0031",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      26.875,
+      9.725000000000001
+    ],
+    "spawn_yaw": 1.982955151129567,
+    "goal_xy": [
+      16.275000000000002,
+      9.525
+    ],
+    "pair_distance": 10.601886624558855,
+    "spawn_clearance": 1.1500000000000001,
+    "goal_clearance": 1.051189802081432,
+    "witness_cells": 379,
+    "witness_length_m": 18.900000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0032",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      19.175,
+      12.275
+    ],
+    "spawn_yaw": -2.9123924941443016,
+    "goal_xy": [
+      13.475000000000001,
+      4.875
+    ],
+    "pair_distance": 9.340770846134703,
+    "spawn_clearance": 0.75,
+    "goal_clearance": 1.795132307101624,
+    "witness_cells": 323,
+    "witness_length_m": 16.1,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0033",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      24.125,
+      10.525
+    ],
+    "spawn_yaw": 0.3731176449490885,
+    "goal_xy": [
+      14.225000000000001,
+      6.625
+    ],
+    "pair_distance": 10.640488710580918,
+    "spawn_clearance": 0.9500000000000001,
+    "goal_clearance": 0.5315072906367325,
+    "witness_cells": 407,
+    "witness_length_m": 20.3,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0034",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.575000000000003,
+      9.925
+    ],
+    "spawn_yaw": -1.9709287506155189,
+    "goal_xy": [
+      14.725000000000001,
+      6.425000000000001
+    ],
+    "pair_distance": 6.817074152449863,
+    "spawn_clearance": 1.4534441853748634,
+    "goal_clearance": 1.0259142264341596,
+    "witness_cells": 342,
+    "witness_length_m": 17.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0035",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      22.575000000000003,
+      14.825000000000001
+    ],
+    "spawn_yaw": -0.0817572943176641,
+    "goal_xy": [
+      14.475000000000001,
+      6.075
+    ],
+    "pair_distance": 11.92361103022067,
+    "spawn_clearance": 0.552268050859363,
+    "goal_clearance": 1.0965856099730655,
+    "witness_cells": 410,
+    "witness_length_m": 20.450000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0036",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      24.475,
+      10.825000000000001
+    ],
+    "spawn_yaw": -1.146460400066533,
+    "goal_xy": [
+      13.925,
+      4.925000000000001
+    ],
+    "pair_distance": 12.08770036028359,
+    "spawn_clearance": 0.65,
+    "goal_clearance": 1.8821530224718712,
+    "witness_cells": 448,
+    "witness_length_m": 22.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0037",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      23.025000000000002,
+      12.625
+    ],
+    "spawn_yaw": 0.968938315806307,
+    "goal_xy": [
+      13.375,
+      9.875
+    ],
+    "pair_distance": 10.03419154690601,
+    "spawn_clearance": 0.632455532033676,
+    "goal_clearance": 1.2379418403139948,
+    "witness_cells": 295,
+    "witness_length_m": 14.700000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0038",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      23.325000000000003,
+      9.775
+    ],
+    "spawn_yaw": 2.009863371920667,
+    "goal_xy": [
+      16.725,
+      5.625
+    ],
+    "pair_distance": 7.796313231265149,
+    "spawn_clearance": 1.7000000000000002,
+    "goal_clearance": 0.7071067811865476,
+    "witness_cells": 390,
+    "witness_length_m": 19.450000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0039",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      21.025000000000002,
+      9.425
+    ],
+    "spawn_yaw": -2.337863528889096,
+    "goal_xy": [
+      16.875,
+      10.025
+    ],
+    "pair_distance": 4.193149174546503,
+    "spawn_clearance": 1.8110770276274835,
+    "goal_clearance": 1.0307764064044151,
+    "witness_cells": 266,
+    "witness_length_m": 13.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_upper_to_center_0040",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      23.925,
+      9.425
+    ],
+    "spawn_yaw": 1.8399179743848437,
+    "goal_xy": [
+      15.575000000000001,
+      5.825
+    ],
+    "pair_distance": 9.092991806880725,
+    "spawn_clearance": 1.2747548783981963,
+    "goal_clearance": 1.1884864324004714,
+    "witness_cells": 416,
+    "witness_length_m": 20.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0001",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 53.6,
+    "spawn_xy": [
+      19.975,
+      1.975
+    ],
+    "spawn_yaw": -0.7002876907218631,
+    "goal_xy": [
+      13.225000000000001,
+      5.125
+    ],
+    "pair_distance": 7.448825410761081,
+    "spawn_clearance": 1.4705441169852742,
+    "goal_clearance": 1.5074813431681335,
+    "witness_cells": 249,
+    "witness_length_m": 12.4,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0002",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      22.475,
+      6.325
+    ],
+    "spawn_yaw": 1.1815017387649744,
+    "goal_xy": [
+      16.025000000000002,
+      11.025
+    ],
+    "pair_distance": 7.980758109352769,
+    "spawn_clearance": 2.57390753524675,
+    "goal_clearance": 0.9433981132056604,
+    "witness_cells": 334,
+    "witness_length_m": 16.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0003",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.625,
+      4.525
+    ],
+    "spawn_yaw": 2.6782811286722117,
+    "goal_xy": [
+      12.975000000000001,
+      5.875
+    ],
+    "pair_distance": 7.76820442573443,
+    "spawn_clearance": 2.899137802864845,
+    "goal_clearance": 0.75,
+    "witness_cells": 285,
+    "witness_length_m": 14.200000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0004",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      24.175,
+      1.425
+    ],
+    "spawn_yaw": -1.5247176849709128,
+    "goal_xy": [
+      15.575000000000001,
+      6.325
+    ],
+    "pair_distance": 9.897979591815695,
+    "spawn_clearance": 0.7000000000000001,
+    "goal_clearance": 0.75,
+    "witness_cells": 415,
+    "witness_length_m": 20.700000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0005",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.725,
+      4.2250000000000005
+    ],
+    "spawn_yaw": 2.3143311721614177,
+    "goal_xy": [
+      14.575000000000001,
+      6.875
+    ],
+    "pair_distance": 6.69664094901317,
+    "spawn_clearance": 2.7721832551258228,
+    "goal_clearance": 0.6020797289396148,
+    "witness_cells": 333,
+    "witness_length_m": 16.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0006",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      23.575000000000003,
+      4.525
+    ],
+    "spawn_yaw": -1.2341413974165234,
+    "goal_xy": [
+      16.375,
+      5.425000000000001
+    ],
+    "pair_distance": 7.256031973468698,
+    "spawn_clearance": 1.3,
+    "goal_clearance": 0.8746427842267951,
+    "witness_cells": 403,
+    "witness_length_m": 20.1,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0007",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      21.725,
+      3.6750000000000003
+    ],
+    "spawn_yaw": 1.3814484555728512,
+    "goal_xy": [
+      14.325000000000001,
+      5.575
+    ],
+    "pair_distance": 7.640026177965623,
+    "spawn_clearance": 3.1500000000000004,
+    "goal_clearance": 1.4089002803605373,
+    "witness_cells": 311,
+    "witness_length_m": 15.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0008",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      22.875,
+      6.275
+    ],
+    "spawn_yaw": -2.8806135485396833,
+    "goal_xy": [
+      13.275,
+      11.225000000000001
+    ],
+    "pair_distance": 10.801041616436814,
+    "spawn_clearance": 2.2588713996153036,
+    "goal_clearance": 1.7902513789968157,
+    "witness_cells": 394,
+    "witness_length_m": 19.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0009",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      23.725,
+      6.325
+    ],
+    "spawn_yaw": -0.2774052513682652,
+    "goal_xy": [
+      12.525,
+      10.275
+    ],
+    "pair_distance": 11.876131525037941,
+    "spawn_clearance": 1.5239750654128172,
+    "goal_clearance": 1.5041608956491324,
+    "witness_cells": 444,
+    "witness_length_m": 22.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0010",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.225,
+      1.425
+    ],
+    "spawn_yaw": -1.4244846293082603,
+    "goal_xy": [
+      16.175,
+      10.025
+    ],
+    "pair_distance": 9.505919208577359,
+    "spawn_clearance": 1.4000000000000001,
+    "goal_clearance": 1.2727922061357857,
+    "witness_cells": 404,
+    "witness_length_m": 20.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0011",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      22.725,
+      4.575
+    ],
+    "spawn_yaw": -2.3403905583688194,
+    "goal_xy": [
+      15.175,
+      5.525
+    ],
+    "pair_distance": 7.609533494242601,
+    "spawn_clearance": 2.15,
+    "goal_clearance": 1.63783393541592,
+    "witness_cells": 365,
+    "witness_length_m": 18.2,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0012",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      19.975,
+      1.925
+    ],
+    "spawn_yaw": -0.5625228305428513,
+    "goal_xy": [
+      15.125,
+      5.625
+    ],
+    "pair_distance": 6.100204914590986,
+    "spawn_clearance": 1.4866068747318506,
+    "goal_clearance": 1.5811388300841898,
+    "witness_cells": 298,
+    "witness_length_m": 14.850000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0013",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 115.1,
+    "spawn_xy": [
+      23.975,
+      2.375
+    ],
+    "spawn_yaw": -3.1031214698885394,
+    "goal_xy": [
+      13.375,
+      9.925
+    ],
+    "pair_distance": 13.01393483924059,
+    "spawn_clearance": 0.9,
+    "goal_clearance": 1.2727922061357857,
+    "witness_cells": 474,
+    "witness_length_m": 23.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0014",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 114.6,
+    "spawn_xy": [
+      23.225,
+      6.025
+    ],
+    "spawn_yaw": -1.3697350192219941,
+    "goal_xy": [
+      16.825,
+      9.275
+    ],
+    "pair_distance": 7.177917525299383,
+    "spawn_clearance": 1.9039432764659772,
+    "goal_clearance": 1.0793516572461452,
+    "witness_cells": 392,
+    "witness_length_m": 19.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0015",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.175,
+      1.725
+    ],
+    "spawn_yaw": 0.4356908970255331,
+    "goal_xy": [
+      13.025,
+      9.525
+    ],
+    "pair_distance": 10.58123338746481,
+    "spawn_clearance": 1.7000000000000002,
+    "goal_clearance": 1.2349089035228469,
+    "witness_cells": 386,
+    "witness_length_m": 19.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0016",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      23.625,
+      1.075
+    ],
+    "spawn_yaw": 0.4671369945878343,
+    "goal_xy": [
+      15.275,
+      5.525
+    ],
+    "pair_distance": 9.461765163012661,
+    "spawn_clearance": 1.05,
+    "goal_clearance": 1.588238017426859,
+    "witness_cells": 381,
+    "witness_length_m": 19.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0017",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      21.675,
+      1.7750000000000001
+    ],
+    "spawn_yaw": -0.6979080504896178,
+    "goal_xy": [
+      12.325000000000001,
+      11.325000000000001
+    ],
+    "pair_distance": 13.36506640462366,
+    "spawn_clearance": 1.75,
+    "goal_clearance": 0.9604686356149273,
+    "witness_cells": 439,
+    "witness_length_m": 21.900000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0018",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      19.775000000000002,
+      7.525
+    ],
+    "spawn_yaw": -0.21092676980608216,
+    "goal_xy": [
+      13.775,
+      6.125
+    ],
+    "pair_distance": 6.161168720299747,
+    "spawn_clearance": 0.9500000000000001,
+    "goal_clearance": 0.6800735254367722,
+    "witness_cells": 349,
+    "witness_length_m": 17.400000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0019",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      19.075,
+      5.075
+    ],
+    "spawn_yaw": -1.5486092241667009,
+    "goal_xy": [
+      15.275,
+      10.475000000000001
+    ],
+    "pair_distance": 6.603029607687671,
+    "spawn_clearance": 1.3453624047073711,
+    "goal_clearance": 1.2093386622447824,
+    "witness_cells": 323,
+    "witness_length_m": 16.1,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0020",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.975,
+      5.025
+    ],
+    "spawn_yaw": 0.16308291642454664,
+    "goal_xy": [
+      12.775,
+      9.575000000000001
+    ],
+    "pair_distance": 9.377766258550063,
+    "spawn_clearance": 2.9261749776799064,
+    "goal_clearance": 1.063014581273465,
+    "witness_cells": 424,
+    "witness_length_m": 21.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0021",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      19.775000000000002,
+      7.9750000000000005
+    ],
+    "spawn_yaw": 2.204851450258289,
+    "goal_xy": [
+      13.525,
+      9.225
+    ],
+    "pair_distance": 6.373774391990983,
+    "spawn_clearance": 0.9500000000000001,
+    "goal_clearance": 0.6726812023536856,
+    "witness_cells": 333,
+    "witness_length_m": 16.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0022",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 114.1,
+    "spawn_xy": [
+      24.075000000000003,
+      2.725
+    ],
+    "spawn_yaw": 2.680216599700013,
+    "goal_xy": [
+      13.475000000000001,
+      9.925
+    ],
+    "pair_distance": 12.814054783713079,
+    "spawn_clearance": 0.8,
+    "goal_clearance": 1.2020815280171309,
+    "witness_cells": 471,
+    "witness_length_m": 23.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0023",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      21.675,
+      1.5250000000000001
+    ],
+    "spawn_yaw": 0.7618884340652281,
+    "goal_xy": [
+      13.975000000000001,
+      10.275
+    ],
+    "pair_distance": 11.655578063742698,
+    "spawn_clearance": 1.5,
+    "goal_clearance": 1.2349089035228469,
+    "witness_cells": 446,
+    "witness_length_m": 22.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0024",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.525000000000002,
+      5.075
+    ],
+    "spawn_yaw": -0.6113882166514735,
+    "goal_xy": [
+      16.475,
+      5.875
+    ],
+    "pair_distance": 4.128256290493603,
+    "spawn_clearance": 2.5238858928247927,
+    "goal_clearance": 1.0606601717798214,
+    "witness_cells": 364,
+    "witness_length_m": 18.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0025",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      22.175,
+      7.4750000000000005
+    ],
+    "spawn_yaw": 0.3514438737261192,
+    "goal_xy": [
+      13.125,
+      9.875
+    ],
+    "pair_distance": 9.362825428256153,
+    "spawn_clearance": 2.5519600310349695,
+    "goal_clearance": 1.4142135623730951,
+    "witness_cells": 386,
+    "witness_length_m": 19.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0026",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      23.075000000000003,
+      4.425
+    ],
+    "spawn_yaw": 2.654601977156685,
+    "goal_xy": [
+      15.375,
+      5.175000000000001
+    ],
+    "pair_distance": 7.736439749652294,
+    "spawn_clearance": 1.8,
+    "goal_clearance": 1.5572411502397436,
+    "witness_cells": 366,
+    "witness_length_m": 18.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0027",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "LOCALIZATION_DATA_INVALID",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      20.475,
+      1.5750000000000002
+    ],
+    "spawn_yaw": 1.3203241786218554,
+    "goal_xy": [
+      12.825000000000001,
+      10.725000000000001
+    ],
+    "pair_distance": 11.926650829130534,
+    "spawn_clearance": 1.55,
+    "goal_clearance": 1.7102631376487072,
+    "witness_cells": 409,
+    "witness_length_m": 20.400000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0028",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      23.125,
+      7.625
+    ],
+    "spawn_yaw": -2.6014003046421976,
+    "goal_xy": [
+      15.175,
+      11.425
+    ],
+    "pair_distance": 8.811498170004917,
+    "spawn_clearance": 1.6,
+    "goal_clearance": 1.6124515496597098,
+    "witness_cells": 330,
+    "witness_length_m": 16.45,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0029",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      27.025000000000002,
+      7.275
+    ],
+    "spawn_yaw": -1.4435194786622985,
+    "goal_xy": [
+      15.275,
+      10.575000000000001
+    ],
+    "pair_distance": 12.204609784831305,
+    "spawn_clearance": 0.7071067811865476,
+    "goal_clearance": 1.3086252328302401,
+    "witness_cells": 430,
+    "witness_length_m": 21.450000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0030",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      22.775000000000002,
+      6.625
+    ],
+    "spawn_yaw": -0.725626111622065,
+    "goal_xy": [
+      13.875,
+      4.7250000000000005
+    ],
+    "pair_distance": 9.100549433962767,
+    "spawn_clearance": 2.1691011963483864,
+    "goal_clearance": 2.0554804791094465,
+    "witness_cells": 365,
+    "witness_length_m": 18.2,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0031",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      19.775000000000002,
+      6.425000000000001
+    ],
+    "spawn_yaw": -2.2561247238406987,
+    "goal_xy": [
+      15.625,
+      5.875
+    ],
+    "pair_distance": 4.1862871377868975,
+    "spawn_clearance": 1.1412712210513327,
+    "goal_clearance": 1.1236102527122116,
+    "witness_cells": 359,
+    "witness_length_m": 17.900000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0032",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      24.175,
+      3.6750000000000003
+    ],
+    "spawn_yaw": 3.066101087038353,
+    "goal_xy": [
+      16.075,
+      6.425000000000001
+    ],
+    "pair_distance": 8.55409258776172,
+    "spawn_clearance": 0.7000000000000001,
+    "goal_clearance": 0.5024937810560445,
+    "witness_cells": 412,
+    "witness_length_m": 20.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0033",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.225,
+      7.325
+    ],
+    "spawn_yaw": 2.2722616363872943,
+    "goal_xy": [
+      12.825000000000001,
+      11.225000000000001
+    ],
+    "pair_distance": 8.36480723029527,
+    "spawn_clearance": 1.4000000000000001,
+    "goal_clearance": 1.4326548781894404,
+    "witness_cells": 329,
+    "witness_length_m": 16.400000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0034",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.675,
+      2.125
+    ],
+    "spawn_yaw": 0.5950817763127803,
+    "goal_xy": [
+      14.525,
+      6.7250000000000005
+    ],
+    "pair_distance": 7.680006510413908,
+    "spawn_clearance": 2.1,
+    "goal_clearance": 0.6726812023536856,
+    "witness_cells": 318,
+    "witness_length_m": 15.850000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0035",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      22.425,
+      2.7750000000000004
+    ],
+    "spawn_yaw": 1.7534433539908916,
+    "goal_xy": [
+      13.625,
+      6.125
+    ],
+    "pair_distance": 9.416076677682696,
+    "spawn_clearance": 2.45,
+    "goal_clearance": 0.65,
+    "witness_cells": 310,
+    "witness_length_m": 15.450000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0036",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      21.575000000000003,
+      5.625
+    ],
+    "spawn_yaw": 0.6002770089007989,
+    "goal_xy": [
+      16.375,
+      6.175000000000001
+    ],
+    "pair_distance": 5.229005641611034,
+    "spawn_clearance": 3.1084562084739105,
+    "goal_clearance": 0.8276472678623424,
+    "witness_cells": 400,
+    "witness_length_m": 19.950000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0037",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      19.875,
+      5.325
+    ],
+    "spawn_yaw": -1.6570006132099544,
+    "goal_xy": [
+      14.925,
+      11.425
+    ],
+    "pair_distance": 7.855730392522391,
+    "spawn_clearance": 1.8506755523321747,
+    "goal_clearance": 1.8607794065928396,
+    "witness_cells": 316,
+    "witness_length_m": 15.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0038",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      22.625,
+      6.275
+    ],
+    "spawn_yaw": -2.6791584024611668,
+    "goal_xy": [
+      16.275000000000002,
+      10.925
+    ],
+    "pair_distance": 7.870514595628419,
+    "spawn_clearance": 2.4698178070456938,
+    "goal_clearance": 0.8139410298049854,
+    "witness_cells": 335,
+    "witness_length_m": 16.7,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0039",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      21.775000000000002,
+      7.025
+    ],
+    "spawn_yaw": -0.44397706807886195,
+    "goal_xy": [
+      16.075,
+      9.275
+    ],
+    "pair_distance": 6.128009464744651,
+    "spawn_clearance": 2.950423698386386,
+    "goal_clearance": 0.7762087348130012,
+    "witness_cells": 340,
+    "witness_length_m": 16.95,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "right_lower_to_center_0040",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.125,
+      4.875
+    ],
+    "spawn_yaw": 2.8563426689721627,
+    "goal_xy": [
+      12.925,
+      11.225000000000001
+    ],
+    "pair_distance": 9.600130207450315,
+    "spawn_clearance": 2.316246964380094,
+    "goal_clearance": 1.520690632574555,
+    "witness_cells": 374,
+    "witness_length_m": 18.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0001",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      4.575,
+      8.475
+    ],
+    "spawn_yaw": -2.515071882116473,
+    "goal_xy": [
+      16.775000000000002,
+      7.7250000000000005
+    ],
+    "pair_distance": 12.223031538861383,
+    "spawn_clearance": 1.3238202294873727,
+    "goal_clearance": 0.8,
+    "witness_cells": 478,
+    "witness_length_m": 23.85,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0002",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      8.675,
+      10.325000000000001
+    ],
+    "spawn_yaw": -0.3361175443064144,
+    "goal_xy": [
+      14.125,
+      9.925
+    ],
+    "pair_distance": 5.464659184249279,
+    "spawn_clearance": 1.25,
+    "goal_clearance": 0.8544003745317531,
+    "witness_cells": 300,
+    "witness_length_m": 14.950000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0003",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      4.4750000000000005,
+      14.925
+    ],
+    "spawn_yaw": -0.00046196560927258545,
+    "goal_xy": [
+      12.125,
+      4.525
+    ],
+    "pair_distance": 12.910557695157866,
+    "spawn_clearance": 0.55,
+    "goal_clearance": 0.9219544457292888,
+    "witness_cells": 458,
+    "witness_length_m": 22.85,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0004",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      6.575,
+      13.425
+    ],
+    "spawn_yaw": -1.7317616766176023,
+    "goal_xy": [
+      13.475000000000001,
+      5.275
+    ],
+    "pair_distance": 10.67860009551814,
+    "spawn_clearance": 2.0500000000000003,
+    "goal_clearance": 1.4080127840328724,
+    "witness_cells": 428,
+    "witness_length_m": 21.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0005",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      9.325000000000001,
+      11.325000000000001
+    ],
+    "spawn_yaw": 0.5314410685105413,
+    "goal_xy": [
+      15.175,
+      5.4750000000000005
+    ],
+    "pair_distance": 8.273149339882606,
+    "spawn_clearance": 1.2903487900563941,
+    "goal_clearance": 1.680773631397161,
+    "witness_cells": 361,
+    "witness_length_m": 18.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0006",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      8.525,
+      3.975
+    ],
+    "spawn_yaw": 0.9687054882801895,
+    "goal_xy": [
+      14.925,
+      11.325000000000001
+    ],
+    "pair_distance": 9.745896572404204,
+    "spawn_clearance": 1.140175425099138,
+    "goal_clearance": 1.8741664813991314,
+    "witness_cells": 352,
+    "witness_length_m": 17.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0007",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      5.275,
+      11.925
+    ],
+    "spawn_yaw": 2.705507358154743,
+    "goal_xy": [
+      13.975000000000001,
+      10.925
+    ],
+    "pair_distance": 8.757282683572571,
+    "spawn_clearance": 2.15,
+    "goal_clearance": 1.85,
+    "witness_cells": 319,
+    "witness_length_m": 15.9,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0008",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      1.225,
+      4.7250000000000005
+    ],
+    "spawn_yaw": -2.009122896071019,
+    "goal_xy": [
+      13.725000000000001,
+      6.275
+    ],
+    "pair_distance": 12.595733404609675,
+    "spawn_clearance": 1.1500000000000001,
+    "goal_clearance": 0.5220153254455275,
+    "witness_cells": 400,
+    "witness_length_m": 19.950000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0009",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 46.0,
+    "spawn_xy": [
+      7.575,
+      12.225000000000001
+    ],
+    "spawn_yaw": 0.09182258457240877,
+    "goal_xy": [
+      12.325000000000001,
+      6.025
+    ],
+    "pair_distance": 7.810409720366789,
+    "spawn_clearance": 2.2051077071199945,
+    "goal_clearance": 0.8139410298049854,
+    "witness_cells": 376,
+    "witness_length_m": 18.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0010",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      4.625,
+      3.4250000000000003
+    ],
+    "spawn_yaw": 0.22395482120741894,
+    "goal_xy": [
+      15.275,
+      7.425000000000001
+    ],
+    "pair_distance": 11.376401012622578,
+    "spawn_clearance": 0.8,
+    "goal_clearance": 0.6670832032063168,
+    "witness_cells": 346,
+    "witness_length_m": 17.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0011",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      8.275,
+      13.525
+    ],
+    "spawn_yaw": 0.8969567607351028,
+    "goal_xy": [
+      12.775,
+      11.075000000000001
+    ],
+    "pair_distance": 5.123719352189384,
+    "spawn_clearance": 1.1510864433221337,
+    "goal_clearance": 1.4705441169852742,
+    "witness_cells": 270,
+    "witness_length_m": 13.450000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0012",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      7.525,
+      4.625
+    ],
+    "spawn_yaw": -1.3646892290340116,
+    "goal_xy": [
+      12.125,
+      5.325
+    ],
+    "pair_distance": 4.652956049652737,
+    "spawn_clearance": 0.632455532033676,
+    "goal_clearance": 1.3435028842544403,
+    "witness_cells": 207,
+    "witness_length_m": 10.3,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0013",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      2.5250000000000004,
+      2.875
+    ],
+    "spawn_yaw": 1.993063754624603,
+    "goal_xy": [
+      15.275,
+      5.275
+    ],
+    "pair_distance": 12.973916139701227,
+    "spawn_clearance": 0.9500000000000001,
+    "goal_clearance": 1.6985287751463032,
+    "witness_cells": 422,
+    "witness_length_m": 21.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0014",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 46.6,
+    "spawn_xy": [
+      9.825000000000001,
+      1.425
+    ],
+    "spawn_yaw": 1.0583527076649677,
+    "goal_xy": [
+      16.775000000000002,
+      6.375
+    ],
+    "pair_distance": 8.532584602569143,
+    "spawn_clearance": 1.0,
+    "goal_clearance": 0.9300537618869138,
+    "witness_cells": 239,
+    "witness_length_m": 11.9,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0015",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      6.175000000000001,
+      9.925
+    ],
+    "spawn_yaw": -3.116895815648132,
+    "goal_xy": [
+      15.075000000000001,
+      7.425000000000001
+    ],
+    "pair_distance": 9.244457799135652,
+    "spawn_clearance": 3.1800157232315693,
+    "goal_clearance": 0.5656854249492381,
+    "witness_cells": 415,
+    "witness_length_m": 20.700000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0016",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      4.125,
+      10.725000000000001
+    ],
+    "spawn_yaw": -2.8564550155393436,
+    "goal_xy": [
+      13.225000000000001,
+      6.075
+    ],
+    "pair_distance": 10.219222083896604,
+    "spawn_clearance": 1.004987562112089,
+    "goal_clearance": 0.570087712549569,
+    "witness_cells": 434,
+    "witness_length_m": 21.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0017",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      2.975,
+      9.475
+    ],
+    "spawn_yaw": -3.1327796717352814,
+    "goal_xy": [
+      12.325000000000001,
+      10.575000000000001
+    ],
+    "pair_distance": 9.414483522743032,
+    "spawn_clearance": 0.6670832032063168,
+    "goal_clearance": 1.3892443989449805,
+    "witness_cells": 454,
+    "witness_length_m": 22.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0018",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      5.075,
+      6.375
+    ],
+    "spawn_yaw": 0.856614127522942,
+    "goal_xy": [
+      16.075,
+      5.9750000000000005
+    ],
+    "pair_distance": 11.00727032465361,
+    "spawn_clearance": 1.9500000000000002,
+    "goal_clearance": 0.9513148795220223,
+    "witness_cells": 383,
+    "witness_length_m": 19.1,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0019",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      5.9750000000000005,
+      8.675
+    ],
+    "spawn_yaw": -1.1348681488082724,
+    "goal_xy": [
+      16.225,
+      10.625
+    ],
+    "pair_distance": 10.433839178365746,
+    "spawn_clearance": 2.737243138634199,
+    "goal_clearance": 1.0700467279516348,
+    "witness_cells": 377,
+    "witness_length_m": 18.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0020",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 22.5,
+    "spawn_xy": [
+      5.825,
+      8.425
+    ],
+    "spawn_yaw": 2.28787800343095,
+    "goal_xy": [
+      16.775000000000002,
+      8.725
+    ],
+    "pair_distance": 10.954108818155865,
+    "spawn_clearance": 2.557831112485733,
+    "goal_clearance": 1.0965856099730655,
+    "witness_cells": 434,
+    "witness_length_m": 21.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0021",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 79.1,
+    "spawn_xy": [
+      5.7250000000000005,
+      11.725000000000001
+    ],
+    "spawn_yaw": 0.04470215700950986,
+    "goal_xy": [
+      12.425,
+      6.075
+    ],
+    "pair_distance": 8.764274071479052,
+    "spawn_clearance": 2.6,
+    "goal_clearance": 0.7106335201775948,
+    "witness_cells": 406,
+    "witness_length_m": 20.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0022",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      4.125,
+      10.925
+    ],
+    "spawn_yaw": 1.8619523748275304,
+    "goal_xy": [
+      13.825000000000001,
+      10.125
+    ],
+    "pair_distance": 9.732933781753578,
+    "spawn_clearance": 1.0,
+    "goal_clearance": 1.1629703349613008,
+    "witness_cells": 381,
+    "witness_length_m": 19.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0023",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      8.925,
+      3.725
+    ],
+    "spawn_yaw": 1.468284573041009,
+    "goal_xy": [
+      14.675,
+      5.175000000000001
+    ],
+    "pair_distance": 5.9300084316972095,
+    "spawn_clearance": 0.8500000000000001,
+    "goal_clearance": 1.929378138157474,
+    "witness_cells": 209,
+    "witness_length_m": 10.4,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0024",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      5.125,
+      1.125
+    ],
+    "spawn_yaw": -0.06380758221700367,
+    "goal_xy": [
+      12.775,
+      8.975
+    ],
+    "pair_distance": 10.961067466264407,
+    "spawn_clearance": 0.651920240520265,
+    "goal_clearance": 0.7905694150420949,
+    "witness_cells": 385,
+    "witness_length_m": 19.200000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0025",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      8.625,
+      12.975000000000001
+    ],
+    "spawn_yaw": 0.8275905081595605,
+    "goal_xy": [
+      13.475000000000001,
+      6.075
+    ],
+    "pair_distance": 8.434008536870238,
+    "spawn_clearance": 0.9178779875342911,
+    "goal_clearance": 0.65,
+    "witness_cells": 364,
+    "witness_length_m": 18.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0026",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      5.2250000000000005,
+      8.175
+    ],
+    "spawn_yaw": -1.289277309341696,
+    "goal_xy": [
+      15.925,
+      5.425000000000001
+    ],
+    "pair_distance": 11.047737324900515,
+    "spawn_clearance": 1.9500000000000002,
+    "goal_clearance": 1.2349089035228469,
+    "witness_cells": 402,
+    "witness_length_m": 20.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0027",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      1.425,
+      6.525
+    ],
+    "spawn_yaw": 2.8231191845020875,
+    "goal_xy": [
+      14.725000000000001,
+      11.225000000000001
+    ],
+    "pair_distance": 14.106027080648897,
+    "spawn_clearance": 0.8602325267042628,
+    "goal_clearance": 1.960229578391266,
+    "witness_cells": 483,
+    "witness_length_m": 24.1,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0028",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      6.2250000000000005,
+      12.975000000000001
+    ],
+    "spawn_yaw": -2.9461810294903934,
+    "goal_xy": [
+      12.175,
+      9.825000000000001
+    ],
+    "pair_distance": 6.732384421584971,
+    "spawn_clearance": 2.5004999500099974,
+    "goal_clearance": 0.97082439194738,
+    "witness_cells": 337,
+    "witness_length_m": 16.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0029",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      9.375,
+      3.4250000000000003
+    ],
+    "spawn_yaw": 1.211493977449444,
+    "goal_xy": [
+      12.425,
+      5.525
+    ],
+    "pair_distance": 3.7030392922571056,
+    "spawn_clearance": 0.651920240520265,
+    "goal_clearance": 1.1884864324004714,
+    "witness_cells": 158,
+    "witness_length_m": 7.8500000000000005,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0030",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      4.025,
+      14.775
+    ],
+    "spawn_yaw": 0.992451151664107,
+    "goal_xy": [
+      16.375,
+      9.675
+    ],
+    "pair_distance": 13.361605442460872,
+    "spawn_clearance": 0.7000000000000001,
+    "goal_clearance": 1.2093386622447824,
+    "witness_cells": 354,
+    "witness_length_m": 17.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "B"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0031",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      3.725,
+      12.475000000000001
+    ],
+    "spawn_yaw": 0.3703318569372982,
+    "goal_xy": [
+      12.375,
+      6.125
+    ],
+    "pair_distance": 10.730563824888234,
+    "spawn_clearance": 0.6000000000000001,
+    "goal_clearance": 0.7071067811865476,
+    "witness_cells": 461,
+    "witness_length_m": 23.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0032",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      7.825,
+      12.625
+    ],
+    "spawn_yaw": 3.071669521999233,
+    "goal_xy": [
+      16.725,
+      8.975
+    ],
+    "pair_distance": 9.619381476997367,
+    "spawn_clearance": 1.788854381999832,
+    "goal_clearance": 1.25,
+    "witness_cells": 304,
+    "witness_length_m": 15.15,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0033",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      2.075,
+      4.925000000000001
+    ],
+    "spawn_yaw": -0.5481955247157799,
+    "goal_xy": [
+      15.775,
+      11.475000000000001
+    ],
+    "pair_distance": 15.185272470390514,
+    "spawn_clearance": 1.4866068747318506,
+    "goal_clearance": 1.0111874208078342,
+    "witness_cells": 504,
+    "witness_length_m": 25.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0034",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      2.6750000000000003,
+      5.325
+    ],
+    "spawn_yaw": -2.324800961893555,
+    "goal_xy": [
+      12.075000000000001,
+      5.275
+    ],
+    "pair_distance": 9.400132977782814,
+    "spawn_clearance": 1.2041594578792296,
+    "goal_clearance": 1.2727922061357857,
+    "witness_cells": 316,
+    "witness_length_m": 15.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0035",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      1.075,
+      6.125
+    ],
+    "spawn_yaw": 1.9315157036935888,
+    "goal_xy": [
+      14.825000000000001,
+      5.275
+    ],
+    "pair_distance": 13.776247674893192,
+    "spawn_clearance": 1.0,
+    "goal_clearance": 1.9300259065618783,
+    "witness_cells": 419,
+    "witness_length_m": 20.900000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0036",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      7.775,
+      9.975000000000001
+    ],
+    "spawn_yaw": -1.1362584616322233,
+    "goal_xy": [
+      12.675,
+      9.875
+    ],
+    "pair_distance": 4.901020301937139,
+    "spawn_clearance": 1.7902513789968157,
+    "goal_clearance": 1.2206555615733703,
+    "witness_cells": 355,
+    "witness_length_m": 17.7,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0037",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      3.725,
+      10.325000000000001
+    ],
+    "spawn_yaw": -1.724468602641515,
+    "goal_xy": [
+      16.725,
+      8.575000000000001
+    ],
+    "pair_distance": 13.117259622344907,
+    "spawn_clearance": 0.7810249675906654,
+    "goal_clearance": 0.9604686356149273,
+    "witness_cells": 440,
+    "witness_length_m": 21.950000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0038",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      7.525,
+      8.825000000000001
+    ],
+    "spawn_yaw": -2.542114799382105,
+    "goal_xy": [
+      15.175,
+      7.575
+    ],
+    "pair_distance": 7.751451476981586,
+    "spawn_clearance": 1.6500000000000001,
+    "goal_clearance": 0.5315072906367325,
+    "witness_cells": 397,
+    "witness_length_m": 19.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0039",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      4.525,
+      2.325
+    ],
+    "spawn_yaw": 0.12641541980465432,
+    "goal_xy": [
+      16.075,
+      8.975
+    ],
+    "pair_distance": 13.327602935261838,
+    "spawn_clearance": 0.6800735254367722,
+    "goal_clearance": 0.75,
+    "witness_cells": 411,
+    "witness_length_m": 20.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261129",
+    "scenario": "left_to_center_0040",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      9.575000000000001,
+      1.5250000000000001
+    ],
+    "spawn_yaw": -0.6239490181132705,
+    "goal_xy": [
+      15.575000000000001,
+      4.675
+    ],
+    "pair_distance": 6.77661419884591,
+    "spawn_clearance": 0.75,
+    "goal_clearance": 1.0977249200050074,
+    "witness_cells": 184,
+    "witness_length_m": 9.15,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0001",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      20.325000000000003,
+      8.925
+    ],
+    "spawn_yaw": 0.5281716608868674,
+    "goal_xy": [
+      12.175,
+      10.275
+    ],
+    "pair_distance": 8.261053201620241,
+    "spawn_clearance": 1.5402921800749363,
+    "goal_clearance": 1.4142135623730951,
+    "witness_cells": 331,
+    "witness_length_m": 16.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0002",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      23.325000000000003,
+      14.525
+    ],
+    "spawn_yaw": 2.3752221787540337,
+    "goal_xy": [
+      15.175,
+      6.425000000000001
+    ],
+    "pair_distance": 11.490539586981981,
+    "spawn_clearance": 0.9500000000000001,
+    "goal_clearance": 0.9861541461658011,
+    "witness_cells": 372,
+    "witness_length_m": 18.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0003",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      25.875,
+      11.725000000000001
+    ],
+    "spawn_yaw": 1.417834439330826,
+    "goal_xy": [
+      12.225000000000001,
+      10.675
+    ],
+    "pair_distance": 13.69032505092556,
+    "spawn_clearance": 1.35,
+    "goal_clearance": 1.252996408614167,
+    "witness_cells": 413,
+    "witness_length_m": 20.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0004",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      23.825000000000003,
+      8.375
+    ],
+    "spawn_yaw": -1.1808996866063226,
+    "goal_xy": [
+      16.975,
+      10.075000000000001
+    ],
+    "pair_distance": 7.057797106746554,
+    "spawn_clearance": 0.9013878188659974,
+    "goal_clearance": 0.9486832980505139,
+    "witness_cells": 344,
+    "witness_length_m": 17.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0005",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "spawn_xy": [
+      26.325000000000003,
+      15.425
+    ],
+    "spawn_yaw": -2.5216192582978953,
+    "goal_xy": [
+      13.925,
+      9.725000000000001
+    ],
+    "pair_distance": 13.647344063956183,
+    "spawn_clearance": 0.55,
+    "goal_clearance": 0.7632168761236874,
+    "witness_cells": 481,
+    "witness_length_m": 24.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0006",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      26.675,
+      9.075000000000001
+    ],
+    "spawn_yaw": -0.9902577229698886,
+    "goal_xy": [
+      16.075,
+      9.375
+    ],
+    "pair_distance": 10.604244433244645,
+    "spawn_clearance": 0.651920240520265,
+    "goal_clearance": 0.8077747210701756,
+    "witness_cells": 395,
+    "witness_length_m": 19.700000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0007",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      20.525000000000002,
+      9.675
+    ],
+    "spawn_yaw": -1.4769620893649757,
+    "goal_xy": [
+      13.075000000000001,
+      5.9750000000000005
+    ],
+    "pair_distance": 8.31820293092204,
+    "spawn_clearance": 1.700735135169495,
+    "goal_clearance": 0.65,
+    "witness_cells": 388,
+    "witness_length_m": 19.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0008",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "spawn_xy": [
+      22.625,
+      8.575000000000001
+    ],
+    "spawn_yaw": 0.44791240116042186,
+    "goal_xy": [
+      12.625,
+      4.775
+    ],
+    "pair_distance": 10.697663296253065,
+    "spawn_clearance": 2.1148285982556603,
+    "goal_clearance": 1.4705441169852742,
+    "witness_cells": 389,
+    "witness_length_m": 19.400000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0009",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "spawn_xy": [
+      22.775000000000002,
+      14.825000000000001
+    ],
+    "spawn_yaw": -1.8782185947899708,
+    "goal_xy": [
+      12.425,
+      10.825000000000001
+    ],
+    "pair_distance": 11.09605785853697,
+    "spawn_clearance": 0.6020797289396148,
+    "goal_clearance": 1.3435028842544403,
+    "witness_cells": 352,
+    "witness_length_m": 17.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0010",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "spawn_xy": [
+      21.075000000000003,
+      8.775
+    ],
+    "spawn_yaw": -1.8720195301853142,
+    "goal_xy": [
+      12.225000000000001,
+      6.4750000000000005
+    ],
+    "pair_distance": 9.143987095353975,
+    "spawn_clearance": 2.2588713996153036,
+    "goal_clearance": 0.570087712549569,
+    "witness_cells": 404,
+    "witness_length_m": 20.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0011",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      21.975,
+      14.425
+    ],
+    "spawn_yaw": -1.8843811102812962,
+    "goal_xy": [
+      13.575000000000001,
+      9.625
+    ],
+    "pair_distance": 9.67470929795826,
+    "spawn_clearance": 0.9500000000000001,
+    "goal_clearance": 0.9192388155425117,
+    "witness_cells": 361,
+    "witness_length_m": 18.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0012",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      22.575000000000003,
+      8.725
+    ],
+    "spawn_yaw": -1.518275326313836,
+    "goal_xy": [
+      14.125,
+      10.675
+    ],
+    "pair_distance": 8.67208164168212,
+    "spawn_clearance": 2.186892772862904,
+    "goal_clearance": 1.5660459763365826,
+    "witness_cells": 333,
+    "witness_length_m": 16.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0013",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      20.775000000000002,
+      8.825000000000001
+    ],
+    "spawn_yaw": -1.414953533285368,
+    "goal_xy": [
+      15.375,
+      6.825
+    ],
+    "pair_distance": 5.75847201955519,
+    "spawn_clearance": 1.96596032513375,
+    "goal_clearance": 0.6576473218982953,
+    "witness_cells": 347,
+    "witness_length_m": 17.3,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0014",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      23.675,
+      13.575000000000001
+    ],
+    "spawn_yaw": 0.7820194069032129,
+    "goal_xy": [
+      13.675,
+      10.875
+    ],
+    "pair_distance": 10.358088626768938,
+    "spawn_clearance": 0.65,
+    "goal_clearance": 1.9039432764659772,
+    "witness_cells": 301,
+    "witness_length_m": 15.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0015",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      26.325000000000003,
+      9.525
+    ],
+    "spawn_yaw": -0.32243943140471654,
+    "goal_xy": [
+      15.925,
+      8.575000000000001
+    ],
+    "pair_distance": 10.443299287102713,
+    "spawn_clearance": 0.8602325267042628,
+    "goal_clearance": 0.6020797289396148,
+    "witness_cells": 398,
+    "witness_length_m": 19.85,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0016",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "RUNNER_RETURNCODE_1",
+    "spawn_xy": [
+      26.125,
+      11.475000000000001
+    ],
+    "spawn_yaw": -1.3572041995115711,
+    "goal_xy": [
+      15.925,
+      10.425
+    ],
+    "pair_distance": 10.25390169642756,
+    "spawn_clearance": 1.6,
+    "goal_clearance": 1.4008925726121901,
+    "witness_cells": 344,
+    "witness_length_m": 17.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0017",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      22.725,
+      9.125
+    ],
+    "spawn_yaw": -2.804578387629615,
+    "goal_xy": [
+      13.575000000000001,
+      6.075
+    ],
+    "pair_distance": 9.644946863513557,
+    "spawn_clearance": 2.1540659228538015,
+    "goal_clearance": 0.6800735254367722,
+    "witness_cells": 431,
+    "witness_length_m": 21.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0018",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      19.575000000000003,
+      10.475000000000001
+    ],
+    "spawn_yaw": -0.5309298734812615,
+    "goal_xy": [
+      16.075,
+      9.775
+    ],
+    "pair_distance": 3.569313659514953,
+    "spawn_clearance": 1.4534441853748634,
+    "goal_clearance": 1.0259142264341596,
+    "witness_cells": 217,
+    "witness_length_m": 10.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0019",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      26.925,
+      12.675
+    ],
+    "spawn_yaw": -2.201431393160088,
+    "goal_xy": [
+      15.675,
+      4.875
+    ],
+    "pair_distance": 13.689503278059435,
+    "spawn_clearance": 0.5315072906367325,
+    "goal_clearance": 1.1335784048754636,
+    "witness_cells": 502,
+    "witness_length_m": 25.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0020",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.075000000000003,
+      9.475
+    ],
+    "spawn_yaw": 2.12051634735551,
+    "goal_xy": [
+      12.725000000000001,
+      10.575000000000001
+    ],
+    "pair_distance": 7.431857103039591,
+    "spawn_clearance": 1.5041608956491324,
+    "goal_clearance": 1.732772345116346,
+    "witness_cells": 298,
+    "witness_length_m": 14.850000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0021",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      27.275000000000002,
+      12.375
+    ],
+    "spawn_yaw": -3.116891494701839,
+    "goal_xy": [
+      12.175,
+      10.775
+    ],
+    "pair_distance": 15.184531602917492,
+    "spawn_clearance": 0.7000000000000001,
+    "goal_clearance": 1.1629703349613008,
+    "witness_cells": 453,
+    "witness_length_m": 22.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0022",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      21.675,
+      8.725
+    ],
+    "spawn_yaw": 1.4248220432468752,
+    "goal_xy": [
+      14.925,
+      10.925
+    ],
+    "pair_distance": 7.099471811339208,
+    "spawn_clearance": 2.5,
+    "goal_clearance": 1.6500000000000001,
+    "witness_cells": 294,
+    "witness_length_m": 14.65,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0023",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      26.275000000000002,
+      10.825000000000001
+    ],
+    "spawn_yaw": 0.7696772774269385,
+    "goal_xy": [
+      12.375,
+      5.125
+    ],
+    "pair_distance": 15.023315213360867,
+    "spawn_clearance": 1.75,
+    "goal_clearance": 1.4008925726121901,
+    "witness_cells": 511,
+    "witness_length_m": 25.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0024",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      25.525000000000002,
+      13.175
+    ],
+    "spawn_yaw": -1.8117061834453578,
+    "goal_xy": [
+      15.875,
+      8.825000000000001
+    ],
+    "pair_distance": 10.585131080907786,
+    "spawn_clearance": 1.0,
+    "goal_clearance": 0.55,
+    "witness_cells": 399,
+    "witness_length_m": 19.900000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0025",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      26.775000000000002,
+      10.525
+    ],
+    "spawn_yaw": 2.0394824930038284,
+    "goal_xy": [
+      16.975,
+      6.425000000000001
+    ],
+    "pair_distance": 10.623088063270492,
+    "spawn_clearance": 1.25,
+    "goal_clearance": 0.95524865872714,
+    "witness_cells": 433,
+    "witness_length_m": 21.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0026",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      25.775000000000002,
+      12.575000000000001
+    ],
+    "spawn_yaw": 0.11588367639853336,
+    "goal_xy": [
+      16.075,
+      10.925
+    ],
+    "pair_distance": 9.839334327077216,
+    "spawn_clearance": 1.25,
+    "goal_clearance": 0.9604686356149273,
+    "witness_cells": 346,
+    "witness_length_m": 17.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0027",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      22.675,
+      8.975
+    ],
+    "spawn_yaw": -1.9904805099291212,
+    "goal_xy": [
+      13.475000000000001,
+      9.775
+    ],
+    "pair_distance": 9.234717104492155,
+    "spawn_clearance": 2.150581316760657,
+    "goal_clearance": 1.0965856099730655,
+    "witness_cells": 361,
+    "witness_length_m": 18.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0028",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      23.025000000000002,
+      8.475
+    ],
+    "spawn_yaw": -2.2981847387706313,
+    "goal_xy": [
+      12.725000000000001,
+      9.325000000000001
+    ],
+    "pair_distance": 10.335013304297195,
+    "spawn_clearance": 1.7066048165876013,
+    "goal_clearance": 0.8746427842267951,
+    "witness_cells": 402,
+    "witness_length_m": 20.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0029",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      20.725,
+      12.275
+    ],
+    "spawn_yaw": -3.0124524515079267,
+    "goal_xy": [
+      15.375,
+      6.125
+    ],
+    "pair_distance": 8.151380251221262,
+    "spawn_clearance": 0.8276472678623424,
+    "goal_clearance": 1.0307764064044151,
+    "witness_cells": 291,
+    "witness_length_m": 14.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0030",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      19.375,
+      11.975000000000001
+    ],
+    "spawn_yaw": 1.23006792610464,
+    "goal_xy": [
+      15.875,
+      11.275
+    ],
+    "pair_distance": 3.5693136595149495,
+    "spawn_clearance": 1.0688779163215976,
+    "goal_clearance": 0.9656603957913984,
+    "witness_cells": 157,
+    "witness_length_m": 7.800000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0031",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      23.525000000000002,
+      8.575000000000001
+    ],
+    "spawn_yaw": -0.05435078035837293,
+    "goal_xy": [
+      16.025000000000002,
+      9.275
+    ],
+    "pair_distance": 7.532595834106593,
+    "spawn_clearance": 1.2257650672131264,
+    "goal_clearance": 0.7280109889280518,
+    "witness_cells": 345,
+    "witness_length_m": 17.2,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0032",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      27.025000000000002,
+      9.725000000000001
+    ],
+    "spawn_yaw": 1.6416223672061916,
+    "goal_xy": [
+      14.775,
+      5.375
+    ],
+    "pair_distance": 12.999423064120963,
+    "spawn_clearance": 1.0,
+    "goal_clearance": 1.8200274723201297,
+    "witness_cells": 495,
+    "witness_length_m": 24.700000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0033",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      24.675,
+      9.425
+    ],
+    "spawn_yaw": 3.0548328807499674,
+    "goal_xy": [
+      13.075000000000001,
+      5.325
+    ],
+    "pair_distance": 12.303251602726817,
+    "spawn_clearance": 0.7632168761236874,
+    "goal_clearance": 1.3,
+    "witness_cells": 455,
+    "witness_length_m": 22.700000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0034",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 59.1,
+    "spawn_xy": [
+      19.525000000000002,
+      9.625
+    ],
+    "spawn_yaw": -0.1107546766442078,
+    "goal_xy": [
+      13.125,
+      6.075
+    ],
+    "pair_distance": 7.3186405841522255,
+    "spawn_clearance": 1.0594810050208545,
+    "goal_clearance": 0.552268050859363,
+    "witness_cells": 366,
+    "witness_length_m": 18.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0035",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      22.425,
+      14.275
+    ],
+    "spawn_yaw": 0.3916659248028642,
+    "goal_xy": [
+      13.575000000000001,
+      5.025
+    ],
+    "pair_distance": 12.801757691817167,
+    "spawn_clearance": 0.9,
+    "goal_clearance": 1.6763054614240211,
+    "witness_cells": 441,
+    "witness_length_m": 22.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0036",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      21.975,
+      9.475
+    ],
+    "spawn_yaw": 1.884447024514449,
+    "goal_xy": [
+      16.775000000000002,
+      5.625
+    ],
+    "pair_distance": 6.47012364642284,
+    "spawn_clearance": 1.7613914953808536,
+    "goal_clearance": 0.6726812023536856,
+    "witness_cells": 370,
+    "witness_length_m": 18.45,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0037",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      25.925,
+      10.725000000000001
+    ],
+    "spawn_yaw": -1.1147873517789928,
+    "goal_xy": [
+      14.025,
+      5.925000000000001
+    ],
+    "pair_distance": 12.831601614763452,
+    "spawn_clearance": 1.588238017426859,
+    "goal_clearance": 0.9617692030835672,
+    "witness_cells": 457,
+    "witness_length_m": 22.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0038",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      24.975,
+      10.675
+    ],
+    "spawn_yaw": -0.35345207589448524,
+    "goal_xy": [
+      15.375,
+      11.475000000000001
+    ],
+    "pair_distance": 9.633275663033837,
+    "spawn_clearance": 0.9178779875342911,
+    "goal_clearance": 1.4080127840328724,
+    "witness_cells": 301,
+    "witness_length_m": 15.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0039",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      25.725,
+      11.375
+    ],
+    "spawn_yaw": 1.8036619176574593,
+    "goal_xy": [
+      16.975,
+      7.425000000000001
+    ],
+    "pair_distance": 9.600260413134635,
+    "spawn_clearance": 1.2041594578792296,
+    "goal_clearance": 1.0,
+    "witness_cells": 397,
+    "witness_length_m": 19.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_upper_to_center_0040",
+    "group": "right_upper_to_center",
+    "intended_hole": "A",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      21.125,
+      10.075000000000001
+    ],
+    "spawn_yaw": -1.1537271322337068,
+    "goal_xy": [
+      13.225000000000001,
+      4.875
+    ],
+    "pair_distance": 9.457801012920498,
+    "spawn_clearance": 1.1543396380615196,
+    "goal_clearance": 1.7564168070250297,
+    "witness_cells": 391,
+    "witness_length_m": 19.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0001",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      22.775000000000002,
+      1.2750000000000001
+    ],
+    "spawn_yaw": 2.6186403331996253,
+    "goal_xy": [
+      12.025,
+      6.125
+    ],
+    "pair_distance": 11.793430374577197,
+    "spawn_clearance": 1.25,
+    "goal_clearance": 0.95524865872714,
+    "witness_cells": 323,
+    "witness_length_m": 16.1,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0002",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      26.325000000000003,
+      6.125
+    ],
+    "spawn_yaw": 1.7190789765883512,
+    "goal_xy": [
+      14.475000000000001,
+      6.275
+    ],
+    "pair_distance": 11.85094932906221,
+    "spawn_clearance": 0.8,
+    "goal_clearance": 0.95524865872714,
+    "witness_cells": 469,
+    "witness_length_m": 23.400000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0003",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      22.475,
+      1.475
+    ],
+    "spawn_yaw": -1.889017334666546,
+    "goal_xy": [
+      15.675,
+      6.2250000000000005
+    ],
+    "pair_distance": 8.29472724084403,
+    "spawn_clearance": 1.4500000000000002,
+    "goal_clearance": 0.7826237921249265,
+    "witness_cells": 380,
+    "witness_length_m": 18.95,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0004",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.725,
+      3.825
+    ],
+    "spawn_yaw": 1.4633355390312497,
+    "goal_xy": [
+      15.475000000000001,
+      6.525
+    ],
+    "pair_distance": 5.903600596246328,
+    "spawn_clearance": 2.5387004549572207,
+    "goal_clearance": 0.6800735254367722,
+    "witness_cells": 336,
+    "witness_length_m": 16.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0005",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      22.875,
+      3.825
+    ],
+    "spawn_yaw": -1.4422204515858676,
+    "goal_xy": [
+      16.625,
+      10.375
+    ],
+    "pair_distance": 9.053452380169677,
+    "spawn_clearance": 2.0,
+    "goal_clearance": 1.1067971810589328,
+    "witness_cells": 403,
+    "witness_length_m": 20.1,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0006",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      23.925,
+      6.925000000000001
+    ],
+    "spawn_yaw": -1.78747763535465,
+    "goal_xy": [
+      14.675,
+      9.875
+    ],
+    "pair_distance": 9.709016428042544,
+    "spawn_clearance": 1.0307764064044151,
+    "goal_clearance": 0.65,
+    "witness_cells": 401,
+    "witness_length_m": 20.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0007",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      23.925,
+      5.425000000000001
+    ],
+    "spawn_yaw": -2.751888121112491,
+    "goal_xy": [
+      12.625,
+      5.025
+    ],
+    "pair_distance": 11.30707742964556,
+    "spawn_clearance": 1.0124228365658294,
+    "goal_clearance": 1.565247584249853,
+    "witness_cells": 357,
+    "witness_length_m": 17.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0008",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      22.275000000000002,
+      3.6750000000000003
+    ],
+    "spawn_yaw": 0.03535402512355157,
+    "goal_xy": [
+      16.375,
+      10.925
+    ],
+    "pair_distance": 9.347325820789603,
+    "spawn_clearance": 2.6,
+    "goal_clearance": 0.7433034373659253,
+    "witness_cells": 378,
+    "witness_length_m": 18.85,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0009",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      23.675,
+      1.5750000000000002
+    ],
+    "spawn_yaw": -2.9997437166007255,
+    "goal_xy": [
+      16.625,
+      9.825000000000001
+    ],
+    "pair_distance": 10.851958348611554,
+    "spawn_clearance": 1.2000000000000002,
+    "goal_clearance": 1.2509996003196804,
+    "witness_cells": 475,
+    "witness_length_m": 23.700000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0010",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      23.975,
+      5.775
+    ],
+    "spawn_yaw": -2.8854807028910217,
+    "goal_xy": [
+      16.675,
+      9.475
+    ],
+    "pair_distance": 8.18413098624405,
+    "spawn_clearance": 1.140175425099138,
+    "goal_clearance": 1.2010412149464313,
+    "witness_cells": 405,
+    "witness_length_m": 20.200000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0011",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.225,
+      1.175
+    ],
+    "spawn_yaw": 2.739151915243971,
+    "goal_xy": [
+      16.025000000000002,
+      9.825000000000001
+    ],
+    "pair_distance": 9.615742301039479,
+    "spawn_clearance": 1.1500000000000001,
+    "goal_clearance": 1.0259142264341596,
+    "witness_cells": 416,
+    "witness_length_m": 20.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0012",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      22.725,
+      1.375
+    ],
+    "spawn_yaw": 1.2862718618141287,
+    "goal_xy": [
+      13.125,
+      5.675000000000001
+    ],
+    "pair_distance": 10.519030373565808,
+    "spawn_clearance": 1.35,
+    "goal_clearance": 0.9513148795220223,
+    "witness_cells": 325,
+    "witness_length_m": 16.2,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0013",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      20.825000000000003,
+      4.7250000000000005
+    ],
+    "spawn_yaw": 1.9486467194236274,
+    "goal_xy": [
+      13.725000000000001,
+      4.9750000000000005
+    ],
+    "pair_distance": 7.10440004504251,
+    "spawn_clearance": 2.9702693480558295,
+    "goal_clearance": 1.772004514666935,
+    "witness_cells": 290,
+    "witness_length_m": 14.450000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0014",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.325000000000003,
+      2.1750000000000003
+    ],
+    "spawn_yaw": 0.2659647044740536,
+    "goal_xy": [
+      12.525,
+      9.375
+    ],
+    "pair_distance": 10.615083607772481,
+    "spawn_clearance": 1.7677669529663689,
+    "goal_clearance": 0.7433034373659253,
+    "witness_cells": 377,
+    "witness_length_m": 18.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0015",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      24.075000000000003,
+      7.625
+    ],
+    "spawn_yaw": 1.7855106886305245,
+    "goal_xy": [
+      13.475000000000001,
+      9.225
+    ],
+    "pair_distance": 10.72007462660592,
+    "spawn_clearance": 0.65,
+    "goal_clearance": 0.7071067811865476,
+    "witness_cells": 427,
+    "witness_length_m": 21.3,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0016",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 87.1,
+    "spawn_xy": [
+      20.625,
+      2.4250000000000003
+    ],
+    "spawn_yaw": 0.22229493426164337,
+    "goal_xy": [
+      16.625,
+      6.425000000000001
+    ],
+    "pair_distance": 5.656854249492381,
+    "spawn_clearance": 2.0500000000000003,
+    "goal_clearance": 0.7810249675906654,
+    "witness_cells": 347,
+    "witness_length_m": 17.3,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0017",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      22.125,
+      1.0250000000000001
+    ],
+    "spawn_yaw": -0.46094459947095023,
+    "goal_xy": [
+      12.975000000000001,
+      11.325000000000001
+    ],
+    "pair_distance": 13.777245733454855,
+    "spawn_clearance": 1.0,
+    "goal_clearance": 1.49164338901763,
+    "witness_cells": 446,
+    "witness_length_m": 22.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0018",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      24.025000000000002,
+      3.725
+    ],
+    "spawn_yaw": 2.0299398262700015,
+    "goal_xy": [
+      16.025000000000002,
+      5.925000000000001
+    ],
+    "pair_distance": 8.296987405076615,
+    "spawn_clearance": 0.8500000000000001,
+    "goal_clearance": 1.0,
+    "witness_cells": 399,
+    "witness_length_m": 19.900000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0019",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 114.1,
+    "spawn_xy": [
+      21.875,
+      3.075
+    ],
+    "spawn_yaw": -1.337069618529484,
+    "goal_xy": [
+      12.175,
+      10.625
+    ],
+    "pair_distance": 12.291968922837382,
+    "spawn_clearance": 3.0,
+    "goal_clearance": 1.2349089035228469,
+    "witness_cells": 414,
+    "witness_length_m": 20.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0020",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      21.525000000000002,
+      5.9750000000000005
+    ],
+    "spawn_yaw": 0.14971278281872458,
+    "goal_xy": [
+      13.475000000000001,
+      9.775
+    ],
+    "pair_distance": 8.901825655448437,
+    "spawn_clearance": 2.9154759474226504,
+    "goal_clearance": 1.0965856099730655,
+    "witness_cells": 398,
+    "witness_length_m": 19.85,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0021",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      22.925,
+      7.425000000000001
+    ],
+    "spawn_yaw": 0.9153355443153766,
+    "goal_xy": [
+      15.975000000000001,
+      9.875
+    ],
+    "pair_distance": 7.369192628775556,
+    "spawn_clearance": 1.8062391868188443,
+    "goal_clearance": 1.0259142264341596,
+    "witness_cells": 345,
+    "witness_length_m": 17.2,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0022",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      21.525000000000002,
+      7.775
+    ],
+    "spawn_yaw": 1.9781311630418106,
+    "goal_xy": [
+      14.025,
+      6.075
+    ],
+    "pair_distance": 7.690253571892153,
+    "spawn_clearance": 2.7,
+    "goal_clearance": 0.8276472678623424,
+    "witness_cells": 393,
+    "witness_length_m": 19.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0023",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      23.425,
+      6.4750000000000005
+    ],
+    "spawn_yaw": 2.1665645182439386,
+    "goal_xy": [
+      13.475000000000001,
+      11.075000000000001
+    ],
+    "pair_distance": 10.961865717112211,
+    "spawn_clearance": 1.680773631397161,
+    "goal_clearance": 2.0402205763103165,
+    "witness_cells": 400,
+    "witness_length_m": 19.950000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0024",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      20.125,
+      2.725
+    ],
+    "spawn_yaw": 0.6633580030618114,
+    "goal_xy": [
+      16.175,
+      6.375
+    ],
+    "pair_distance": 5.378196723809942,
+    "spawn_clearance": 1.5700318468107584,
+    "goal_clearance": 0.570087712549569,
+    "witness_cells": 321,
+    "witness_length_m": 16.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0025",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      22.925,
+      3.4250000000000003
+    ],
+    "spawn_yaw": 2.2573360840474095,
+    "goal_xy": [
+      16.425,
+      8.575000000000001
+    ],
+    "pair_distance": 8.292918665946267,
+    "spawn_clearance": 1.9500000000000002,
+    "goal_clearance": 0.75,
+    "witness_cells": 432,
+    "witness_length_m": 21.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0026",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      21.525000000000002,
+      7.9750000000000005
+    ],
+    "spawn_yaw": 0.1550572107286472,
+    "goal_xy": [
+      16.725,
+      7.4750000000000005
+    ],
+    "pair_distance": 4.825971404805462,
+    "spawn_clearance": 2.7,
+    "goal_clearance": 0.75,
+    "witness_cells": 353,
+    "witness_length_m": 17.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0027",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      19.525000000000002,
+      1.175
+    ],
+    "spawn_yaw": 2.145542724508105,
+    "goal_xy": [
+      15.775,
+      10.725000000000001
+    ],
+    "pair_distance": 10.259873293564596,
+    "spawn_clearance": 1.1500000000000001,
+    "goal_clearance": 1.3200378782444087,
+    "witness_cells": 389,
+    "witness_length_m": 19.400000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0028",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 114.1,
+    "spawn_xy": [
+      27.375,
+      6.175000000000001
+    ],
+    "spawn_yaw": -3.0907258459454474,
+    "goal_xy": [
+      14.775,
+      6.275
+    ],
+    "pair_distance": 12.600396819148196,
+    "spawn_clearance": 0.65,
+    "goal_clearance": 1.1672617529928753,
+    "witness_cells": 497,
+    "witness_length_m": 24.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0029",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.975,
+      2.7750000000000004
+    ],
+    "spawn_yaw": -0.10427598102301294,
+    "goal_xy": [
+      16.525000000000002,
+      8.775
+    ],
+    "pair_distance": 7.470107094279171,
+    "spawn_clearance": 2.4186773244895647,
+    "goal_clearance": 0.97082439194738,
+    "witness_cells": 392,
+    "witness_length_m": 19.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0030",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      26.175,
+      6.025
+    ],
+    "spawn_yaw": -1.2755313736313365,
+    "goal_xy": [
+      15.975000000000001,
+      9.725000000000001
+    ],
+    "pair_distance": 10.850345616615169,
+    "spawn_clearance": 0.7000000000000001,
+    "goal_clearance": 0.9192388155425117,
+    "witness_cells": 441,
+    "witness_length_m": 22.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0031",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      19.275000000000002,
+      4.425
+    ],
+    "spawn_yaw": 1.8873704083777136,
+    "goal_xy": [
+      15.875,
+      10.925
+    ],
+    "pair_distance": 7.335529974037324,
+    "spawn_clearance": 1.913765920900464,
+    "goal_clearance": 1.1236102527122116,
+    "witness_cells": 313,
+    "witness_length_m": 15.600000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0032",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      22.425,
+      5.675000000000001
+    ],
+    "spawn_yaw": -1.454896014409756,
+    "goal_xy": [
+      12.975000000000001,
+      9.525
+    ],
+    "pair_distance": 10.204165815979275,
+    "spawn_clearance": 2.522399651125888,
+    "goal_clearance": 1.1926860441876563,
+    "witness_cells": 437,
+    "witness_length_m": 21.8,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0033",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      24.175,
+      5.625
+    ],
+    "spawn_yaw": -0.17842694974006035,
+    "goal_xy": [
+      16.725,
+      9.525
+    ],
+    "pair_distance": 8.40907248155229,
+    "spawn_clearance": 0.890224690738243,
+    "goal_clearance": 1.1500000000000001,
+    "witness_cells": 412,
+    "witness_length_m": 20.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0034",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      20.625,
+      7.275
+    ],
+    "spawn_yaw": -2.3025724274717727,
+    "goal_xy": [
+      15.325000000000001,
+      10.025
+    ],
+    "pair_distance": 5.970971445250763,
+    "spawn_clearance": 1.8,
+    "goal_clearance": 0.7762087348130012,
+    "witness_cells": 312,
+    "witness_length_m": 15.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0035",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      22.125,
+      7.575
+    ],
+    "spawn_yaw": -0.30695000319907084,
+    "goal_xy": [
+      13.825000000000001,
+      11.025
+    ],
+    "pair_distance": 8.988464829991825,
+    "spawn_clearance": 2.6,
+    "goal_clearance": 1.9924858845171276,
+    "witness_cells": 346,
+    "witness_length_m": 17.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0036",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      23.675,
+      1.475
+    ],
+    "spawn_yaw": 1.3585900556295902,
+    "goal_xy": [
+      14.475000000000001,
+      5.2250000000000005
+    ],
+    "pair_distance": 9.93491318532779,
+    "spawn_clearance": 1.2000000000000002,
+    "goal_clearance": 1.788854381999832,
+    "witness_cells": 360,
+    "witness_length_m": 17.95,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0037",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      23.575000000000003,
+      5.875
+    ],
+    "spawn_yaw": 1.976795719400621,
+    "goal_xy": [
+      16.675,
+      10.725000000000001
+    ],
+    "pair_distance": 8.434008536870238,
+    "spawn_clearance": 1.5264337522473748,
+    "goal_clearance": 0.7615773105863909,
+    "witness_cells": 370,
+    "witness_length_m": 18.45,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0038",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      25.125,
+      6.125
+    ],
+    "spawn_yaw": 2.4699156097043247,
+    "goal_xy": [
+      15.375,
+      6.575
+    ],
+    "pair_distance": 9.760379090998464,
+    "spawn_clearance": 0.8,
+    "goal_clearance": 0.73824115301167,
+    "witness_cells": 469,
+    "witness_length_m": 23.400000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0039",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      23.925,
+      4.675
+    ],
+    "spawn_yaw": 1.5839359190778186,
+    "goal_xy": [
+      13.675,
+      10.975000000000001
+    ],
+    "pair_distance": 12.031313311521732,
+    "spawn_clearance": 0.9500000000000001,
+    "goal_clearance": 1.9962464777677131,
+    "witness_cells": 444,
+    "witness_length_m": 22.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "right_lower_to_center_0040",
+    "group": "right_lower_to_center",
+    "intended_hole": "B",
+    "verdict": "INFRA_INVALID",
+    "primary": "LOCALIZATION_DATA_INVALID",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      21.825000000000003,
+      4.175
+    ],
+    "spawn_yaw": -1.7305300419442171,
+    "goal_xy": [
+      14.925,
+      10.175
+    ],
+    "pair_distance": 9.143850392476905,
+    "spawn_clearance": 3.0500000000000003,
+    "goal_clearance": 0.9,
+    "witness_cells": 403,
+    "witness_length_m": 20.1,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0001",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      1.075,
+      4.025
+    ],
+    "spawn_yaw": -1.2455437763157637,
+    "goal_xy": [
+      15.625,
+      10.775
+    ],
+    "pair_distance": 16.039482535293963,
+    "spawn_clearance": 1.0,
+    "goal_clearance": 1.4150971698084907,
+    "witness_cells": 547,
+    "witness_length_m": 27.3,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0002",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      9.125,
+      10.025
+    ],
+    "spawn_yaw": 1.995131259048236,
+    "goal_xy": [
+      15.675,
+      5.825
+    ],
+    "pair_distance": 7.78090611689924,
+    "spawn_clearance": 0.7106335201775948,
+    "goal_clearance": 1.1543396380615196,
+    "witness_cells": 378,
+    "witness_length_m": 18.85,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0003",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      6.175000000000001,
+      7.2250000000000005
+    ],
+    "spawn_yaw": -1.0124883355971375,
+    "goal_xy": [
+      12.975000000000001,
+      5.075
+    ],
+    "pair_distance": 7.131795005466717,
+    "spawn_clearance": 2.5500000000000003,
+    "goal_clearance": 1.55,
+    "witness_cells": 298,
+    "witness_length_m": 14.850000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0004",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      1.5250000000000001,
+      2.025
+    ],
+    "spawn_yaw": 0.4800052778445405,
+    "goal_xy": [
+      13.875,
+      11.225000000000001
+    ],
+    "pair_distance": 15.400081168617263,
+    "spawn_clearance": 0.6000000000000001,
+    "goal_clearance": 2.15,
+    "witness_cells": 552,
+    "witness_length_m": 27.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0005",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      1.975,
+      2.475
+    ],
+    "spawn_yaw": 1.0762734207419289,
+    "goal_xy": [
+      12.575000000000001,
+      10.525
+    ],
+    "pair_distance": 13.31024041856495,
+    "spawn_clearance": 1.05,
+    "goal_clearance": 1.632482771731451,
+    "witness_cells": 494,
+    "witness_length_m": 24.650000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0006",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      7.9750000000000005,
+      11.775
+    ],
+    "spawn_yaw": -3.0324462586757654,
+    "goal_xy": [
+      13.575000000000001,
+      9.575000000000001
+    ],
+    "pair_distance": 6.016643582596529,
+    "spawn_clearance": 2.193171219946131,
+    "goal_clearance": 0.8845903006477066,
+    "witness_cells": 303,
+    "witness_length_m": 15.100000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0007",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      7.7250000000000005,
+      3.975
+    ],
+    "spawn_yaw": -3.067181463029862,
+    "goal_xy": [
+      16.175,
+      9.975000000000001
+    ],
+    "pair_distance": 10.363517742542829,
+    "spawn_clearance": 0.894427190999916,
+    "goal_clearance": 1.2379418403139948,
+    "witness_cells": 364,
+    "witness_length_m": 18.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0008",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      5.775,
+      11.925
+    ],
+    "spawn_yaw": -0.7840181038207743,
+    "goal_xy": [
+      14.075000000000001,
+      11.475000000000001
+    ],
+    "pair_distance": 8.312189843837784,
+    "spawn_clearance": 2.6500000000000004,
+    "goal_clearance": 1.9000000000000001,
+    "witness_cells": 296,
+    "witness_length_m": 14.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0009",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      7.7250000000000005,
+      13.525
+    ],
+    "spawn_yaw": -2.3255584900547905,
+    "goal_xy": [
+      13.225000000000001,
+      4.675
+    ],
+    "pair_distance": 10.419812858204319,
+    "spawn_clearance": 1.700735135169495,
+    "goal_clearance": 1.9557607215607946,
+    "witness_cells": 390,
+    "witness_length_m": 19.450000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0010",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      6.275,
+      14.775
+    ],
+    "spawn_yaw": 0.31320923058517147,
+    "goal_xy": [
+      16.275000000000002,
+      6.2250000000000005
+    ],
+    "pair_distance": 13.156842326333475,
+    "spawn_clearance": 0.7071067811865476,
+    "goal_clearance": 0.7433034373659253,
+    "witness_cells": 382,
+    "witness_length_m": 19.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "B"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0011",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      7.875,
+      6.325
+    ],
+    "spawn_yaw": 0.44603483107883246,
+    "goal_xy": [
+      16.675,
+      10.625
+    ],
+    "pair_distance": 9.79438614717635,
+    "spawn_clearance": 1.5890248582070705,
+    "goal_clearance": 0.8544003745317531,
+    "witness_cells": 395,
+    "witness_length_m": 19.700000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0012",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      7.775,
+      13.325000000000001
+    ],
+    "spawn_yaw": 0.6039067353073482,
+    "goal_xy": [
+      12.425,
+      4.825
+    ],
+    "pair_distance": 9.688782173214546,
+    "spawn_clearance": 1.6530275254816542,
+    "goal_clearance": 1.3,
+    "witness_cells": 372,
+    "witness_length_m": 18.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0013",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 114.6,
+    "spawn_xy": [
+      9.075000000000001,
+      10.975000000000001
+    ],
+    "spawn_yaw": -0.14793938600132828,
+    "goal_xy": [
+      12.325000000000001,
+      4.925000000000001
+    ],
+    "pair_distance": 6.8676779190640564,
+    "spawn_clearance": 1.3313526955694348,
+    "goal_clearance": 1.252996408614167,
+    "witness_cells": 311,
+    "witness_length_m": 15.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0014",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      9.525,
+      12.675
+    ],
+    "spawn_yaw": 1.8230611967167114,
+    "goal_xy": [
+      12.075000000000001,
+      6.075
+    ],
+    "pair_distance": 7.075485849042454,
+    "spawn_clearance": 0.7000000000000001,
+    "goal_clearance": 0.95524865872714,
+    "witness_cells": 372,
+    "witness_length_m": 18.55,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0015",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      6.925000000000001,
+      5.9750000000000005
+    ],
+    "spawn_yaw": -2.524546245215181,
+    "goal_xy": [
+      13.225000000000001,
+      5.425000000000001
+    ],
+    "pair_distance": 6.3239623654794155,
+    "spawn_clearance": 1.3086252328302401,
+    "goal_clearance": 1.2093386622447824,
+    "witness_cells": 270,
+    "witness_length_m": 13.450000000000001,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0016",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      3.2750000000000004,
+      5.175000000000001
+    ],
+    "spawn_yaw": 0.009994902436143427,
+    "goal_xy": [
+      16.075,
+      10.875
+    ],
+    "pair_distance": 14.011780757633913,
+    "spawn_clearance": 0.7762087348130012,
+    "goal_clearance": 0.9924716620639604,
+    "witness_cells": 493,
+    "witness_length_m": 24.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0017",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      0.7250000000000001,
+      4.425
+    ],
+    "spawn_yaw": 0.4906340847378199,
+    "goal_xy": [
+      15.175,
+      10.925
+    ],
+    "pair_distance": 15.844636316432133,
+    "spawn_clearance": 0.65,
+    "goal_clearance": 1.6507574019219178,
+    "witness_cells": 540,
+    "witness_length_m": 26.950000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0018",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      0.9750000000000001,
+      6.7250000000000005
+    ],
+    "spawn_yaw": 2.5431615553049083,
+    "goal_xy": [
+      14.125,
+      5.9750000000000005
+    ],
+    "pair_distance": 13.17137046779871,
+    "spawn_clearance": 0.9,
+    "goal_clearance": 0.9617692030835672,
+    "witness_cells": 433,
+    "witness_length_m": 21.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0019",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      6.125,
+      6.2250000000000005
+    ],
+    "spawn_yaw": -0.7291818617154484,
+    "goal_xy": [
+      12.075000000000001,
+      6.7250000000000005
+    ],
+    "pair_distance": 5.970971445250766,
+    "spawn_clearance": 1.5508062419270825,
+    "goal_clearance": 0.608276253029822,
+    "witness_cells": 294,
+    "witness_length_m": 14.65,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0020",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      7.025,
+      11.025
+    ],
+    "spawn_yaw": 1.4766754536133515,
+    "goal_xy": [
+      12.925,
+      5.325
+    ],
+    "pair_distance": 8.203657720797475,
+    "spawn_clearance": 3.010398644698074,
+    "goal_clearance": 1.3,
+    "witness_cells": 361,
+    "witness_length_m": 18.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0021",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      3.975,
+      7.575
+    ],
+    "spawn_yaw": -1.7059036071778877,
+    "goal_xy": [
+      16.175,
+      10.525
+    ],
+    "pair_distance": 12.55159352432989,
+    "spawn_clearance": 0.7158910531638177,
+    "goal_clearance": 1.1800423721205948,
+    "witness_cells": 440,
+    "witness_length_m": 21.950000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0022",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      1.7750000000000001,
+      1.375
+    ],
+    "spawn_yaw": -1.096936529113906,
+    "goal_xy": [
+      16.725,
+      6.375
+    ],
+    "pair_distance": 15.763962065419976,
+    "spawn_clearance": 0.8500000000000001,
+    "goal_clearance": 0.890224690738243,
+    "witness_cells": 518,
+    "witness_length_m": 25.85,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0023",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      4.325,
+      10.425
+    ],
+    "spawn_yaw": -0.1142114722814882,
+    "goal_xy": [
+      13.975000000000001,
+      5.525
+    ],
+    "pair_distance": 10.822776907984386,
+    "spawn_clearance": 1.264911064067352,
+    "goal_clearance": 1.3124404748406688,
+    "witness_cells": 428,
+    "witness_length_m": 21.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0024",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.1,
+    "spawn_xy": [
+      6.775,
+      7.7250000000000005
+    ],
+    "spawn_yaw": -0.48966088256890394,
+    "goal_xy": [
+      16.375,
+      6.525
+    ],
+    "pair_distance": 9.674709297958259,
+    "spawn_clearance": 2.4000000000000004,
+    "goal_clearance": 0.5315072906367325,
+    "witness_cells": 393,
+    "witness_length_m": 19.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0025",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      8.075000000000001,
+      7.425000000000001
+    ],
+    "spawn_yaw": -3.003298312976761,
+    "goal_xy": [
+      13.425,
+      9.175
+    ],
+    "pair_distance": 5.628943062422998,
+    "spawn_clearance": 1.1,
+    "goal_clearance": 0.7071067811865476,
+    "witness_cells": 361,
+    "witness_length_m": 18.0,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0026",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      5.7250000000000005,
+      14.225000000000001
+    ],
+    "spawn_yaw": -0.3240909277154782,
+    "goal_xy": [
+      14.025,
+      10.175
+    ],
+    "pair_distance": 9.235393873571393,
+    "spawn_clearance": 1.25,
+    "goal_clearance": 1.1236102527122116,
+    "witness_cells": 328,
+    "witness_length_m": 16.35,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0027",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      1.625,
+      6.275
+    ],
+    "spawn_yaw": 1.60532664819796,
+    "goal_xy": [
+      16.475,
+      8.325000000000001
+    ],
+    "pair_distance": 14.990830530694423,
+    "spawn_clearance": 0.97082439194738,
+    "goal_clearance": 0.6103277807866851,
+    "witness_cells": 505,
+    "witness_length_m": 25.200000000000003,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0028",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      1.625,
+      1.2750000000000001
+    ],
+    "spawn_yaw": -2.1562940593435496,
+    "goal_xy": [
+      12.825000000000001,
+      10.975000000000001
+    ],
+    "pair_distance": 14.816544806398017,
+    "spawn_clearance": 0.7000000000000001,
+    "goal_clearance": 1.5692354826475217,
+    "witness_cells": 539,
+    "witness_length_m": 26.900000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0029",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      5.2250000000000005,
+      10.125
+    ],
+    "spawn_yaw": 0.9817332806249599,
+    "goal_xy": [
+      12.475000000000001,
+      11.425
+    ],
+    "pair_distance": 7.365629640431293,
+    "spawn_clearance": 2.2135943621178655,
+    "goal_clearance": 1.0295630140987002,
+    "witness_cells": 376,
+    "witness_length_m": 18.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0030",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 114.6,
+    "spawn_xy": [
+      8.925,
+      4.4750000000000005
+    ],
+    "spawn_yaw": -1.5601807798691176,
+    "goal_xy": [
+      14.125,
+      5.625
+    ],
+    "pair_distance": 5.3256455007820405,
+    "spawn_clearance": 1.3601470508735445,
+    "goal_clearance": 1.2747548783981963,
+    "witness_cells": 222,
+    "witness_length_m": 11.05,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0031",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 113.1,
+    "spawn_xy": [
+      2.6750000000000003,
+      2.7750000000000004
+    ],
+    "spawn_yaw": -1.811602098017865,
+    "goal_xy": [
+      14.675,
+      10.525
+    ],
+    "pair_distance": 14.285044627161653,
+    "spawn_clearance": 0.8,
+    "goal_clearance": 1.2747548783981963,
+    "witness_cells": 516,
+    "witness_length_m": 25.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0032",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      7.125,
+      3.325
+    ],
+    "spawn_yaw": 1.9545850702693262,
+    "goal_xy": [
+      14.775,
+      7.025
+    ],
+    "pair_distance": 8.497793831342344,
+    "spawn_clearance": 0.65,
+    "goal_clearance": 0.6363961030678928,
+    "witness_cells": 276,
+    "witness_length_m": 13.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0033",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      1.2750000000000001,
+      5.325
+    ],
+    "spawn_yaw": 0.6609625224738958,
+    "goal_xy": [
+      16.375,
+      10.425
+    ],
+    "pair_distance": 15.93800489396336,
+    "spawn_clearance": 1.2000000000000002,
+    "goal_clearance": 1.1629703349613008,
+    "witness_cells": 533,
+    "witness_length_m": 26.6,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0034",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      5.325,
+      11.475000000000001
+    ],
+    "spawn_yaw": -0.7592295981635702,
+    "goal_xy": [
+      12.925,
+      11.425
+    ],
+    "pair_distance": 7.60016447190454,
+    "spawn_clearance": 2.2,
+    "goal_clearance": 1.3901438774457846,
+    "witness_cells": 338,
+    "witness_length_m": 16.85,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0035",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      7.075,
+      1.7750000000000001
+    ],
+    "spawn_yaw": 0.4114145339181916,
+    "goal_xy": [
+      13.975000000000001,
+      9.625
+    ],
+    "pair_distance": 10.451435308128737,
+    "spawn_clearance": 0.6000000000000001,
+    "goal_clearance": 0.651920240520265,
+    "witness_cells": 436,
+    "witness_length_m": 21.75,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0036",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 115.1,
+    "spawn_xy": [
+      2.975,
+      5.9750000000000005
+    ],
+    "spawn_yaw": -2.5111087407854713,
+    "goal_xy": [
+      16.225,
+      5.175000000000001
+    ],
+    "pair_distance": 13.274128973307441,
+    "spawn_clearance": 1.0920164833920778,
+    "goal_clearance": 0.8500000000000001,
+    "witness_cells": 404,
+    "witness_length_m": 20.150000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0037",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "INFRA_INVALID",
+    "primary": "GT_Z_UNHEALTHY",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      4.575,
+      9.225
+    ],
+    "spawn_yaw": 2.1849268844021825,
+    "goal_xy": [
+      14.825000000000001,
+      9.875
+    ],
+    "pair_distance": 10.270589077555385,
+    "spawn_clearance": 1.5692354826475217,
+    "goal_clearance": 0.608276253029822,
+    "witness_cells": 391,
+    "witness_length_m": 19.5,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [
+      "A"
+    ],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0038",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.1,
+    "spawn_xy": [
+      6.425000000000001,
+      9.925
+    ],
+    "spawn_yaw": 0.7575994847776917,
+    "goal_xy": [
+      15.875,
+      5.125
+    ],
+    "pair_distance": 10.599174496157708,
+    "spawn_clearance": 2.9618406439239777,
+    "goal_clearance": 1.110180165558726,
+    "witness_cells": 406,
+    "witness_length_m": 20.25,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0039",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "INTENDED_HOLE_NOT_ENTERED",
+    "elapsed_sec": 111.6,
+    "spawn_xy": [
+      4.2250000000000005,
+      11.475000000000001
+    ],
+    "spawn_yaw": 0.15186974300361467,
+    "goal_xy": [
+      13.375,
+      5.525
+    ],
+    "pair_distance": 10.914439976471536,
+    "spawn_clearance": 1.1,
+    "goal_clearance": 1.140175425099138,
+    "witness_cells": 439,
+    "witness_length_m": 21.900000000000002,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  },
+  {
+    "seed": "20261130",
+    "scenario": "left_to_center_0040",
+    "group": "left_to_center",
+    "intended_hole": "C",
+    "verdict": "VALID_FAIL",
+    "primary": "SMAC_OPEN_EXHAUSTED",
+    "elapsed_sec": 112.6,
+    "spawn_xy": [
+      7.875,
+      5.525
+    ],
+    "spawn_yaw": -1.4018914643751026,
+    "goal_xy": [
+      12.325000000000001,
+      11.375
+    ],
+    "pair_distance": 7.350170066059697,
+    "spawn_clearance": 1.3829316685939332,
+    "goal_clearance": 0.9300537618869138,
+    "witness_cells": 345,
+    "witness_length_m": 17.2,
+    "witness_min_clearance": 0.3905124837953327,
+    "witness_crossed": [],
+    "witness_intended_crossed": false
+  }
+]

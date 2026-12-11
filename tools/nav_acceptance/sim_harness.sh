@@ -43,7 +43,9 @@ kill_leftovers() {
   local pats=("ign gazebo" "ruby.*gazebo" "gz-sim" \
               "/home/gwood/bit_ws_mnt/install/" \
               "parameter_bridge" "ros_gz" \
-              "/opt/ros/humble/lib/.*_server" "/opt/ros/humble/lib/lifecycle_manager" \
+              "/opt/ros/humble/lib/.*_server" \
+              "/opt/ros/humble/lib/nav2_lifecycle_manager/lifecycle_manager" \
+              "/opt/ros/humble/lib/tf2_ros/static_transform_publisher" \
               "/opt/ros/humble/lib/nav2_bt_navigator/bt_navigator" \
               "/opt/ros/humble/lib/nav2_waypoint_follower/waypoint_follower" \
               "/opt/ros/humble/lib/nav2_velocity_smoother/velocity_smoother" \

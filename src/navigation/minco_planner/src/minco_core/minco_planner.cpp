@@ -10,6 +10,7 @@
 #include <chrono>
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <optional>
 
 namespace minco_planner {
@@ -414,6 +415,16 @@ void MincoPlanner::configure(const nav2_util::LifecycleNode::WeakPtr & parent,
     node, prefix + "minco_optimizer.enable_yaw_opt", rclcpp::ParameterValue(true));
   node->get_parameter(prefix + "minco_optimizer.enable_yaw_opt", use_yaw_opt_);
 
+  bool envelope_aware = false;
+  nav2_util::declare_parameter_if_not_declared(
+    node, prefix + "trajectory_validation.envelope_aware", rclcpp::ParameterValue(false));
+  node->get_parameter(prefix + "trajectory_validation.envelope_aware", envelope_aware);
+
+  std::string footprint_string;
+  nav2_util::declare_parameter_if_not_declared(
+    node, prefix + "trajectory_validation.footprint", rclcpp::ParameterValue(footprint_string));
+  node->get_parameter(prefix + "trajectory_validation.footprint", footprint_string);
+
   nav2_util::declare_parameter_if_not_declared(
     node, prefix + "minco_optimizer.time_allocation_iters", rclcpp::ParameterValue(15));
   node->get_parameter(prefix + "minco_optimizer.time_allocation_iters", minco_config.time_allocation_iters);
@@ -533,6 +544,19 @@ void MincoPlanner::configure(const nav2_util::LifecycleNode::WeakPtr & parent,
   safety_checker_ = std::make_unique<TrajectorySafetyChecker>();
   safety_checker_->configure(collision_dist, 0.05, clock_, logger_);
   safety_checker_->setQuery(dynamic_query);
+  safety_checker_->setFootprintRequired(envelope_aware);
+  if (envelope_aware) {
+    nav2_costmap_2d::Footprint footprint;
+    if (!nav2_costmap_2d::makeFootprintFromString(footprint_string, footprint) ||
+        footprint.size() < 3) {
+      RCLCPP_ERROR(logger_,
+        "[MincoPlanner] envelope_aware requires a valid trajectory_validation.footprint polygon.");
+      throw std::runtime_error("Invalid trajectory validation footprint");
+    }
+    safety_checker_->setFootprint(footprint);
+    RCLCPP_INFO(logger_,
+      "[MincoPlanner] Envelope-aware validation loaded %zu raw footprint vertices.", footprint.size());
+  }
 
   opt_path_pub_ = node->create_publisher<ros_interfaces::msg::MpcPositionCommand>(
     "/opt_path", rclcpp::QoS(rclcpp::KeepLast(1)));
@@ -986,6 +1010,21 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
   if (!minco_optimizer_ || !mode_context_ || !local_path_processor_) {
     return finish(false, "OPTIMIZER_FAILED");
   }
+  const auto reject_invalid_odometry = [&]() {
+      RCLCPP_WARN_THROTTLE(logger_, *clock_, 2000,
+        "[MincoPlanner] Map-frame odometry velocity is unavailable; invalidating trajectory.");
+      if (opt_path_pub_) {
+        ros_interfaces::msg::MpcPositionCommand invalid;
+        invalid.header.stamp = clock_->now();
+        invalid.header.frame_id = output_frame_;
+        invalid.command_flag = ros_interfaces::msg::MpcPositionCommand::BLOCK_COMMAND;
+        opt_path_pub_->publish(invalid);
+      }
+      return finish(false, "ODOMETRY_INVALID");
+    };
+  if (!getCurrentSpeed().allFinite()) {
+    return reject_invalid_odometry();
+  }
 
   // Snapshot the global goal for end-state logic.
   Eigen::Vector3d global_goal(0.0, 0.0, 0.0);
@@ -1004,7 +1043,7 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
   }
 
   const LocalPathSeed seed =
-    local_path_processor_->buildSeed(global_path_snapshot, current_pose, *mode_context_);
+    local_path_processor_->buildSeed(global_path_snapshot, current_pose, *mode_context_, safety_checker_.get());
   if (visualizer_) {
     if (!seed.dense_path.empty()) {
       visualizer_->updateLocalEndPoint(seed.dense_path.back(), seed.local_end_is_goal);
@@ -1074,15 +1113,12 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
     // Avoid reusing stale warm-start guesses.
     minco_optimizer_->setInitPsAndTs(vec_Vec3f{}, VecDf{});
   }
-  // P1b: If the robot is inside an obstacle (ESDF dist < 0), project the
-  // start position to the nearest free space along the ESDF gradient.
-  if (safety_checker_) {
-    constexpr double kMargin = 0.05;
-    Eigen::Vector3d start_pos = start_state.col(0);
-    if (safety_checker_->projectOutOfObstacle(start_pos, kMargin)) {
-      start_state.col(0) = start_pos;
-    }
+  if (!start_state.allFinite()) {
+    return reject_invalid_odometry();
   }
+  // Keep the measured start even when the map considers it unsafe. Moving the
+  // start to a guide point creates a trajectory the robot cannot actually start
+  // from; trajectory validation must evaluate the actual start.
 
   // 6. Generate backup trajectory (safety).
   traj_opt::Trajectory backup_traj = generateBackupTraj(start_state);
@@ -1264,27 +1300,8 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
             << opt_duration << " seconds, "
             << "cost: " << final_cost << RESET << std::endl;
 
-  // 8.5 Quality gating (hard validation) before publishing.
-  const bool validation_ok = validateTrajectory(opt_traj, end_state.col(0));
-  if (visualizer_) {
-    visualizer_->updateCandidateTrajectory(opt_traj,
-      opt_duration,
-      validation_ok,
-      validation_ok ? "NONE" : last_validation_failure_reason_);
-  }
-
-  if (!validation_ok) {
-    std::cout << RED << "[MincoPlanner] Trajectory validation failed! Rejecting." << RESET << std::endl;
-    is_traj_safe_.store(false);
-    return finish(false, last_validation_failure_reason_);
-  }
-
-  double fallback_yaw = 0.0;
-  if (start_state.col(1).head<2>().norm() > 1e-3) {
-    fallback_yaw = std::atan2(start_state.col(1).y(), start_state.col(1).x());
-  } else {
-    fallback_yaw = getCurrentYawFromOdom();
-  }
+  // Holonomic translation direction is not necessarily the vehicle heading.
+  const double fallback_yaw = utils::quaternionToYaw(current_pose.pose.orientation);
 
   // Slope-aware short-horizon yaw lock based on real odometry attitude.
   double pitch = 0.0;
@@ -1307,10 +1324,10 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
     if (tail_dir.norm() > 0.1) {
       goal_yaw = std::atan2(tail_dir.y(), tail_dir.x());
     } else {
-      goal_yaw = getCurrentYawFromOdom();
+      goal_yaw = fallback_yaw;
     }
   } else {
-    goal_yaw = getCurrentYawFromOdom();
+    goal_yaw = fallback_yaw;
   }
 
   traj_opt::Trajectory yaw_traj;
@@ -1325,19 +1342,59 @@ bool MincoPlanner::ReplanLocal(const geometry_msgs::msg::PoseStamped & current_p
       Eigen::MatrixXd cMat(3, 6);
       cMat.setZero();
       cMat(0, 5) = std::isfinite(fallback_yaw) ? fallback_yaw : 0.0;
-      const double yaw_dur = std::max(0.02, opt_traj.getTotalDuration());
       yaw_traj.clear();
-      yaw_traj.emplace_back(yaw_dur, cMat);
+      yaw_traj.emplace_back(opt_traj.getTotalDuration(), cMat);
       yaw_traj.start_WT = opt_traj.start_WT;
     }
   } else {
     Eigen::MatrixXd cMat(3, 6);
     cMat.setZero();
     cMat(0, 5) = std::isfinite(fallback_yaw) ? fallback_yaw : 0.0;
-    const double yaw_dur = std::max(0.02, opt_traj.getTotalDuration());
     yaw_traj.clear();
-    yaw_traj.emplace_back(yaw_dur, cMat);
+    yaw_traj.emplace_back(opt_traj.getTotalDuration(), cMat);
     yaw_traj.start_WT = opt_traj.start_WT;
+  }
+
+  // 8.5 Quality gating (hard validation) before publishing.
+  const bool validation_ok = validateTrajectory(opt_traj, yaw_traj, end_state.col(0));
+  bool publish_ok = validation_ok;
+  if (!validation_ok && last_validation_failure_reason_ == "COLLISION") {
+    double last_safe_time = 0.0;
+    double first_invalid_time = 0.0;
+    if (safety_checker_->findCollisionInterval(
+        opt_traj, yaw_traj, last_safe_time, first_invalid_time) &&
+        std::isfinite(last_safe_time) && last_safe_time >= 0.20) {
+      traj_opt::Trajectory safe_prefix;
+      traj_opt::Trajectory yaw_safe_prefix;
+      if (opt_traj.getPartialTrajectoryByTime(0.0, last_safe_time, safe_prefix) &&
+          yaw_traj.getPartialTrajectoryByTime(0.0, last_safe_time, yaw_safe_prefix)) {
+        const double prefix_duration = safe_prefix.getTotalDuration();
+        const Eigen::Vector3d prefix_end = safe_prefix.getPos(prefix_duration);
+        const double prefix_length = (prefix_end - opt_traj.getPos(0.0)).norm();
+        if (prefix_length >= 0.05 &&
+            validateTrajectory(safe_prefix, yaw_safe_prefix, prefix_end)) {
+          RCLCPP_WARN_THROTTLE(logger_, *clock_, 2000,
+            "[MincoPlanner] Full candidate collided at %.3f s; publishing revalidated safe prefix %.3f s.",
+            first_invalid_time, prefix_duration);
+          opt_traj = std::move(safe_prefix);
+          yaw_traj = std::move(yaw_safe_prefix);
+          publish_ok = true;
+          last_validation_failure_reason_ = "NONE";
+        }
+      }
+    }
+  }
+  if (visualizer_) {
+    visualizer_->updateCandidateTrajectory(opt_traj,
+      opt_duration,
+      publish_ok,
+      publish_ok ? "NONE" : last_validation_failure_reason_);
+  }
+
+  if (!publish_ok) {
+    std::cout << RED << "[MincoPlanner] Trajectory validation failed! Rejecting." << RESET << std::endl;
+    is_traj_safe_.store(false);
+    return finish(false, last_validation_failure_reason_);
   }
 
   // 9. Publish and cache.
@@ -1596,7 +1653,7 @@ bool MincoPlanner::optimizeYaw(const Eigen::Matrix3d & start_state,
   const geometry_msgs::msg::Pose & current_pose,
   double goal_yaw)
 {
-  (void)current_pose;
+  (void)start_state;
 
   if (!yaw_opt_) {
     return false;
@@ -1618,7 +1675,6 @@ bool MincoPlanner::optimizeYaw(const Eigen::Matrix3d & start_state,
       const double yaw_dur = last_yaw_traj_.getTotalDuration();
       if (std::isfinite(t_dur) && std::isfinite(yaw_dur) && yaw_dur > 1e-6 && t_dur >= 0.0) {
         const double sample_t = std::min(t_dur, yaw_dur);
-        init_yaw_state(0) = last_yaw_traj_.getPos(sample_t)(0);
         init_yaw_state(1) = last_yaw_traj_.getVel(sample_t)(0);
         use_hot_seed = true;
       }
@@ -1626,13 +1682,11 @@ bool MincoPlanner::optimizeYaw(const Eigen::Matrix3d & start_state,
   }
 
   if (!use_hot_seed) {
-    if (start_state.col(1).head<2>().norm() > 0.1) {
-      init_yaw_state(0) = std::atan2(start_state.col(1).y(), start_state.col(1).x());
-    } else {
-      init_yaw_state(0) = getCurrentYawFromOdom();
-    }
     init_yaw_state(1) = 0.0;
   }
+  // A holonomic robot's heading is independent of its translation direction.
+  // Start in the planning frame at the measured orientation, even on a hot start.
+  init_yaw_state(0) = utils::quaternionToYaw(current_pose.orientation);
 
   if (!std::isfinite(goal_yaw)) {
     goal_yaw = init_yaw_state(0);
@@ -1650,7 +1704,8 @@ bool MincoPlanner::optimizeYaw(const Eigen::Matrix3d & start_state,
 // -----------------------------------------------------------------------------
 
 bool MincoPlanner::validateTrajectory(
-  const traj_opt::Trajectory & traj, const Eigen::Vector3d & expected_end_pos)
+  const traj_opt::Trajectory & traj, const traj_opt::Trajectory & yaw_traj,
+  const Eigen::Vector3d & expected_end_pos)
 {
   last_validation_failure_reason_ = "KINEMATIC_VIOLATION";
   constexpr double kDt = 0.05;
@@ -1660,6 +1715,13 @@ bool MincoPlanner::validateTrajectory(
   if (!(std::isfinite(dur) && dur > 1e-6)) {
     std::cout << YELLOW << "[MincoPlanner] validateTrajectory: invalid duration." << RESET << std::endl;
     last_validation_failure_reason_ = "OPTIMIZER_FAILED";
+    return false;
+  }
+  const double yaw_dur = yaw_traj.getTotalDuration();
+  if (!(std::isfinite(yaw_dur) && std::abs(yaw_dur - dur) <= 1e-6)) {
+    std::cout << YELLOW << "[MincoPlanner] validateTrajectory: mismatched yaw duration." << RESET
+              << std::endl;
+    last_validation_failure_reason_ = "KINEMATIC_VIOLATION";
     return false;
   }
 
@@ -1711,7 +1773,7 @@ bool MincoPlanner::validateTrajectory(
   }
 
   // 3) Collision safety.
-  if (!checkCollision(traj)) {
+  if (!checkCollision(traj, yaw_traj)) {
     std::cout << YELLOW << "[MincoPlanner] validateTrajectory: collision detected." << RESET << std::endl;
     last_validation_failure_reason_ = "COLLISION";
     return false;
@@ -1728,12 +1790,17 @@ bool MincoPlanner::checkCollision()
 
   // Snapshot trajectory under mutex to avoid data races with ReplanLocal().
   traj_opt::Trajectory traj_snapshot;
+  traj_opt::Trajectory yaw_snapshot;
   {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!has_last_traj_) {
       return true;
     }
+    if (!has_last_yaw_traj_) {
+      return false;
+    }
     traj_snapshot = last_traj_;
+    yaw_snapshot = last_yaw_traj_;
   }
 
   const double dur = traj_snapshot.getTotalDuration();
@@ -1741,7 +1808,7 @@ bool MincoPlanner::checkCollision()
     return true;
   }
 
-  return safety_checker_->checkTrajectory(traj_snapshot);
+  return safety_checker_->checkTrajectory(traj_snapshot, yaw_snapshot);
 }
 
 bool MincoPlanner::checkCollision(const traj_opt::Trajectory & traj)
@@ -1756,6 +1823,21 @@ bool MincoPlanner::checkCollision(const traj_opt::Trajectory & traj)
   }
 
   return safety_checker_->checkTrajectory(traj);
+}
+
+bool MincoPlanner::checkCollision(
+  const traj_opt::Trajectory & traj, const traj_opt::Trajectory & yaw_traj)
+{
+  if (!safety_checker_) {
+    return false;
+  }
+
+  const double dur = traj.getTotalDuration();
+  if (!(std::isfinite(dur) && dur > 1e-6)) {
+    return true;
+  }
+
+  return safety_checker_->checkTrajectory(traj, yaw_traj);
 }
 
 void MincoPlanner::safetyTimerCallback()
@@ -1967,32 +2049,56 @@ bool MincoPlanner::checkGoalReached(const geometry_msgs::msg::PoseStamped & curr
 
 Eigen::Vector3d MincoPlanner::getCurrentSpeed() const
 {
-  std::lock_guard<std::mutex> lk(odom_mutex_);
-  if (has_latest_odom_) {
-    const auto & twist = latest_odom_.twist.twist;
-    const double yaw = utils::quaternionToYaw(latest_odom_.pose.pose.orientation);
-
-    double vx_global = 0.0;
-    double vy_global = 0.0;
-    double omega_global = 0.0;
-    utils::compensateLeverArm(
-      twist.linear.x,
-      twist.linear.y,
-      twist.angular.z,
-      yaw,
-      lidar_offset_x_,
-      lidar_offset_y_,
-      vx_global,
-      vy_global,
-      omega_global);
-
-    // std::cout << "[MincoPlanner] Lever-arm compensation: raw_v=(" << twist.linear.x << ", "
-    //           << twist.linear.y << ") wz=" << twist.angular.z << " yaw=" << yaw << " -> v=("
-    //           << vx_global << ", " << vy_global << ")" << std::endl;
-
-    return Eigen::Vector3d(vx_global, vy_global, twist.linear.z);
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  nav_msgs::msg::Odometry odom;
+  {
+    std::lock_guard<std::mutex> lk(odom_mutex_);
+    if (!has_latest_odom_) {
+      return Eigen::Vector3d::Constant(nan);
+    }
+    odom = latest_odom_;
   }
-  return Eigen::Vector3d::Zero();
+
+  const auto & o = odom.pose.pose.orientation;
+  tf2::Quaternion orientation(o.x, o.y, o.z, o.w);
+  if (global_frame_.empty() || odom.header.frame_id.empty() ||
+      !std::isfinite(orientation.length2()) || orientation.length2() < 1e-12) {
+    return Eigen::Vector3d::Constant(nan);
+  }
+  orientation.normalize();
+  if (odom.header.frame_id != global_frame_) {
+    if (!tf_) {
+      return Eigen::Vector3d::Constant(nan);
+    }
+    try {
+      const auto transform = tf_->lookupTransform(
+        global_frame_, odom.header.frame_id, tf2::TimePointZero);
+      const auto & rotation_msg = transform.transform.rotation;
+      tf2::Quaternion rotation(rotation_msg.x, rotation_msg.y, rotation_msg.z, rotation_msg.w);
+      if (!std::isfinite(rotation.length2()) || rotation.length2() < 1e-12) {
+        return Eigen::Vector3d::Constant(nan);
+      }
+      rotation.normalize();
+      orientation = rotation * orientation;
+    } catch (const tf2::TransformException & ex) {
+      RCLCPP_WARN_THROTTLE(logger_, *clock_, 2000,
+        "[MincoPlanner] Unable to transform odometry velocity to %s: %s",
+        global_frame_.c_str(), ex.what());
+      return Eigen::Vector3d::Constant(nan);
+    }
+  }
+
+  double roll = 0.0;
+  double pitch = 0.0;
+  double yaw = 0.0;
+  tf2::Matrix3x3(orientation).getRPY(roll, pitch, yaw);
+  const auto & twist = odom.twist.twist;
+  double vx = 0.0;
+  double vy = 0.0;
+  double omega = 0.0;
+  utils::compensateLeverArm(twist.linear.x, twist.linear.y, twist.angular.z, yaw,
+    lidar_offset_x_, lidar_offset_y_, vx, vy, omega);
+  return Eigen::Vector3d(vx, vy, twist.linear.z);
 }
 
 double MincoPlanner::getCurrentYawFromOdom() const
@@ -2019,12 +2125,67 @@ double MincoPlanner::getEsdfDistance(const Eigen::Vector3d & pos) const
   return safety_checker_ ? safety_checker_->getDistance(pos) : 0.0;
 }
 
-void MincoPlanner::publishEscapeCommand(
+bool MincoPlanner::selectSafeEscape(
+  const geometry_msgs::msg::PoseStamped & current_pose, Eigen::Vector2d & escape_vel) const
+{
+  if (!safety_checker_) {
+    return false;
+  }
+  const Eigen::Vector3d position(current_pose.pose.position.x, current_pose.pose.position.y, 0.0);
+  const double yaw = utils::quaternionToYaw(current_pose.pose.orientation);
+  return safety_checker_->selectRecoveryMotion(position, yaw, escape_vel, 0.5);
+}
+
+void MincoPlanner::publishRecoveryStop(const geometry_msgs::msg::PoseStamped & current_pose)
+{
+  std_msgs::msg::Header header;
+  header.frame_id = output_frame_;
+  header.stamp = clock_->now();
+  utils::publishEscapeCommand(current_pose, Eigen::Vector2d::Zero(),
+    utils::quaternionToYaw(current_pose.pose.orientation), opt_path_pub_, opt_trajectory_id_, header);
+}
+
+bool MincoPlanner::publishEscapeCommand(
   const geometry_msgs::msg::PoseStamped & current_pose, const Eigen::Vector2d & escape_vel)
 {
-  if (!active_.load()) {
-    return;
+  const Eigen::Vector3d current_speed = getCurrentSpeed();
+  const double current_yaw = utils::quaternionToYaw(current_pose.pose.orientation);
+  if (!active_.load() || !safety_checker_ || !current_speed.allFinite() ||
+      !escape_vel.allFinite() || !std::isfinite(current_yaw)) {
+    return false;
   }
+
+  // Brake before a large change of direction, then accelerate towards the
+  // checked escape velocity. Recompute from measured velocity each cycle.
+  constexpr double max_acceleration = 0.5;  // m/s^2
+  constexpr double stopped_speed = 0.05;  // m/s
+  const Eigen::Vector2d initial = current_speed.head<2>();
+  Eigen::Vector2d target = escape_vel;
+  if (initial.norm() > stopped_speed && escape_vel.norm() > 1e-6 &&
+      initial.dot(escape_vel) < 0.7 * initial.norm() * escape_vel.norm()) {
+    target.setZero();
+  }
+  const double duration = std::max(0.5, (target - initial).norm() / max_acceleration);
+  if (!std::isfinite(duration) || duration > 5.0) {
+    return false;
+  }
+  Eigen::MatrixXd position_coefficients = Eigen::MatrixXd::Zero(3, 6);
+  position_coefficients(0, 5) = current_pose.pose.position.x;
+  position_coefficients(1, 5) = current_pose.pose.position.y;
+  position_coefficients(0, 4) = initial.x();
+  position_coefficients(1, 4) = initial.y();
+  position_coefficients(0, 3) = (target.x() - initial.x()) / (2.0 * duration);
+  position_coefficients(1, 3) = (target.y() - initial.y()) / (2.0 * duration);
+  traj_opt::Trajectory transition;
+  transition.emplace_back(duration, position_coefficients);
+  Eigen::MatrixXd yaw_coefficients = Eigen::MatrixXd::Zero(3, 6);
+  yaw_coefficients(0, 5) = current_yaw;
+  traj_opt::Trajectory yaw_transition;
+  yaw_transition.emplace_back(duration, yaw_coefficients);
+  if (!safety_checker_->checkTrajectory(transition, yaw_transition)) {
+    return false;
+  }
+
   if (visualizer_) {
     visualizer_->publishRecoveryDebug(current_pose, escape_vel, 0.5);
   }
@@ -2032,9 +2193,11 @@ void MincoPlanner::publishEscapeCommand(
   std_msgs::msg::Header header_msg;
   header_msg.frame_id = output_frame_;
   header_msg.stamp = clock_->now();
-  const double current_yaw = getCurrentYawFromOdom();
-  utils::publishEscapeCommand(
-    current_pose, escape_vel, current_yaw, opt_path_pub_, opt_trajectory_id_, header_msg);
+  constexpr double sample_dt = 0.05;
+  const int steps = static_cast<int>(std::ceil(duration / sample_dt)) + 1;
+  utils::publishOptimizedTrajectory(
+    transition, yaw_transition, opt_path_pub_, opt_trajectory_id_, header_msg, steps, sample_dt);
+  return true;
 }
 
 void MincoPlanner::clearRecoveryDebugVisualization()
