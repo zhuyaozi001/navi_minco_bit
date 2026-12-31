@@ -24,7 +24,8 @@
 
 #pragma once
 
-#include <queue>
+#include <cstdint>
+#include <vector>
 #include <rog_map/inf_map.h>
 #include <rog_map/free_cnt_map.h>
 #include <rog_map/esdf_map.h>
@@ -135,7 +136,21 @@ namespace rog_map {
         bool map_empty_{true};
         struct RaycastData {
             raycaster::RayCaster raycaster;
-            std::queue<Vec3i> update_cache_id_g;
+            struct Candidate {
+                Vec3i id;
+                int hash;
+            };
+            struct Change {
+                // A byte per map slot keeps the ordered pass cache-friendly.
+                uint8_t from : 3;
+                uint8_t to : 3;
+                uint8_t activate : 1;
+            };
+            // A set for independent arithmetic and a FIFO for ordered side effects.
+            std::vector<Candidate> pending;
+            std::vector<uint64_t> touched;
+            std::vector<Change> changes;
+            bool wrapped{false};
             std::vector<uint16_t> operation_cnt;
             std::vector<uint16_t> hit_cnt;
             Vec3f cache_box_max, cache_box_min, local_update_box_max, local_update_box_min;
@@ -179,8 +194,15 @@ namespace rog_map {
         void resetCell(const int &hash_id) override;
 
         void probabilisticMapFromCache();
+    private:
+        RaycastData::Change applyEvidence(int hash_id, bool hit, int count);
+        void publishChange(const Vec3i &id_g, int hash_id, RaycastData::Change change);
+        void enqueue(const Vec3i &id_g, int hash_id);
 
+    protected:
         GridType classifyProb(const float &prob) const;
+
+        void updateCellStateAtIndex(const Vec3i &id_g, GridType from_type, GridType to_type);
 
         void updateCellState(const Vec3f &pos, const GridType &from_type, const GridType &to_type);
 

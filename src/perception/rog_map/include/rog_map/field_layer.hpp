@@ -28,6 +28,7 @@ class DynamicLayer
 {
 public:
   DynamicLayer() = default;
+  explicit DynamicLayer(int update_num_threads) : update_num_threads_(update_num_threads) {}
 
   void update(int width,
     int height,
@@ -70,6 +71,7 @@ public:
 private:
   static constexpr double kFarDistance = 10.0;
 
+  int update_num_threads_{1};
   mutable std::mutex mutex_;
   std::vector<double> dist_m_;
   int width_{0};

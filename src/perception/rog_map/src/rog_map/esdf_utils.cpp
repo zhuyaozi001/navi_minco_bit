@@ -1,4 +1,5 @@
 #include <rog_map/esdf_utils.hpp>
+#include <rog_map/rog_map_core/parallel_for.hpp>
 
 #include <algorithm>
 #include <limits>
@@ -31,7 +32,7 @@ inline void computeEDT1DNoAlloc(
       if (fq >= kInf && fp >= kInf) {
         s = kInf;
       } else {
-        s = ((fq + static_cast<double>(q * q)) - (fp + static_cast<double>(p * p))) /
+        s = ((fq + static_cast<double>(q) * q) - (fp + static_cast<double>(p) * p)) /
             (2.0 * static_cast<double>(q - p));
       }
       if (k <= 0 || s > z[static_cast<size_t>(k)]) {
@@ -51,7 +52,7 @@ inline void computeEDT1DNoAlloc(
       ++kk;
     }
     const int p = v[static_cast<size_t>(kk)];
-    d[static_cast<size_t>(q)] = static_cast<double>((q - p) * (q - p)) + f[static_cast<size_t>(p)];
+    d[static_cast<size_t>(q)] = static_cast<double>(q - p) * (q - p) + f[static_cast<size_t>(p)];
   }
 }
 }  // namespace
@@ -71,6 +72,20 @@ void ESDFUtils::computeEDT1D(const std::vector<double> & f, std::vector<double> 
 void ESDFUtils::computeEDT2D(
   int width, int height, const std::vector<uint8_t> & mask, std::vector<double> & dist_sq_out)
 {
+#ifdef _OPENMP
+  const int threads = omp_get_max_threads();
+#else
+  const int threads = 1;
+#endif
+  computeEDT2DParallel(width, height, mask, dist_sq_out, threads);
+}
+
+void ESDFUtils::computeEDT2DParallel(int width,
+  int height,
+  const std::vector<uint8_t> & mask,
+  std::vector<double> & dist_sq_out,
+  int update_num_threads)
+{
   if (width <= 0 || height <= 0) {
     throw std::invalid_argument("ESDFUtils::computeEDT2D: invalid width/height");
   }
@@ -80,57 +95,59 @@ void ESDFUtils::computeEDT2D(
   }
 
   std::vector<double> tmp(expected, kInf);
-
-#ifdef _OPENMP
-#pragma omp parallel
-#endif
-  {
-    std::vector<double> f_row(static_cast<size_t>(width));
-    std::vector<double> d_row(static_cast<size_t>(width));
-    std::vector<int> v_row(static_cast<size_t>(width));
-    std::vector<double> z_row(static_cast<size_t>(width) + 1);
-
-#ifdef _OPENMP
-#pragma omp for
-#endif
-    for (int y = 0; y < height; ++y) {
-      const size_t row = static_cast<size_t>(y) * static_cast<size_t>(width);
+  // The first pass is binary: the nearest zero is either the last one
+  // seen from the left or the last one seen from the right.
+  detail::parallelRanges(height, update_num_threads, [&](int begin, int end) {
+    for (int y = begin; y < end; ++y) {
+      const size_t row = static_cast<size_t>(y) * width;
+      int seed = -1;
       for (int x = 0; x < width; ++x) {
-        f_row[static_cast<size_t>(x)] = (mask[row + static_cast<size_t>(x)] == 0U) ? 0.0 : kInf;
+        if (mask[row + x] == 0U) {
+          seed = x;
+        }
+        if (seed >= 0) {
+          const double dx = x - seed;
+          tmp[row + x] = dx * dx;
+        }
       }
-      computeEDT1DNoAlloc(f_row, d_row, v_row, z_row);
-      for (int x = 0; x < width; ++x) {
-        tmp[row + static_cast<size_t>(x)] = d_row[static_cast<size_t>(x)];
+      if (seed < 0) {
+        // The old lower envelope selects column zero in an empty row.
+        // Adding x^2 can change the rounded sentinel, even for a 201-cell row.
+        for (int x = 0; x < width; ++x) {
+          tmp[row + x] = static_cast<double>(x) * x + kInf;
+        }
+        continue;
+      }
+      seed = width;
+      for (int x = width - 1; x >= 0; --x) {
+        if (mask[row + x] == 0U) {
+          seed = x;
+        }
+        if (seed < width) {
+          const double dx = seed - x;
+          tmp[row + x] = std::min(tmp[row + x], dx * dx);
+        }
       }
     }
-  }
+  });
 
-  dist_sq_out.assign(expected, kInf);
-
-#ifdef _OPENMP
-#pragma omp parallel
-#endif
-  {
+  // The column inputs are no longer binary: keep the general transform.
+  dist_sq_out.resize(expected);
+  detail::parallelRanges(width, update_num_threads, [&](int begin, int end) {
     std::vector<double> f_col(static_cast<size_t>(height));
     std::vector<double> d_col(static_cast<size_t>(height));
     std::vector<int> v_col(static_cast<size_t>(height));
     std::vector<double> z_col(static_cast<size_t>(height) + 1);
-
-#ifdef _OPENMP
-#pragma omp for
-#endif
-    for (int x = 0; x < width; ++x) {
+    for (int x = begin; x < end; ++x) {
       for (int y = 0; y < height; ++y) {
-        f_col[static_cast<size_t>(y)] =
-          tmp[static_cast<size_t>(y) * static_cast<size_t>(width) + static_cast<size_t>(x)];
+        f_col[y] = tmp[static_cast<size_t>(y) * width + x];
       }
       computeEDT1DNoAlloc(f_col, d_col, v_col, z_col);
       for (int y = 0; y < height; ++y) {
-        dist_sq_out[static_cast<size_t>(y) * static_cast<size_t>(width) + static_cast<size_t>(x)] =
-          d_col[static_cast<size_t>(y)];
+        dist_sq_out[static_cast<size_t>(y) * width + x] = d_col[y];
       }
     }
-  }
+  });
 }
 
 }  // namespace rog_map

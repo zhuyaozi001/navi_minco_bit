@@ -208,6 +208,17 @@ projection:
 | `performance.dirty_full_ratio` | dirty 比例过高时转为全量刷新的阈值 |
 | `performance.parallel_raycast_enable` | 是否并行 raycast |
 | `performance.raycast_num_threads` | raycast 并行线程数 |
+| `performance.update_num_threads` | 概率计算、投影和二维距离变换的线程上限，默认为 1。小批量或未启用 OpenMP 时串行执行 |
+
+### 地图更新的并行边界
+
+在 `MincoPlanner.rog_map.performance` 下设置 `update_num_threads`，例如在四核机器上先试 2。该参数独立于 `parallel_raycast_enable`，无需更改射线选点、体素分辨率或车辆净空参数。直接使用 `ProjectionLayer` 的调用者只有在列扫描函数可并发只读、各列互相独立时才能设置多线程。
+
+- 射线保留原来的终点判断和相等时的选轴顺序。地址表按当前滑窗生成，投影在环形存储折返处拆段，按世界高度扫描。未知格可以终止地面段，也会计入车身净空。
+- 不同地址独立计算概率。膨胀、脏列和活动列表按第一次触及的顺序提交。16 位计数回绕时，重复地址按原队列逐条消费。
+- 全量和局部刷新共用补洞、去噪逻辑。补洞只看基础分类，去噪读取完成后的补洞标志。距离场的二值行用左右两次扫描，空行保留原有浮点哨兵计算，列仍使用通用距离变换。
+
+一致性比较以同一有效配置、初始状态、浮点环境、输入顺序和更新时间为前提，单实例只有一个写入者。在线回调时序、资源占用和计时统计可能变化。边界回归见 [test_map_updates.cpp](tests/test_map_updates.cpp) 和 [test_projection_layer.cpp](tests/test_projection_layer.cpp)。
 
 ### 性能统计开关与字段
 

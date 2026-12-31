@@ -80,6 +80,8 @@ struct ProjectionLayerConfig
   bool mask_filter_en{true};
   int fill_occ_min{5};
   int denoise_occ_max{0};
+  // A caller requesting multiple workers must provide an independent, read-only scanner.
+  int update_num_threads{1};
 };
 
 struct ColumnStats
@@ -189,12 +191,6 @@ private:
     const ProjectionLayerConfig & config,
     const std::vector<int> * base_dirty_indices,
     double * view_time_ms = nullptr);
-  void fillMask(
-    const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices);
-  void denoiseMask(
-    const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices);
-  void updateView(int view_id, const ProjectionLayerConfig & config);
-  void rebuildViews(const ProjectionLayerConfig & config);
   int hashIndexFromLocal(int x, int y) const;
   void resetLocalMap() override;
   void resetCell(const int & hash_id) override;

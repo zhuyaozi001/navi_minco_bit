@@ -23,6 +23,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 
@@ -273,6 +274,7 @@ public:
     p_free = 0.30f;
     parallel_raycast_en = true;
     raycast_num_threads = 4;
+    update_num_threads = 1;
     load("raycasting.enable", raycasting_en);
     load("raycasting.batch_update_size", batch_update_size);
     load("raycasting.unk_thresh", unk_thresh);
@@ -286,6 +288,9 @@ public:
     load("performance.parallel_raycast_enable", parallel_raycast_en);
     load("raycasting.num_threads", raycast_num_threads);
     load("performance.raycast_num_threads", raycast_num_threads);
+    // Independent from ray selection and its optional parallel merge.
+    load("performance.update_num_threads", update_num_threads);
+    update_num_threads = std::max(1, update_num_threads);
     if (batch_update_size <= 0) {
       batch_update_size = 1;
     }
@@ -646,6 +651,7 @@ public:
 
   bool parallel_raycast_en{true};
   int raycast_num_threads{4};
+  int update_num_threads{1};
   bool dirty_column_en{false};
   double dirty_full_ratio{0.30};
   double field_update_rate{20.0};

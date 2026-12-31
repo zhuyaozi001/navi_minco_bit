@@ -28,8 +28,11 @@
 #include <cmath>
 #include <limits>
 #include <thread>
+#include <vector>
 
 #include <rog_map/map_registry.hpp>
+#include <rog_map/rog_map_core/voxel_masks.hpp>
+#include <rog_map/rog_map_core/window_index.hpp>
 
 using namespace rog_map;
 using namespace super_utils;
@@ -56,7 +59,7 @@ void ROGMap::init()
   initProbMap();
 
   layer_ = std::make_shared<ProjectionLayer>();
-  field_ = std::make_shared<DynamicLayer>();
+  field_ = std::make_shared<DynamicLayer>(cfg_.update_num_threads);
   query_ = std::make_shared<QueryAdapter>();
   performance_monitor_ = std::make_unique<PerformanceMonitor>();
   PerformanceConfig perf_cfg;
@@ -382,6 +385,7 @@ void ROGMap::refreshLayers()
   }
 
   ProjectionLayerConfig layer_cfg;
+  layer_cfg.update_num_threads = cfg_.update_num_threads;
   layer_cfg.unknown_as_occupied = cfg_.unknown_as_occupied;
   layer_cfg.min_observed_voxels = cfg_.min_observed_voxels;
   layer_cfg.surface_height_delta_max = cfg_.surface_height_delta_max;
@@ -425,13 +429,26 @@ void ROGMap::refreshLayers()
   const size_t cell_count =
     static_cast<size_t>(std::max(0, width)) * static_cast<size_t>(std::max(0, height));
   const auto & dirty_columns = dirtyColumnIds();
-  std::vector<int> projection_dirty_columns = dirty_columns;
-  projection_dirty_columns.insert(
-    projection_dirty_columns.end(), slide_result.dirty_columns.begin(), slide_result.dirty_columns.end());
-  std::sort(projection_dirty_columns.begin(), projection_dirty_columns.end());
-  projection_dirty_columns.erase(
-    std::unique(projection_dirty_columns.begin(), projection_dirty_columns.end()),
-    projection_dirty_columns.end());
+  // Both producers emit window-local XY IDs. Enumerating their union in
+  // ascending order preserves the order and count of the old sort/unique.
+  std::vector<int> projection_dirty_columns;
+  if (!dirty_columns.empty() || !slide_result.dirty_columns.empty()) {
+    std::vector<uint8_t> dirty(cell_count, 0U);
+    for (const auto * ids : {&dirty_columns, &slide_result.dirty_columns}) {
+      for (const int id : *ids) {
+        if (id >= 0 && static_cast<size_t>(id) < cell_count) {
+          dirty[id] = 1U;
+        }
+      }
+    }
+    projection_dirty_columns.reserve(
+      std::min(cell_count, dirty_columns.size() + slide_result.dirty_columns.size()));
+    for (size_t i = 0; i < dirty.size(); ++i) {
+      if (dirty[i]) {
+        projection_dirty_columns.push_back(static_cast<int>(i));
+      }
+    }
+  }
   const double dirty_ratio = std::clamp(cfg_.dirty_full_ratio, 0.0, 1.0);
   const bool dirty_over_ratio =
     cell_count > 0 &&
@@ -452,49 +469,49 @@ void ROGMap::refreshLayers()
   runtime_stats_.projection_dirty_over_ratio = dirty_over_ratio ? 1.0 : 0.0;
 
   const auto projection_start = std::chrono::steady_clock::now();
-  auto rawGridType = [this](const Vec3i & id_g) -> GridType {
-    if (!insideLocalMap(id_g)) {
-      return GridType::OUT_OF_MAP;
-    }
-    const int hash_id = getHashIndexFromGlobalIndex(id_g);
-    if (hash_id < 0 || hash_id >= static_cast<int>(occupancy_buffer_.size())) {
-      return GridType::OUT_OF_MAP;
-    }
-    const double ret = occupancy_buffer_[hash_id];
-    if (isKnownFree(ret)) {
-      return GridType::KNOWN_FREE;
-    }
-    if (isOccupied(ret)) {
-      return GridType::OCCUPIED;
-    }
-    return GridType::UNKNOWN;
-  };
+  const detail::WindowIndex window(min_id, sc_.map_size_i,
+    [this](const Vec3i & id) { return getHashIndexFromGlobalIndex(id); });
 
+  // Split the Z interval at the ring seam. Never load a vector across a
+  // column boundary, and always visit voxels in increasing world height.
+  struct Span
+  {
+    int first_z;
+    int offset;
+    int count;
+  };
+  std::vector<Span> spans;
+  std::vector<double> heights;
+  heights.reserve(mapDepth());
+  for (int gz = z_min; gz <= z_max; ++gz) {
+    const int offset = window.heightOffset(gz);
+    if (spans.empty() || spans.back().offset + spans.back().count != offset) {
+      spans.push_back({gz, offset, 0});
+    }
+    ++spans.back().count;
+    Vec3f pos;
+    globalIndexToPos(Vec3i(min_id.x(), min_id.y(), gz), pos);
+    heights.push_back(pos.z());
+  }
+
+  const int clearance_z_min = std::max(z_min, sc_.virtual_ground_height_id_g + 1);
   const double required_clearance = cfg_.vehicle_height + cfg_.vehicle_vertical_margin;
-  auto scanner = [this, min_id, z_min, z_max, res, rawGridType, required_clearance](int mx, int my) {
+  auto scanner = [this, &window, &spans, &heights, z_min, res, clearance_z_min, required_clearance](
+                   int mx, int my) {
     ColumnStats stats;
-    const int gx = min_id.x() + mx;
-    const int gy = min_id.y() + my;
-    const int clearance_z_min = std::max(z_min, sc_.virtual_ground_height_id_g + 1);
+    const int column = window.column(mx, my);
     bool first_run_started = false;
     bool first_run_ended = false;
     int first_run_start = 0;
     int first_run_end = 0;
     double first_run_max_abs = std::numeric_limits<double>::quiet_NaN();
 
-    for (int gz = z_min; gz <= z_max; ++gz) {
-      const Vec3i id_g(gx, gy, gz);
-      const GridType gt = rawGridType(id_g);
+    auto observe = [&](int hash_id, int gz, GridType gt) {
       const bool clearance_active = cfg_.vehicle_clearance_enable && gz >= clearance_z_min;
-      double z_abs = std::numeric_limits<double>::quiet_NaN();
-      if (gt == GridType::OCCUPIED || clearance_active) {
-        Vec3f pos;
-        globalIndexToPos(id_g, pos);
-        z_abs = static_cast<double>(pos.z());
-      }
+      const double z_abs = heights[gz - z_min];
       if (gt == GridType::OCCUPIED || gt == GridType::KNOWN_FREE) {
         ++stats.observed_count;
-        stats.last_update_time = std::max(stats.last_update_time, cellLastUpdateTime(id_g));
+        stats.last_update_time = std::max(stats.last_update_time, last_update_time_[hash_id]);
       }
       if (gt == GridType::OCCUPIED) {
         ++stats.occupied_count;
@@ -502,10 +519,10 @@ void ROGMap::refreshLayers()
         stats.occupied_z_index_max = std::max(stats.occupied_z_index_max, gz);
         stats.occupied_z_min_abs = std::min(stats.occupied_z_min_abs, z_abs);
         stats.occupied_z_max_abs = std::max(stats.occupied_z_max_abs, z_abs);
-        stats.last_hit_time = std::max(stats.last_hit_time, cellLastHitTime(id_g));
+        stats.last_hit_time = std::max(stats.last_hit_time, last_hit_time_[hash_id]);
       }
       if (!clearance_active) {
-        continue;
+        return;
       }
 
       if (!first_run_ended) {
@@ -517,10 +534,10 @@ void ROGMap::refreshLayers()
           }
           first_run_end = gz;
           first_run_max_abs = std::max(first_run_max_abs, z_abs);
-          continue;
+          return;
         }
         if (!first_run_started) {
-          continue;
+          return;
         }
         first_run_ended = true;
         stats.ground_valid =
@@ -545,6 +562,33 @@ void ROGMap::refreshLayers()
           stats.ceiling_valid = true;
           stats.ceiling_z_abs = z_abs;
         }
+      }
+    };
+
+    for (const auto & span : spans) {
+      const int start = column + span.offset;
+      int i = 0;
+      for (; i <= span.count - 8; i += 8) {
+        const float * values = occupancy_buffer_.data() + start + i;
+        const unsigned free = detail::freeMask8(values, cfg_.l_free);
+        const unsigned occupied = detail::occupiedMask8(values, cfg_.l_occ) & ~free;
+        // Unknown voxels may terminate the ground run or count as body space.
+        // They are inert only before the first run, or with clearance disabled.
+        const bool need_unknown = cfg_.vehicle_clearance_enable && (first_run_started || occupied);
+        unsigned mask = need_unknown ? 0xffU : (free | occupied);
+        for (; mask; mask &= mask - 1) {
+          const int lane = detail::firstSetBit(mask);
+          const unsigned bit = 1U << lane;
+          const GridType type = (free & bit) ? GridType::KNOWN_FREE :
+            ((occupied & bit) ? GridType::OCCUPIED : GridType::UNKNOWN);
+          observe(start + i + lane, span.first_z + i + lane, type);
+        }
+      }
+      for (; i < span.count; ++i) {
+        const float value = occupancy_buffer_[start + i];
+        const GridType type = isKnownFree(value) ? GridType::KNOWN_FREE :
+          (isOccupied(value) ? GridType::OCCUPIED : GridType::UNKNOWN);
+        observe(start + i, span.first_z + i, type);
       }
     }
     if (!cfg_.vehicle_clearance_enable) {

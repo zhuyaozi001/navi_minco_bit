@@ -1,4 +1,6 @@
 #include <rog_map/projection_layer.hpp>
+#include <rog_map/rog_map_core/parallel_for.hpp>
+#include <rog_map/rog_map_core/window_index.hpp>
 
 #include <algorithm>
 #include <chrono>
@@ -244,9 +246,21 @@ void ProjectionLayer::updateFull(int width,
   }
   current_config_ = config;
 
-  for (int y = 0; y < height_; ++y) {
-    for (int x = 0; x < width_; ++x) {
-      updateOneCell(x, y, now, config, scanner);
+  // The default scanner contract is row-major. Only independent scanners
+  // opt into parallel columns, which traverse adjacent YZ storage.
+  if (config.update_num_threads > 1) {
+    detail::parallelRanges(width_, config.update_num_threads, [&](int begin, int end) {
+      for (int x = begin; x < end; ++x) {
+        for (int y = 0; y < height_; ++y) {
+          updateOneCell(x, y, now, config, scanner);
+        }
+      }
+    });
+  } else {
+    for (int y = 0; y < height_; ++y) {
+      for (int x = 0; x < width_; ++x) {
+        updateOneCell(x, y, now, config, scanner);
+      }
     }
   }
 
@@ -298,13 +312,20 @@ void ProjectionLayer::updateDirty(int width,
     }
     base_dirty_indices.push_back(column_id);
   }
-  std::sort(base_dirty_indices.begin(), base_dirty_indices.end());
+  if (!std::is_sorted(base_dirty_indices.begin(), base_dirty_indices.end())) {
+    std::sort(base_dirty_indices.begin(), base_dirty_indices.end());
+  }
   base_dirty_indices.erase(
     std::unique(base_dirty_indices.begin(), base_dirty_indices.end()), base_dirty_indices.end());
 
-  for (const int idx_int : base_dirty_indices) {
-    updateOneCell(idx_int % width_, idx_int / width_, now, config, scanner);
-  }
+  const int count = static_cast<int>(base_dirty_indices.size());
+  const int workers = count < 256 ? 1 : config.update_num_threads;
+  detail::parallelRanges(count, workers, [&](int begin, int end) {
+    for (int i = begin; i < end; ++i) {
+      const int id = base_dirty_indices[i];
+      updateOneCell(id % width_, id / width_, now, config, scanner);
+    }
+  });
 
   const auto filter_start = std::chrono::steady_clock::now();
   double view_time_ms = 0.0;
@@ -515,156 +536,93 @@ void ProjectionLayer::filterMask(
     return;
   }
 
+  const int size = width_ * height_;
   std::vector<int> affected;
   if (base_dirty_indices) {
-    constexpr int kFilterInfluenceRadius = 2;
-    const size_t expected = static_cast<size_t>(width_) * static_cast<size_t>(height_);
-    std::vector<uint8_t> update_mask(expected, 0U);
-    affected.reserve(base_dirty_indices->size() * 25U);
-    for (const int view_id : *base_dirty_indices) {
-      if (view_id < 0 || view_id >= static_cast<int>(expected)) {
+    // Fill and denoise each have radius one. Keep the same affected set
+    // even when filtering is off, as the view can still need a refresh.
+    constexpr int radius = 2;
+    std::vector<uint8_t> dirty(size, 0U);
+    for (const int id : *base_dirty_indices) {
+      if (id < 0 || id >= size) {
         continue;
       }
-      const int cx = view_id % width_;
-      const int cy = view_id / width_;
-      for (int dy = -kFilterInfluenceRadius; dy <= kFilterInfluenceRadius; ++dy) {
-        for (int dx = -kFilterInfluenceRadius; dx <= kFilterInfluenceRadius; ++dx) {
-          const int nx = cx + dx;
-          const int ny = cy + dy;
-          if (nx < 0 || ny < 0 || nx >= width_ || ny >= height_) {
-            continue;
-          }
-          const int nidx = ny * width_ + nx;
-          if (update_mask[static_cast<size_t>(nidx)] == 0U) {
-            update_mask[static_cast<size_t>(nidx)] = 1U;
-            affected.push_back(nidx);
-          }
-        }
+      const int x = id % width_;
+      const int y = id / width_;
+      const int first = std::max(0, x - radius);
+      const int last = std::min(width_ - 1, x + radius);
+      for (int row = std::max(0, y - radius); row <= std::min(height_ - 1, y + radius); ++row) {
+        auto start = dirty.begin() + row * width_;
+        std::fill(start + first, start + last + 1, 1U);
       }
     }
-  } else {
-    const int expected = width_ * height_;
-    affected.resize(static_cast<size_t>(expected));
-    for (int i = 0; i < expected; ++i) {
-      affected[static_cast<size_t>(i)] = i;
+    affected.reserve(std::min(dirty.size(), base_dirty_indices->size() * 25U));
+    for (int i = 0; i < size; ++i) {
+      if (dirty[i]) {
+        affected.push_back(i);
+      }
     }
   }
 
-  if (config.mask_filter_en) {
-    fillMask(config, affected);
-    denoiseMask(config, affected);
-  } else {
-    for (const int view_id : affected) {
-      const int x = view_id % width_;
-      const int y = view_id / width_;
-      CellData & cell =
-        cell_buffer_[static_cast<size_t>(hashIndexFromLocal(x, y))];
-      cell.hole_filled = false;
-      cell.type = cell.base_type;
+  const detail::WindowIndex window(local_map_bound_min_i_, sc_.map_size_i,
+    [this](const Vec3i & id) { return getHashIndexFromGlobalIndex(id); });
+  const int count = base_dirty_indices ? static_cast<int>(affected.size()) : size;
+  const int workers = count < 1024 ? 1 : config.update_num_threads;
+  const auto forEachCell = [&](const auto & visit) {
+    detail::parallelRanges(count, workers, [&](int begin, int end) {
+      for (int i = begin; i < end; ++i) {
+        const int view = base_dirty_indices ? affected[i] : i;
+        const int x = view % width_;
+        const int y = view / width_;
+        visit(cell_buffer_[window.column(x, y)], x, y);
+      }
+    });
+  };
+  const auto interior = [&](int x, int y) {
+    return x > 0 && y > 0 && x + 1 < width_ && y + 1 < height_;
+  };
+  const auto neighbors = [&](int x, int y, bool include_filled) {
+    int occupied = 0;
+    for (int dy = -1; dy <= 1; ++dy) {
+      for (int dx = -1; dx <= 1; ++dx) {
+        if (dx || dy) {
+          const auto & cell = cell_buffer_[window.column(x + dx, y + dy)];
+          occupied += cell.base_type == CellType::OCCUPIED || (include_filled && cell.hole_filled);
+        }
+      }
     }
+    return occupied;
+  };
+
+  // Each pass writes distinct fields. Fill only reads base_type. Denoise
+  // reads base_type and the completed hole_filled flags, including neighbors
+  // outside the dirty region. Neither pass reads a neighbor's final type.
+  if (config.mask_filter_en) {
+    forEachCell([&](CellData & cell, int x, int y) {
+      cell.hole_filled = interior(x, y) &&
+        (cell.base_type == CellType::UNKNOWN || cell.base_type == CellType::FREE) &&
+        neighbors(x, y, false) >= config.fill_occ_min;
+    });
   }
 
   const auto view_start = std::chrono::steady_clock::now();
-  if (base_dirty_indices) {
-    for (const int view_id : affected) {
-      updateView(view_id, config);
+  forEachCell([&](CellData & cell, int x, int y) {
+    if (!config.mask_filter_en) {
+      cell.hole_filled = false;
     }
-  } else {
-    rebuildViews(config);
-  }
-  if (view_time_ms) {
-    *view_time_ms += elapsedMs(view_start);
-  }
-}
-
-void ProjectionLayer::fillMask(
-  const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices)
-{
-  for (const int view_id : candidate_indices) {
-    const int x = view_id % width_;
-    const int y = view_id / width_;
-    CellData & cell = cell_buffer_[static_cast<size_t>(hashIndexFromLocal(x, y))];
-    cell.hole_filled = false;
-    if (x <= 0 || y <= 0 || x >= width_ - 1 || y >= height_ - 1 ||
-        (cell.base_type != CellType::UNKNOWN && cell.base_type != CellType::FREE)) {
-      continue;
-    }
-
-    int occupied_neighbors = 0;
-    for (int dy = -1; dy <= 1; ++dy) {
-      for (int dx = -1; dx <= 1; ++dx) {
-        if (dx == 0 && dy == 0) {
-          continue;
-        }
-        const CellData & neighbor = cell_buffer_[static_cast<size_t>(
-          hashIndexFromLocal(x + dx, y + dy))];
-        if (neighbor.base_type == CellType::OCCUPIED) {
-          ++occupied_neighbors;
-        }
-      }
-    }
-    cell.hole_filled = occupied_neighbors >= config.fill_occ_min;
-  }
-}
-
-void ProjectionLayer::denoiseMask(
-  const ProjectionLayerConfig & config, const std::vector<int> & candidate_indices)
-{
-  for (const int view_id : candidate_indices) {
-    const int x = view_id % width_;
-    const int y = view_id / width_;
-    CellData & cell = cell_buffer_[static_cast<size_t>(hashIndexFromLocal(x, y))];
-    const CellType filled_type =
-      cell.hole_filled ? CellType::OCCUPIED : cell.base_type;
-    cell.type = filled_type;
-    if (filled_type != CellType::OCCUPIED ||
-        x <= 0 || y <= 0 || x >= width_ - 1 || y >= height_ - 1) {
-      continue;
-    }
-
-    int occupied_neighbors = 0;
-    for (int dy = -1; dy <= 1; ++dy) {
-      for (int dx = -1; dx <= 1; ++dx) {
-        if (dx == 0 && dy == 0) {
-          continue;
-        }
-        const CellData & neighbor = cell_buffer_[static_cast<size_t>(
-          hashIndexFromLocal(x + dx, y + dy))];
-        if (neighbor.base_type == CellType::OCCUPIED || neighbor.hole_filled) {
-          ++occupied_neighbors;
-        }
-      }
-    }
-    if (occupied_neighbors <= config.denoise_occ_max) {
+    cell.type = cell.hole_filled ? CellType::OCCUPIED : cell.base_type;
+    if (config.mask_filter_en && cell.type == CellType::OCCUPIED && interior(x, y) &&
+        neighbors(x, y, true) <= config.denoise_occ_max) {
       cell.type = CellType::UNKNOWN;
     }
-  }
-}
-
-void ProjectionLayer::updateView(int view_id, const ProjectionLayerConfig & config)
-{
-  const int x = view_id % width_;
-  const int y = view_id / width_;
-  const size_t view_index = static_cast<size_t>(view_id);
-  CellData & stored = cell_buffer_[static_cast<size_t>(hashIndexFromLocal(x, y))];
-  applyValueAndMask(stored, config);
-  cells_[view_index] = stored;
-  values_[view_index] = stored.value;
-  mask_[view_index] = stored.mask;
-}
-
-void ProjectionLayer::rebuildViews(const ProjectionLayerConfig & config)
-{
-  const size_t expected =
-    static_cast<size_t>(std::max(0, width_)) * static_cast<size_t>(std::max(0, height_));
-  cells_.resize(expected);
-  values_.resize(expected);
-  mask_.resize(expected);
-  for (int y = 0; y < height_; ++y) {
-    for (int x = 0; x < width_; ++x) {
-      const size_t view_id = static_cast<size_t>(y) * static_cast<size_t>(width_) + static_cast<size_t>(x);
-      updateView(static_cast<int>(view_id), config);
-    }
+    applyValueAndMask(cell, config);
+    const int i = y * width_ + x;
+    cells_[i] = cell;
+    values_[i] = cell.value;
+    mask_[i] = cell.mask;
+  });
+  if (view_time_ms) {
+    *view_time_ms += elapsedMs(view_start);
   }
 }
 
