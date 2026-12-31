@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <stdexcept>
 
 #include "covariance.hpp"
 #include "moments.hpp"
@@ -102,6 +103,37 @@ TEST(PlaneStatistics, ResolvedPlanarSupportPreservesAnalyticPredictionVariance) 
         const Vec3 query = center + rotation * Vec3(3 * spacing, spacing, 0);
         const double expected = kPointVariance / 25 * (1 + (3 * 3 + 1) / 2.);
         EXPECT_NEAR(fitted.variance(query, jacobian), expected, expected * 1e-8);
+    }
+}
+
+/// 超过根上限时保留失败点之前的观测，既适用于首次建图也适用于后续更新。
+TEST(VoxelMap, RootLimitKeepsAcceptedPrefix) {
+    Estimate estimate;
+    estimate.covariance.setZero();
+    std::vector<Observation> points;
+    for (const auto& p : horizontalPlane())
+        points.push_back({p.point, p.independent_covariance});
+    points.push_back({Vec3(2., .2, .2), Mat3::Identity()});
+    // 超过并行分区门槛，错误之后的点不得参与建图。
+    points.resize(300, Observation{Vec3(.1, .1, .4), Mat3::Identity()});
+    for (const bool initialized : {false, true}) {
+        MapConfig config;
+        config.maximum_roots = initialized ? 2 : 1;
+        VoxelMap map(config, 4);
+        if (initialized) {
+            auto other = horizontalPlane();
+            for (auto& p : other)
+                p.point.x() += 1.;
+            map.insert(other);
+        }
+        EXPECT_THROW(map.insert(points, estimate), std::runtime_error);
+        ASSERT_EQ(map.size(), config.maximum_roots);
+        // 首次建图失败时仍处于收集初始支持点的状态。
+        if (!initialized)
+            map.insert({points.front()}, estimate);
+        const auto match = map.match(Vec3(.2, .2, .2), Mat3::Identity() * .001);
+        ASSERT_TRUE(match);
+        EXPECT_NEAR(match->residual, 0., 1e-10);
     }
 }
 

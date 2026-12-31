@@ -11,7 +11,7 @@
 namespace zlio {
 /// 在当前机体系计算位姿协方差对点位置的二次型传播。
 class PointCovariance {
-    std::array<std::array<double, 10>, 6> coefficients_{};
+    std::array<std::array<double, 6>, 10> coefficients_{};
     static constexpr int kSymmetricPairs[6][2] = {{0, 0}, {0, 1}, {0, 2}, {1, 1}, {1, 2}, {2, 2}};
 
 public:
@@ -46,7 +46,7 @@ public:
         }
         for (int k = 0; k < 6; ++k)
             for (int j = 0; j < 10; ++j)
-                coefficients_[k][j] =
+                coefficients_[j][k] =
                     .5 * (polynomial[j](kSymmetricPairs[k][0], kSymmetricPairs[k][1]) +
                           polynomial[j](kSymmetricPairs[k][1], kSymmetricPairs[k][0]));
     }
@@ -62,13 +62,15 @@ public:
                                  p.y() * p.y(),
                                  p.y() * p.z(),
                                  p.z() * p.z()};
+        // 六个独立输出并列计算，每一项仍按原来的十个单项式顺序累加。
+        std::array<double, 6> values{};
+        for (int j = 0; j < 10; ++j)
+            for (int k = 0; k < 6; ++k)
+                values[k] += coefficients_[j][k] * z[j];
         Mat3 out;
         for (int k = 0; k < 6; ++k) {
-            double v = 0;
-            for (int j = 0; j < 10; ++j)
-                v += coefficients_[k][j] * z[j];
             out(kSymmetricPairs[k][0], kSymmetricPairs[k][1]) =
-                out(kSymmetricPairs[k][1], kSymmetricPairs[k][0]) = v;
+                out(kSymmetricPairs[k][1], kSymmetricPairs[k][0]) = values[k];
         }
         return out;
     }

@@ -30,7 +30,7 @@ public:
         std::array<bool, 4> ready_{};
     };
     /// 创建稀疏体素索引及累计平面存储。
-    explicit VoxelMap(MapConfig config = {});
+    explicit VoxelMap(MapConfig config = {}, int worker_threads = 0);
     /// 释放全部拥有的点、平面与索引。
     ~VoxelMap();
     /// 禁止复制点与缓存的唯一所有权。

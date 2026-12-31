@@ -119,6 +119,67 @@ TEST(OdometryInitialization, SupportedRoomHandsOffOnceAndWarmResetStartsNewLocal
     EXPECT_TRUE(odometry.processAvailable(true).empty());
 }
 
+/// 同进程交错推进两个实例，逐帧核对滤波状态、协方差和点云顺序。
+TEST(OdometryInitialization, WorkerBudgetPreservesFramesAcrossWarmReset) {
+    Config config;
+    config.initialization.optimization.thread_count = 1;
+    config.association_threads = 1;
+    config.worker_threads = 1;
+    Odometry serial(config);
+    config.worker_threads = 4;
+    Odometry parallel(config);
+    serial.setOutputResolution(.1);
+    parallel.setOutputResolution(.1);
+    bool reset = false;
+    int before = 0, after = 0;
+    for (int step = 1; step <= 500 && after < 8; ++step) {
+        Imu imu;
+        imu.time = nanoseconds(1) + step * nanoseconds(.01);
+        imu.acceleration.z() = config.gravity;
+        serial.addImu(imu);
+        parallel.addImu(imu);
+        if (step % 10 != 0)
+            continue;
+        const auto scan = roomScan(imu.time - nanoseconds(.1), imu.time, true, true);
+        serial.addScan(scan);
+        parallel.addScan(scan);
+        const auto left = serial.processAvailable();
+        const auto right = parallel.processAvailable();
+        ASSERT_EQ(left.size(), right.size());
+        for (std::size_t i = 0; i < left.size(); ++i) {
+            const auto& a = left[i];
+            const auto& b = right[i];
+            const auto& sa = a.estimate.state;
+            const auto& sb = b.estimate.state;
+            ASSERT_EQ(a.begin, b.begin);
+            ASSERT_EQ(sa.time, sb.time);
+            ASSERT_EQ(a.matches, b.matches);
+            ASSERT_EQ(a.lidar_updated, b.lidar_updated);
+            ASSERT_EQ(sa.pose.position, sb.pose.position);
+            ASSERT_EQ(sa.pose.rotation.coeffs(), sb.pose.rotation.coeffs());
+            ASSERT_EQ(sa.velocity, sb.velocity);
+            ASSERT_EQ(sa.gyro_bias, sb.gyro_bias);
+            ASSERT_EQ(sa.accel_bias, sb.accel_bias);
+            ASSERT_EQ(a.angular_velocity, b.angular_velocity);
+            ASSERT_EQ(a.estimate.covariance, b.estimate.covariance);
+            ASSERT_EQ(a.cloud.size(), b.cloud.size());
+            for (std::size_t point = 0; point < a.cloud.size(); ++point)
+                ASSERT_EQ(a.cloud[point], b.cloud[point]);
+            if (reset)
+                ++after;
+            else
+                ++before;
+        }
+        if (!reset && before >= 8) {
+            ASSERT_TRUE(serial.resetWarm());
+            ASSERT_TRUE(parallel.resetWarm());
+            reset = true;
+        }
+    }
+    EXPECT_GE(before, 8);
+    EXPECT_GE(after, 8);
+}
+
 /// 以物理状态直接定义新局部坐标系，供数值差分独立计算误差图表变换。
 State stateInResetFrame(State state) {
     const Mat3 rotation = state.pose.rotation.toRotationMatrix();

@@ -13,15 +13,15 @@ namespace zlio {
 /// 由单个调用线程拥有，复用查询缓存并按原序归并并行计算结果。
 class PlaneLinearizer {
 public:
-    /// 设置包含调用线程在内的关联线程数，仅允许一或二。
-    explicit PlaneLinearizer(int threads = 1);
+    /// 默认沿用一或二个关联线程。显式运行预算同时用于关联和独立平面求解。
+    explicit PlaneLinearizer(int threads = 1, int worker_threads = 0);
     /// 等待辅助任务结束后释放工作区和地图借用记录。
     ~PlaneLinearizer();
     /// 禁止复制执行器与可变查询工作区。
     PlaneLinearizer(const PlaneLinearizer&) = delete;
     /// 禁止复制执行器与可变查询工作区。
     PlaneLinearizer& operator=(const PlaneLinearizer&) = delete;
-    /// 开始新的观测更新并清空上一次更新的关联及邻格借用。
+    /// 开始新的观测更新。根节点借用由地图身份和版本共同校验。
     void beginUpdate(std::size_t points);
     /// 每轮更新关联及残差，返回按原输入顺序累加的概率点面观测。
     Linearization linearize(const std::vector<Observation>& points, const VoxelMap& map,

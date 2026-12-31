@@ -6,9 +6,9 @@
 #include <algorithm>
 #include <cassert>
 #include <stdexcept>
-#include <unordered_set>
 
 #include "covariance.hpp"
+#include "parallel.hpp"
 #include "zlio/input.hpp"
 #include "zlio/sampling.hpp"
 #include "zlio/trajectory.hpp"
@@ -27,7 +27,7 @@ class GeometryCache {
     };
     std::vector<Entry> entries_;
     std::vector<Pending> pending_;
-    Time consumed_ = 0, end_ = 0;
+    Time consumed_ = 0;
     static constexpr std::size_t kSlots = 32768, kMaximumPending = 65536;
 
     /// 保存指定回波的世界坐标。
@@ -39,9 +39,8 @@ class GeometryCache {
 
 public:
     /// 开始准备新的观测时间片。
-    void begin(Time consumed, Time end) {
+    void begin(Time consumed) {
         consumed_ = consumed;
-        end_ = end;
         pending_.clear();
     }
     /// 查找已消费回波的世界坐标。
@@ -51,12 +50,16 @@ public:
         const auto& entry = entries_[id % kSlots];
         return entry.valid && entry.id == id ? &entry.point : nullptr;
     }
-    /// 保存历史坐标或暂存本次新增坐标。
-    void remember(std::uint64_t id, Time time, const Vec3& world) {
+    /// 仅缓存严格早于已消费时刻的历史回波。
+    void rememberHistory(std::uint64_t id, Time time, const Vec3& world) {
         if (time < consumed_)
             store(id, world);
-        else if (time > consumed_ && time < end_ && pending_.size() < kMaximumPending)
-            pending_.push_back({world, id});
+    }
+    /// 按时间顺序预留前缀，各分区只填写各自对应的点。
+    void reserveFresh(std::size_t count) { pending_.resize(std::min(count, kMaximumPending)); }
+    void fresh(std::size_t index, std::uint64_t id, const Vec3& point) {
+        if (index < pending_.size())
+            pending_[index] = {point, id};
     }
     /// 按已提交位姿校正暂存坐标。
     void commit(const Pose* correction) {
@@ -104,13 +107,12 @@ public:
     /// 配置观测外参和测量噪声。
     explicit Preparation(const Config& config)
         : extrinsic_(config.body_from_lidar),
-          noise_(config.map.range_sigma, config.map.angle_sigma_degrees) {}
+          noise_(config.map.range_sigma, config.map.angle_sigma_degrees),
+          workers_(parallel::workers(config.worker_threads)) {}
 
 private:
     /// 获取回波的世界几何，并复用已提交时段的缓存。
-    WorldPoint project(const Point& point, Projection& context) {
-        if (const Vec3* cached = cache_.find(point.id, point.time))
-            return {*cached, Eigen::Quaterniond::Identity()};
+    WorldPoint project(const Point& point, Projection& context) const {
         Pose pose;
         if (point.time == context.reference.time)
             pose = context.reference.pose;
@@ -121,9 +123,7 @@ private:
                 throw std::out_of_range("inertial trajectory does not cover the return timestamp");
             pose = context.segment->at(point.time);
         }
-        WorldPoint result{pose.apply(extrinsic_.apply(point.position)), pose.rotation};
-        cache_.remember(point.id, point.time, result.point);
-        return result;
+        return {pose.apply(extrinsic_.apply(point.position)), pose.rotation};
     }
 
     /// 将窗口回波投影到当前参考雷达坐标系。
@@ -147,17 +147,45 @@ private:
             reference.pose.rotation.conjugate(),
             {},
             {}};
-        result.sampled.reserve(points.size() - result.first);
-        result.rotations.reserve(points.size() - result.first - result.first_new);
-        Projection context{reference, trajectory.begin(), trajectory.end()};
-        for (std::size_t index = result.first; index < points.size(); ++index) {
-            const auto& point = points[index].point;
-            const WorldPoint world = project(point, context);
-            const Vec3 body = reference.pose.inverseApply(world.point);
-            result.sampled.push_back({extrinsic_.inverseApply(body), point.time});
-            if (index - result.first >= result.first_new)
-                result.rotations.push_back(world.rotation);
+        const auto count = points.size() - result.first;
+        const auto fresh = count - result.first_new;
+        result.sampled.swap(samples_);
+        result.rotations.swap(rotations_);
+        result.sampled.resize(count);
+        result.rotations.resize(fresh);
+        auto sample = [&](std::size_t i, const Vec3& world, Time stamp) {
+            const Vec3 body = reference.pose.inverseApply(world);
+            result.sampled[i] = {extrinsic_.inverseApply(body), stamp};
+        };
+        // 历史回波在环形缓存内可能发生冲突，保留原读写顺序。
+        Projection history{reference, trajectory.begin(), trajectory.end()};
+        for (std::size_t i = 0; i < result.first_new; ++i) {
+            const auto& point = points[result.first + i].point;
+            if (const Vec3* known = cache_.find(point.id, point.time)) {
+                sample(i, *known, point.time);
+            } else {
+                const auto world = project(point, history);
+                cache_.rememberHistory(point.id, point.time, world.point);
+                sample(i, world.point, point.time);
+            }
         }
+        // 新回波严格晚于已消费时刻。仅暂存早于参考时刻的有序前缀，提交顺序保持不变。
+        auto stored = fresh;
+        while (stored &&
+               points[result.first + result.first_new + stored - 1].point.time >= reference.time)
+            --stored;
+        cache_.reserveFresh(stored);
+        parallel::ranges(fresh, fresh < 256 ? 1 : workers_, [&](std::size_t lo, std::size_t hi) {
+            Projection context{reference, trajectory.begin(), trajectory.end()};
+            for (auto k = lo; k < hi; ++k) {
+                const auto i = result.first_new + k;
+                const auto& point = points[result.first + i].point;
+                const auto world = project(point, context);
+                sample(i, world.point, point.time);
+                result.rotations[k] = world.rotation;
+                cache_.fresh(k, point.id, world.point);
+            }
+        });
         return result;
     }
 
@@ -174,24 +202,58 @@ private:
     }
 
     /// 合并有序索引，为更新点与入图点构造观测。
-    void materialize(const Geometry& geometry, const SampledIndices& indices,
-                     SampledCloud& cloud) const {
-        cloud.update.reserve(indices.update.size());
-        cloud.merge.reserve(indices.merge.size());
-        std::size_t update = 0, merge = 0;
-        while (update < indices.update.size() || merge < indices.merge.size()) {
-            auto index =
-                merge < indices.merge.size() ? indices.merge[merge] : indices.update[update];
-            if (update < indices.update.size())
-                index = std::min(index, indices.update[update]);
-            const auto point = observation(geometry, index);
-            if (update < indices.update.size() && indices.update[update] == index) {
-                cloud.update.push_back(point);
-                ++update;
+    void materialize(const Geometry& geometry, const SampledIndices& indices, SampledCloud& cloud) {
+        // 滤波点是入图代表点的子集，按原索引复用同一份测量协方差。
+        cloud.merge.resize(indices.merge.size());
+        cloud.update.resize(indices.update.size());
+        merge_rank_.resize(geometry.sampled.size());
+        const auto jobs = indices.merge.size() < 256 ? 1 : workers_;
+        const bool overlap = output_resolution_ > 0 && jobs >= 3;
+        const auto lanes = overlap ? jobs - 1 : jobs;
+        parallel::lanes(jobs, [&](std::size_t lane) {
+            if (lane == lanes) {
+                exportCloud(geometry, cloud.output);
+                return;
             }
-            if (merge < indices.merge.size() && indices.merge[merge] == index) {
-                cloud.merge.push_back(point);
-                ++merge;
+            const auto lo = partitionBoundary(indices.merge.size(), lanes, lane);
+            const auto hi = partitionBoundary(indices.merge.size(), lanes, lane + 1);
+            for (auto k = lo; k < hi; ++k) {
+                const auto i = indices.merge[k];
+                merge_rank_[i] = k;
+                cloud.merge[k] = observation(geometry, i);
+            }
+        });
+        if (!overlap)
+            exportCloud(geometry, cloud.output);
+        for (std::size_t i = 0; i < indices.update.size(); ++i)
+            cloud.update[i] = cloud.merge[merge_rank_[indices.update[i]]];
+    }
+
+    /// 按输入次序选择每格第一个回波。哈希冲突时仍比较全部三轴键。
+    void exportCloud(const Geometry& geometry, std::vector<Vec3>& output) {
+        if (!(output_resolution_ > 0))
+            return;
+        const auto n = geometry.sampled.size() - geometry.first_new;
+        std::size_t cap = 16;
+        while (cap - cap / 4 < n) {
+            if (cap > slots_.max_size() / 2)
+                throw std::length_error("output voxel index overflow");
+            cap *= 2;
+        }
+        slots_.assign(cap, 0);
+        keys_.clear();
+        keys_.reserve(n);
+        output.reserve(n);
+        for (auto i = geometry.first_new; i < geometry.sampled.size(); ++i) {
+            const Vec3 point = extrinsic_.apply(geometry.sampled[i].point);
+            const auto key = voxelKey(point, output_resolution_);
+            auto slot = VoxelHash{}(key) & (cap - 1);
+            while (slots_[slot] && !(keys_[slots_[slot] - 1] == key))
+                slot = (slot + 1) & (cap - 1);
+            if (!slots_[slot]) {
+                keys_.push_back(key);
+                slots_[slot] = keys_.size();
+                output.push_back(point);
             }
         }
     }
@@ -201,24 +263,23 @@ public:
     SampledCloud build(WindowPointRange points, const State& reference,
                        const Trajectory& trajectory, const Timing& timing,
                        AdaptiveSampler& sampler) {
-        cache_.begin(timing.consumed, reference.time);
+        cache_.begin(timing.consumed);
         auto prepared_geometry = geometry(points, reference, trajectory, timing);
+        SampledCloud result;
+        result.merge.swap(merge_);
+        result.update.swap(update_);
         const auto indices = sampler.sampleIndices(
             prepared_geometry.sampled, seconds(reference.time - timing.consumed), timing.consumed);
-        SampledCloud result;
         materialize(prepared_geometry, indices, result);
-        if (output_resolution_ > 0) {
-            std::unordered_set<VoxelKey, VoxelHash> cells;
-            for (std::size_t i = prepared_geometry.first_new; i < prepared_geometry.sampled.size();
-                 ++i) {
-                const Vec3 point = extrinsic_.apply(prepared_geometry.sampled[i].point);
-                if (cells.insert(voxelKey(point, output_resolution_)).second)
-                    result.output.push_back(point);
-            }
-        }
+        samples_.swap(prepared_geometry.sampled);
+        rotations_.swap(prepared_geometry.rotations);
         return result;
     }
 
+    void recycle(SampledCloud& cloud) {
+        merge_.swap(cloud.merge);
+        update_.swap(cloud.update);
+    }
     /// 设置后端点云采样尺度，不影响在线滤波及入图采样。
     void setOutputResolution(double resolution) { output_resolution_ = resolution; }
 
@@ -229,7 +290,13 @@ private:
     Pose extrinsic_;
     RayMeasurementCovariance noise_;
     GeometryCache cache_;
+    const std::size_t workers_;
     double output_resolution_ = 0;
+    std::vector<SamplingPoint> samples_;
+    std::vector<Eigen::Quaterniond> rotations_;
+    std::vector<VoxelKey> keys_;
+    std::vector<std::size_t> slots_, merge_rank_;
+    std::vector<Observation> merge_, update_;
 };
 
 }  // namespace zlio
