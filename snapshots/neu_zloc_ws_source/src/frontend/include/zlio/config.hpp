@@ -212,6 +212,8 @@ struct Config {
     SamplingConfig sampling;
     /// 观测间隔调度参数。
     WindowConfig window;
+    /// 运行阶段的并行分区数。0 保留原有关联线程预算，其他阶段串行。
+    int worker_threads = 0;
 };
 
 /// 从 YAML 读取并规范化算法配置。

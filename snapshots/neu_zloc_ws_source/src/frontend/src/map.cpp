@@ -6,9 +6,11 @@
 
 #include <algorithm>
 #include <atomic>
+#include <exception>
 #include <limits>
 #include <stdexcept>
 
+#include "parallel.hpp"
 #include "storage.hpp"
 #include "zlio/state.hpp"
 
@@ -40,12 +42,21 @@ VoxelKey keyFor(const Vec3& point, double size) {
 struct VoxelMap::Impl {
     using Cell = RootIndex::Cell;
     MapConfig config;
+    std::size_t workers;
     RootIndex index;
+    struct Insertion {
+        Vec3 world;
+        VoxelKey key;
+        Cell* cell;
+    };
+    std::vector<Insertion> insertions;
+    std::vector<std::vector<std::size_t>> roots;
     std::size_t revision = 0;
     bool initialized = false;
     const std::uint64_t identity;
     /// 创建地图根存储并分配独立缓存标识。
-    explicit Impl(MapConfig c) : config(std::move(c)), identity(nextIdentity()) {}
+    Impl(MapConfig c, std::size_t partitions)
+        : config(std::move(c)), workers(partitions), identity(nextIdentity()) {}
     /// 从批量种子点建立所有根节点的平面树。
     void initialize() {
         for (auto& c : index)
@@ -88,13 +99,14 @@ struct VoxelMap::Impl {
     }
 };
 /// 创建累计平面地图及根索引。
-VoxelMap::VoxelMap(MapConfig config) : impl_(std::make_unique<Impl>(config)) {
+VoxelMap::VoxelMap(MapConfig config, int worker_threads)
+    : impl_(std::make_unique<Impl>(config, parallel::workers(worker_threads))) {
 }
 /// 释放地图全部统计量、支持点及查询索引。
 VoxelMap::~VoxelMap() = default;
 /// 重建空地图并更换查询缓存身份。
 void VoxelMap::clear() {
-    impl_ = std::make_unique<Impl>(impl_->config);
+    impl_ = std::make_unique<Impl>(impl_->config, impl_->workers);
 }
 /// 按输入顺序插入已处于世界系的支持点。
 void VoxelMap::insert(const std::vector<MapPoint>& points) {
@@ -128,20 +140,57 @@ void VoxelMap::insert(const std::vector<Observation>& points, const Estimate& es
     ++impl_->revision;
     const Mat3 rotation = estimate.state.pose.rotation.toRotationMatrix();
     const MapPoseCovariance shared(estimate.covariance.topLeftCorner<6, 6>());
-    for (const auto& point : points) {
-        const Vec3 world = estimate.state.pose.apply(point.point);
-        const auto key = keyFor(world, impl_->config.voxel_size);
-        const auto found = impl_->index.find(key);
-        auto& cell = found ? *found : impl_->create(key);
-        const auto materialize = [&]() {
-            return MapPointView{world, rotation * point.covariance * rotation.transpose(), shared};
-        };
-        if (!impl_->initialized)
-            cell.node.seed(materialize());
-        else
-            cell.node.update(world, materialize, voxelCenter(key, impl_->config.voxel_size),
-                             impl_->config.voxel_size * .5, 0);
+    const auto count = points.size();
+    const auto jobs = count < 256 ? 1 : impl_->workers;
+    const auto size = impl_->config.voxel_size;
+    auto& work = impl_->insertions;
+    auto& roots = impl_->roots;
+    work.resize(count);
+    roots.resize(jobs);
+    for (auto& indices : roots)
+        indices.clear();
+
+    // 并发查询期间索引只读。随后按原点序创建缺失根节点，deque 追加不改变已有节点地址。
+    parallel::ranges(count, jobs, [&](std::size_t begin, std::size_t end) {
+        for (auto i = begin; i < end; ++i) {
+            auto& item = work[i];
+            item.world = estimate.state.pose.apply(points[i].point);
+            item.key = keyFor(item.world, size);
+            item.cell = impl_->index.find(item.key);
+        }
+    });
+    std::exception_ptr root_error;
+    try {
+        for (std::size_t i = 0; i < count; ++i) {
+            auto& item = work[i];
+            if (!item.cell) {
+                item.cell = impl_->index.find(item.key);
+                if (!item.cell)
+                    item.cell = &impl_->create(item.key);
+            }
+            roots[VoxelHash{}(item.key) % jobs].push_back(i);
+        }
+    } catch (const std::runtime_error&) {
+        // 达到根数量上限时，原实现已更新出错点以前的每个观测。
+        root_error = std::current_exception();
     }
+    // 整棵子树只交给一个分区，根内保持输入顺序，保留每六点重拟合、分裂和冻结时机。
+    parallel::lanes(jobs, [&](std::size_t lane) {
+        for (const auto i : roots[lane]) {
+            const auto& item = work[i];
+            const auto materialize = [&]() {
+                return MapPointView{item.world,
+                                    rotation * points[i].covariance * rotation.transpose(), shared};
+            };
+            if (!impl_->initialized)
+                item.cell->node.seed(materialize());
+            else
+                item.cell->node.update(item.world, materialize, voxelCenter(item.key, size),
+                                       size * .5, 0);
+        }
+    });
+    if (root_error)
+        std::rethrow_exception(root_error);
     if (!impl_->initialized)
         impl_->initialize();
 }

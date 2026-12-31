@@ -6,7 +6,7 @@
 
 ### YAML 参数
 
-算法配置见 [config/lio.yaml](../../../config/lio.yaml)，共 72 项。完整参数名为“小节名.键名”，如 `sensor.gravity`。
+算法配置见 [config/lio.yaml](../../../config/lio.yaml)，其中列出 72 项，另支持可选的 `filter.worker_threads`。完整参数名为“小节名.键名”，如 `sensor.gravity`。
 表中默认值取自仓库 YAML，省略参数时则使用代码默认值。所有数值须有限；“正数”指大于零，“非负数”指不小于零，数组长度固定。
 `sensor.gravity` 和两项 `sensor.body_from_lidar` 必填。
 
@@ -81,11 +81,12 @@
 
 `state_variance` 的五项单位依次为 m²、rad²、m²/s²、rad²/s²、m²/s⁴。
 
-#### `filter` · 在线滤波（7 项）
+#### `filter` · 在线滤波（8 项）
 
 | 键 | 类型 / 单位 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `association_threads` | 整数，线程 | `2` | 点面匹配使用的线程数；`1` 单线程，`2` 允许主线程与一个工作线程并行 |
+| `association_threads` | 整数，线程 | `2` | 未指定在线线程数时的点面匹配线程数，取 `1` 或 `2` |
+| `worker_threads` | 整数，线程 | `0`（省略） | 每个前端实例的在线计算线程上限，包含主线程。`0` 沿用 `association_threads`，其余在线阶段串行。`1`–`16` 同时控制匹配、采样、几何计算和体素更新，不影响初始化的 `initialization.optimization.thread_count` |
 | `maximum_iterations` | 整数，次 | `5` | 每次激光更新的最大迭代次数；须 `≥1` |
 | `convergence_tolerance` | 浮点，各导航分量的 SI 单位 | `0.001` | 各状态分量的更新量小于此值时满足收敛条件；使用各自 SI 单位，正数 |
 | `gyro_variance` | 浮点，rad²/s² | `0.25` | 在线 IMU 传播使用的角速度采样噪声方差；正数 |

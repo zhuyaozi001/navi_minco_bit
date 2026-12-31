@@ -8,8 +8,8 @@
 #include <stdexcept>
 
 #include "covariance.hpp"
-#include "execution.hpp"
 #include "likelihood.hpp"
+#include "parallel.hpp"
 #include "zlio/state.hpp"
 
 namespace zlio {
@@ -85,27 +85,29 @@ Linearization linearizeSequential(const std::vector<Observation>& points,
 
 struct PlaneLinearizer::Impl {
     /// 校验关联线程数并创建空的复用工作区。
-    explicit Impl(int count) : threads(count) {
+    Impl(int count, int requested)
+        : workers(parallel::workers(requested)),
+          threads(requested ? workers : static_cast<std::size_t>(count)) {
         if (count < 1 || count > 2)
             throw std::invalid_argument(
                 "point-to-plane association thread count must be one or two");
     }
-    int threads;
+    std::size_t workers, threads;
     std::vector<VoxelMap::QueryCache> queries;
     std::vector<PlaneRow> rows;
     SharedPlaneAccumulator accumulator;
-    std::unique_ptr<BatchExecutor> executor;
 };
 
 /// 创建固定线程数的点面观测工作区。
-PlaneLinearizer::PlaneLinearizer(int threads) : impl_(std::make_unique<Impl>(threads)) {
+PlaneLinearizer::PlaneLinearizer(int threads, int worker_threads)
+    : impl_(std::make_unique<Impl>(threads, worker_threads)) {
 }
 /// 释放关联执行器及临时观测数据。
 PlaneLinearizer::~PlaneLinearizer() = default;
 
-/// 开始一次更新并重置逐点根查询缓存。
+/// 保留同一地图版本的根查询缓存，每轮仍重新计算关联残差和方差。
 void PlaneLinearizer::beginUpdate(std::size_t points) {
-    impl_->queries.assign(points, VoxelMap::QueryCache{});
+    impl_->queries.resize(points);
 }
 
 /// 更新各点关联并以稳定顺序组装共享平面信息。
@@ -116,25 +118,21 @@ Linearization PlaneLinearizer::linearize(const std::vector<Observation>& points,
         throw std::logic_error(
             "point-to-plane workspace size does not match the observation point count");
     const PointPlaneMatcher matcher(map, state, association_covariance);
-    if (impl_->threads == 1 || points.size() < 512)
+    const auto jobs = impl_->threads;
+    if (jobs == 1 || points.size() < 512)
         return linearizeSequential(points, matcher, impl_->queries, impl_->accumulator);
-    if (!impl_->executor)
-        impl_->executor = std::make_unique<BatchExecutor>(2);
     impl_->rows.resize(points.size());
     const auto calculate = [&](std::size_t begin, std::size_t end) {
         for (std::size_t i = begin; i < end; ++i)
             matcher.match(points[i], impl_->queries[i], impl_->rows[i]);
     };
-    const std::size_t middle = points.size() / 2;
-    impl_->executor->run(2, [&](std::size_t partition) {
-        calculate(partition == 0 ? 0 : middle, partition == 0 ? middle : points.size());
-    });
+    parallel::ranges(points.size(), jobs, calculate);
     impl_->accumulator.reset(points.size());
     // 按输入顺序归并并行计算的点面观测。
     for (std::size_t i = 0; i < points.size(); ++i)
         if (impl_->rows[i].covariance)
             impl_->accumulator.add(impl_->rows[i],
                                    [&] { return matcher.jacobian(points[i], impl_->rows[i]); });
-    return impl_->accumulator.finish();
+    return impl_->accumulator.finish(impl_->workers);
 }
 }  // namespace zlio

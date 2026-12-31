@@ -1,13 +1,21 @@
 // 使用解析运动及线性高斯后验检验传播、更新和独立预测器的组合。
 #include <gtest/gtest.h>
 
+#include <algorithm>
+#include <array>
+#include <cstdint>
 #include <limits>
+#include <map>
 #include <stdexcept>
+#include <utility>
+#include <vector>
 
 #include "zlio/filter.hpp"
 #include "zlio/odometry.hpp"
 #include "zlio/prediction.hpp"
+#include "zlio/sampling.hpp"
 #include "zlio/state.hpp"
+#include "zlio/voxel.hpp"
 
 namespace zlio {
 namespace {
@@ -174,6 +182,56 @@ TEST(OdometryInput, DuplicateSamplesDoNotAdvanceInitialization) {
     invalid.angular_velocity.z() = std::numeric_limits<double>::infinity();
     EXPECT_THROW(odometry.addImu(invalid), std::invalid_argument);
     EXPECT_NO_THROW(odometry.addImu(stationaryImu(first.time + nanoseconds(.01))));
+}
+
+/// 以有序容器实现独立的两级采样参考，距离相等时取较小的原始下标。
+TEST(AdaptiveSampling, TiesCollisionsAndTimeBoundaryPreserveSourceOrder) {
+    SamplingConfig config;
+    config.initial_size = .5;
+    std::vector<SamplingPoint> points;
+    for (int row = 0; row < 1024; ++row) {
+        // 两组键的低位有意相同，并覆盖负坐标及正好在体素边界的点。
+        const double x = (row % 512 - 256) * .5 + (row / 512) * 8192.;
+        points.push_back({Vec3(x + .125, .125, .125), 10});
+        points.push_back({Vec3(x + .0625, .125, .125), 11});
+        points.push_back({Vec3(x + .1875, .125, .125), 11});
+        points.push_back({Vec3(x + .25, .125, .125), 12});
+    }
+    const auto select = [&](const std::vector<std::size_t>& ids, double size) {
+        std::map<std::array<std::int64_t, 3>, std::pair<double, std::size_t>> cells;
+        for (const auto i : ids) {
+            const auto& point = points[i].point;
+            const auto key = voxelKey(point, size);
+            const auto candidate =
+                std::make_pair((point - voxelCenter(key, size)).squaredNorm(), i);
+            const auto [it, inserted] =
+                cells.emplace(std::array<std::int64_t, 3>{key.x, key.y, key.z}, candidate);
+            if (!inserted && candidate < it->second)
+                it->second = candidate;
+        }
+        std::vector<std::size_t> result;
+        for (const auto& item : cells)
+            result.push_back(item.second.second);
+        std::sort(result.begin(), result.end());
+        return result;
+    };
+    std::vector<std::size_t> eligible;
+    for (std::size_t i = 0; i < points.size(); ++i)
+        if (points[i].time > 10)
+            eligible.push_back(i);
+    const auto merge = select(eligible, .25);
+    const auto update = select(merge, .5);
+    ASSERT_EQ(merge.size(), 2048U);
+    ASSERT_EQ(update.size(), 1024U);
+    for (int workers : {1, 3, 4}) {
+        AdaptiveSampler sampler(config, workers);
+        for (int pass = 0; pass < 3; ++pass) {
+            const auto actual = sampler.sampleIndices(points, 0., 10);
+            EXPECT_EQ(actual.merge, merge);
+            EXPECT_EQ(actual.update, update);
+            EXPECT_TRUE(sampler.sampleIndices(points, 0., 12).merge.empty());
+        }
+    }
 }
 }  // namespace
 }  // namespace zlio

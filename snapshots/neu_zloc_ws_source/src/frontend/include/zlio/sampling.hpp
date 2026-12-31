@@ -27,11 +27,11 @@ struct SampledIndices {
     std::vector<std::size_t> update, merge;
 };
 
-/// 独占密度控制历史和三张可复用体素表，不共享可变工作区。
+/// 独占密度控制历史和可复用体素表，不共享可变工作区。
 class AdaptiveSampler {
 public:
     /// 按配置建立采样控制器。
-    explicit AdaptiveSampler(SamplingConfig config = {});
+    explicit AdaptiveSampler(SamplingConfig config = {}, int worker_threads = 0);
     /// 释放采样历史与工作区。
     ~AdaptiveSampler();
     /// 禁止复制控制历史与独占采样工作区。
@@ -50,6 +50,7 @@ private:
     /// 根据全窗口代表点距离与点数误差更新采样体素尺寸。
     void updateSize(std::vector<double> ranges, double interval);
     SamplingConfig config_;
+    std::size_t workers_;
     std::deque<double> medians_;
     double size_, previous_error_ = 0;
     bool first_ = true;

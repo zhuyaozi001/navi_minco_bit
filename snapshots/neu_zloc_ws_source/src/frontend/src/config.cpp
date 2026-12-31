@@ -201,10 +201,12 @@ void readInitialization(const YAML::Node& node, Config& config) {
 
 /// 读取运行滤波参数。
 void readFilter(const YAML::Node& node, Config& config) {
-    checkKeys(node, {"maximum_iterations", "association_threads", "convergence_tolerance",
-                     "gyro_variance", "accel_variance", "gyro_bias_psd", "accel_bias_psd"});
+    checkKeys(node, {"maximum_iterations", "association_threads", "worker_threads",
+                     "convergence_tolerance", "gyro_variance", "accel_variance", "gyro_bias_psd",
+                     "accel_bias_psd"});
     read(node, "maximum_iterations", config.maximum_iterations);
     read(node, "association_threads", config.association_threads);
+    read(node, "worker_threads", config.worker_threads);
     read(node, "convergence_tolerance", config.convergence_tolerance);
     readImuNoise(node, config.noise);
 }
@@ -365,6 +367,8 @@ void validateFilter(const Config& config) {
         throw std::invalid_argument("filter iteration count must be positive");
     if (config.association_threads < 1 || config.association_threads > 2)
         throw std::invalid_argument("point-to-plane association thread count must be one or two");
+    if (config.worker_threads < 0 || config.worker_threads > 16)
+        throw std::invalid_argument("filter.worker_threads must be in [0, 16]");
     positive(config.convergence_tolerance, "filter.convergence_tolerance");
 }
 

@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "moments.hpp"
+#include "parallel.hpp"
 #include "zlio/types.hpp"
 namespace zlio {
 
@@ -121,6 +122,7 @@ class SharedPlaneAccumulator {
     std::vector<Slot> slots_;
     std::vector<Group> groups_;
     std::vector<Moments> moments_;
+    std::vector<PoseFactor> factors_;
     std::size_t count_ = 0, maximum_rows_ = 0;
 
 public:
@@ -180,15 +182,10 @@ public:
         ++count_;
     }
     /// 消去各组平面参数并按输入顺序累计位姿信息。
-    Linearization finish() const {
+    Linearization finish(std::size_t workers = 1) {
         Linearization out;
         out.count = count_;
-        const auto add = [&](const Mat6& I, const Vec6& g) {
-            out.information.topLeftCorner<6, 6>() += I;
-            out.gradient.head<6>() += g;
-        };
-        // 多点组消去共享参数，单点组直接累计标量似然。
-        for (const auto& group : groups_) {
+        const auto contribution = [&](const Group& group) -> PoseFactor {
             const auto& first = group.first;
             if (group.shared) {
                 const auto& moments = moments_[group.moment];
@@ -201,12 +198,22 @@ public:
                 T.block<1, 3>(1, 3) = v.cross(normal).transpose();
                 T.row(2) = first.plane_jacobian[0] * T.row(0) + first.plane_jacobian[1] * T.row(1) -
                            first.jacobian.transpose();
-                const auto contribution = plane.pose(T);
-                add(contribution.information, contribution.gradient);
+                return plane.pose(T);
             } else {
-                add(first.jacobian * first.jacobian.transpose() / first.total,
-                    first.jacobian * (first.residual / first.total));
+                return {first.jacobian * first.jacobian.transpose() / first.total,
+                        first.jacobian * (first.residual / first.total)};
             }
+        };
+        const auto jobs = groups_.size() < 96 ? 1 : workers;
+        factors_.resize(groups_.size());
+        parallel::ranges(groups_.size(), jobs, [&](std::size_t begin, std::size_t end) {
+            for (auto i = begin; i < end; ++i)
+                factors_[i] = contribution(groups_[i]);
+        });
+        // 只有各组局部求解并行。信息矩阵和梯度仍按平面首次出现的顺序累加。
+        for (const auto& factor : factors_) {
+            out.information.topLeftCorner<6, 6>() += factor.information;
+            out.gradient.head<6>() += factor.gradient;
         }
         out.information = .5 * (out.information + out.information.transpose()).eval();
         return out;

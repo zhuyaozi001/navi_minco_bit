@@ -41,6 +41,8 @@ INSTANTIATE_TEST_SUITE_P(
         InvalidConfig([](Config& c) { c.map.voxel_size = 0; }),
         InvalidConfig([](Config& c) { c.map.maximum_roots = 0; }),
         InvalidConfig([](Config& c) { c.association_threads = 0; }),
+        InvalidConfig([](Config& c) { c.worker_threads = -1; }),
+        InvalidConfig([](Config& c) { c.worker_threads = 17; }),
         InvalidConfig([](Config& c) { c.window.minimum_interval = c.window.maximum_interval + 1; }),
         InvalidConfig([](Config& c) { c.noise.gyro_sample_variance = -1; }),
         InvalidConfig([](Config& c) { c.body_from_lidar.rotation.coeffs().setZero(); })));

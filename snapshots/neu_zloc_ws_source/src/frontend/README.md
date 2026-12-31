@@ -57,6 +57,8 @@ ros2 launch frontend frontend.launch.py config:=/absolute/path/to/lio.yaml
 
 完整参数列表与调参建议见 [参数文档](docs/parameters.md)。
 
+如需并行处理在线点云，可在 `lio.yaml` 的 `filter` 下加一行 `worker_threads: 4`，线程数包含主线程。省略或设为 `0` 时保留原有的点面匹配线程设置，其他在线阶段串行。各体素内的更新和匹配贡献的累加保持输入顺序。该选项不改变采样、地图分辨率或迭代次数。
+
 ## 对外接口
 
 ### 话题

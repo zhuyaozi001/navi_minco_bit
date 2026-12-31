@@ -33,10 +33,10 @@ Odometry::Odometry(Config config, InputBufferLimits limits)
     : config_(normalizeConfig(std::move(config))),
       input_(config_, limits),
       initializer_(config_),
-      sampler_(config_.sampling),
+      sampler_(config_.sampling, config_.worker_threads),
       observations_(std::make_unique<Preparation>(config_)),
-      map_(config_.map),
-      linearizer_(config_.association_threads),
+      map_(config_.map, config_.worker_threads),
+      linearizer_(config_.association_threads, config_.worker_threads),
       gravity_(0, 0, -config_.gravity) {
 }
 /// 释放估计会话及其工作区。
@@ -78,7 +78,7 @@ bool Odometry::resetWarm() {
     map_.clear();
     observations_ = std::move(next);
     trajectory_ = Trajectory();
-    sampler_ = AdaptiveSampler(config_.sampling);
+    sampler_ = AdaptiveSampler(config_.sampling, config_.worker_threads);
     filter_ = std::move(next_filter);
     initialization_time_ = state.time;
     return true;
@@ -191,6 +191,7 @@ FrameResult Odometry::process(Time end) {
         observations_->commit(nullptr);
     }
     map_.insert(sampled.merge, filter_.estimate());
+    observations_->recycle(sampled);
     double next_interval = config_.window.maximum_interval;
     if (last_observation.count > 0 && update.accepted) {
         const Mat15 chart = priorErrorJacobian(filter_.state(), last_linearization);
