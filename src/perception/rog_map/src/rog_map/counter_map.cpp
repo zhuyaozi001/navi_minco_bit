@@ -99,7 +99,6 @@ void CounterMap::updateGridCounter(const Vec3f & pos, const GridType & from_type
    * when occ_cnt > 0, this grid is considered to be occupied
    * when unk_cnt > sub_grid_num * unk_ratio, this grid is considered to be unknown?
    * */
-  TimeConsuming update_t("updateGridCounter", false);
   map_empty_ = false;
   Vec3i id_l, id_g;
   posToGlobalIndex(pos, id_g);

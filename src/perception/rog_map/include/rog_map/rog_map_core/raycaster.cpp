@@ -158,59 +158,13 @@ bool RayCaster::setInput(const Eigen::Vector3d & start, const Eigen::Vector3d & 
 
 bool RayCaster::step(Eigen::Vector3d & ray_pt)
 {
-#ifdef ORIGIN_AT_CORNER
-#ifdef ORIGIN_AT_CENTER
-  throw std::runtime_error(" -- [RayCaster]: ORIGIN_AT_CORNER and ORIGIN_AT_CENTER cannot be both true!");
-#endif
-#endif
-
-#ifndef ORIGIN_AT_CORNER
-#ifndef ORIGIN_AT_CENTER
-  throw std::runtime_error(" -- [RayCaster]: ORIGIN_AT_CORNER and ORIGIN_AT_CENTER cannot be both false!");
-#endif
-#endif
-  step_num_++;
-  //                std::cout << "Iter " << step_num_ << "========================================" <<
-  //                std::endl; std::cout << "start: " << start_x_d_ << ", " << start_y_d_ << ", " <<
-  //                start_z_d_ << std::endl; std::cout << "end: " << end_x_d_ << ", " << end_y_d_ << ", " <<
-  //                end_z_d_ << std::endl; std::cout << "end_id: " << end_x_i_ << ", " << end_y_i_ << ", "
-  //                << end_z_i_ << std::endl; std::cout << "cur_id: " << cur_ray_pt_id_x_ << ", " <<
-  //                cur_ray_pt_id_y_ << ", " << cur_ray_pt_id_z_
-  //                          << std::endl;
-  //                std::cout << "t_to_bound
-  //                : " << t_to_bound_x_ << ", " << t_to_bound_y_ << ", " << t_to_bound_z_
-  //                          << std::endl;
-  // shape the output
-  indexToPos(cur_ray_pt_id_x_, ray_pt.x());
-  indexToPos(cur_ray_pt_id_y_, ray_pt.y());
-  indexToPos(cur_ray_pt_id_z_, ray_pt.z());
-  if (cur_ray_pt_id_x_ == end_x_i_ && cur_ray_pt_id_y_ == end_y_i_ && cur_ray_pt_id_z_ == end_z_i_) {
-    return false;
-  }
-
-  // compute firest bound point
-  if (t_to_bound_x_ < t_to_bound_y_) {
-    if (t_to_bound_x_ < t_to_bound_z_) {
-      //                        std::cout << "Expand X" << std::endl;
-      cur_ray_pt_id_x_ += expand_dir_x_;
-      t_to_bound_x_ += t_when_step_x_;
-    } else {
-      //                        std::cout << "Expand Z" << std::endl;
-      cur_ray_pt_id_z_ += expand_dir_z_;
-      t_to_bound_z_ += t_when_step_z_;
-    }
-  } else {
-    if (t_to_bound_y_ < t_to_bound_z_) {
-      //                        std::cout << "Expand Y" << std::endl;
-      cur_ray_pt_id_y_ += expand_dir_y_;
-      t_to_bound_y_ += t_when_step_y_;
-    } else {
-      //                        std::cout << "Expand Z" << std::endl;
-      cur_ray_pt_id_z_ += expand_dir_z_;
-      t_to_bound_z_ += t_when_step_z_;
-    }
-  }
-  return true;
+  Eigen::Vector3i id;
+  const bool more = stepIndex(id);
+  // The legacy API also sets ray_pt on the final (false) return.
+  indexToPos(id.x(), ray_pt.x());
+  indexToPos(id.y(), ray_pt.y());
+  indexToPos(id.z(), ray_pt.z());
+  return more;
 }
 
 }  // namespace raycaster

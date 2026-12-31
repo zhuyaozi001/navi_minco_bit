@@ -124,6 +124,8 @@ if(BUILD_TESTING)
         find_package(ament_cmake_gtest REQUIRED)
         ament_add_gtest(test_projection_layer tests/test_projection_layer.cpp)
         target_link_libraries(test_projection_layer ${library_name})
+        ament_add_gtest(test_map_updates tests/test_map_updates.cpp)
+        target_link_libraries(test_map_updates ${library_name})
 endif()
 
 ament_package()

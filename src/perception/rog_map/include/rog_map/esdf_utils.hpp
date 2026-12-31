@@ -13,6 +13,12 @@ public:
   static void computeEDT2D(
     int width, int height, const std::vector<uint8_t> & mask, std::vector<double> & dist_sq_out);
 
+  static void computeEDT2DParallel(int width,
+    int height,
+    const std::vector<uint8_t> & mask,
+    std::vector<double> & dist_sq_out,
+    int update_num_threads);
+
 private:
   static void computeEDT1D(const std::vector<double> & f, std::vector<double> & d);
 };

@@ -70,7 +70,7 @@ void DynamicLayer::rebuild(int width,
 
   std::vector<double> dist_sq_pos;
   const auto edt_pos_start = std::chrono::steady_clock::now();
-  ESDFUtils::computeEDT2D(width, height, mask, dist_sq_pos);
+  ESDFUtils::computeEDT2DParallel(width, height, mask, dist_sq_pos, update_num_threads_);
   local_stats.edt_positive_time_ms = elapsedMs(edt_pos_start);
 
   const auto inv_start = std::chrono::steady_clock::now();
@@ -82,7 +82,7 @@ void DynamicLayer::rebuild(int width,
 
   std::vector<double> dist_sq_neg;
   const auto edt_neg_start = std::chrono::steady_clock::now();
-  ESDFUtils::computeEDT2D(width, height, inv_mask, dist_sq_neg);
+  ESDFUtils::computeEDT2DParallel(width, height, inv_mask, dist_sq_neg, update_num_threads_);
   local_stats.edt_negative_time_ms = elapsedMs(edt_neg_start);
 
   const auto fill_start = std::chrono::steady_clock::now();
